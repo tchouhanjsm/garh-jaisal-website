@@ -149,7 +149,7 @@ require __DIR__ . '/include/page-head.php';
                 ['label' => 'Booking category', 'value' => 'Heritage Room'],
                 ['label' => 'Floor layout', 'value' => $roomFloorSummary],
                 ['label' => 'Room facilities', 'value' => 'Vary by room'],
-                ['label' => 'Rates and availability', 'value' => 'Check current rates for your dates'],
+                ['label' => 'Bed and occupancy', 'value' => $heritageRoom['bed'] . ' · Up to ' . $heritageRoom['max_guests'] . ' guests'],
             ],
         ];
         require __DIR__ . '/include/ui/at-a-glance.php';
@@ -246,7 +246,7 @@ require __DIR__ . '/include/page-head.php';
           <ul data-room-comparison-shortlist-items></ul>
         </div>
         <div class="room-comparison-shortlist-actions">
-          <button class="button button-primary room-comparison-shortlist-review" type="button" data-room-shortlist-review disabled>Compare selected rooms (0/2)</button>
+          <button class="button button-primary room-comparison-shortlist-review" type="button" data-room-shortlist-review disabled>Select at least two rooms to compare</button>
           <button class="room-finder-reset" type="button" data-room-shortlist-reveal hidden>Show selected rooms</button>
           <button class="room-finder-reset" type="button" data-room-shortlist-clear>Clear shortlist</button>
         </div>
@@ -364,7 +364,7 @@ require __DIR__ . '/include/page-head.php';
               data-cta-id="booking-room-card"
               data-cta-location="room-card"
             >
-              Check availability
+              Check Heritage Room availability
             </a>
             <a
               class="text-link room-enquiry-link"
@@ -372,7 +372,7 @@ require __DIR__ . '/include/page-head.php';
               href="contact.php?room=<?= htmlspecialchars($roomSlug, ENT_QUOTES, 'UTF-8') ?>"
               data-cta-id="enquiry-room-card"
               data-cta-location="room-card"
-            >Ask about this room →</a>
+            >Request this room →</a>
 
           </div>
         </article>
@@ -515,7 +515,7 @@ require __DIR__ . '/include/ui/planning-path.php';
 
 <?php include __DIR__ . '/include/footer-v2.php'; ?>
 
-<script src="js/garh-v2.js"></script>
+<script src="<?= $htmlEscape($versionedAssetUrl('js/garh-v2.js')) ?>"></script>
 
 </body>
 </html>

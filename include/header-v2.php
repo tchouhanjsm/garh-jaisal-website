@@ -89,17 +89,17 @@ $e = static function ($value) {
         </div>
 <?php endif; ?>
 <?php endforeach; ?>
-        <a
-          class="nav-book"
-          href="<?= $e($bookingUrl) ?>"
-          target="_blank"
-          rel="noopener"
-          data-cta-id="booking-header"
-          data-cta-location="header-desktop"
-        >
-          Book Now
-        </a>
       </nav>
+      <a
+        class="nav-book"
+        href="<?= $e($bookingUrl) ?>"
+        target="_blank"
+        rel="noopener"
+        data-cta-id="booking-header"
+        data-cta-location="header-desktop"
+      >
+        Check availability
+      </a>
     </div>
   </div>
 </header>
@@ -137,6 +137,6 @@ $e = static function ($value) {
   <a href="tel:<?= htmlspecialchars($hotelPhone, ENT_QUOTES, 'UTF-8') ?>" class="mobile-cta-contact" data-cta-id="call-mobile-sticky" data-cta-location="mobile-sticky-bar">Call</a>
   <a href="<?= htmlspecialchars($whatsappUrl, ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener" class="mobile-cta-whatsapp" data-cta-id="whatsapp-mobile-sticky" data-cta-location="mobile-sticky-bar">WhatsApp</a>
   <a class="quick-enquiry-trigger" href="contact.php#contact-form" data-quick-enquiry-trigger>Enquire</a>
-  <a href="<?= htmlspecialchars($bookingUrl, ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener" class="mobile-cta-book" data-cta-id="booking-mobile-sticky" data-cta-location="mobile-sticky-bar">Book Now</a>
+  <a href="<?= htmlspecialchars($bookingUrl, ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener" class="mobile-cta-book" data-cta-id="booking-mobile-sticky" data-cta-location="mobile-sticky-bar">Book a room</a>
 </nav>
 <?php endif; ?>

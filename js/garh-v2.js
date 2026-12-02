@@ -744,7 +744,7 @@ document.addEventListener('DOMContentLoaded', () => {
         comparisonShortlistReview.disabled = selectedCards.length < 2;
         comparisonShortlistReview.textContent = selectedCards.length >= 2
           ? 'Compare selected rooms (' + selectedCards.length + ')'
-          : 'Compare selected rooms (' + selectedCards.length + '/2)';
+          : 'Select at least two rooms to compare';
         comparisonShortlistReview.setAttribute('aria-label', selectedCards.length >= 2
           ? 'Compare ' + selectedCards.length + ' selected rooms'
           : 'Select at least two rooms to compare');
@@ -1232,12 +1232,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const emptyMessage = tripTray.querySelector('[data-trip-empty]');
     const countBadge = tripTray.querySelector('[data-trip-count]');
     const status = tripTray.querySelector('[data-trip-status]');
-    const sendLink = tripTray.querySelector('[data-trip-send]');
+    const sendButton = tripTray.querySelector('[data-trip-send]');
     const contactLink = tripTray.querySelector('[data-trip-contact]');
     const tripStartDate = tripTray.querySelector('[data-trip-start-date]');
     const tripEndDate = tripTray.querySelector('[data-trip-end-date]');
     const tripTravellers = tripTray.querySelector('[data-trip-travellers]');
+    const preferredTime = tripTray.querySelector('[data-trip-preferred-time]');
+    const tripNote = tripTray.querySelector('[data-trip-note]');
     const tripDetailsError = tripTray.querySelector('[data-trip-details-error]');
+    const tripDateHint = tripTray.querySelector('[data-trip-date-hint]');
+    const overnightTripIds = new Set(['sleep-under-the-stars', 'swiss-tent-safari']);
 
     const validateTripDetails = () => {
       const startDate = tripStartDate ? tripStartDate.value.trim() : '';
@@ -1268,6 +1272,10 @@ document.addEventListener('DOMContentLoaded', () => {
       if (tripDetailsError) {
         tripDetailsError.textContent = errors.join(' ');
         tripDetailsError.hidden = errors.length === 0;
+      }
+      if (tripDateHint) {
+        const sameDay = startDate && startDate === endDate;
+        tripDateHint.hidden = !(sameDay && tripItems.some(item => overnightTripIds.has(item.id)));
       }
       return errors.length === 0;
     };
@@ -1321,39 +1329,36 @@ document.addEventListener('DOMContentLoaded', () => {
         : 'contact.php';
     };
 
-    const updateOutboundWhatsApp = () => {
-      if (!sendLink) return;
-      const base = sendLink.dataset.whatsappBase || '';
-      try {
-        const destination = new URL(base, window.location.href);
-        const selections = tripItems.map(item => '- ' + item.title).join('\n');
-        const startDate = tripStartDate ? tripStartDate.value.trim() : '';
-        const endDate = tripEndDate ? tripEndDate.value.trim() : '';
-        const travellerValue = tripTravellers ? tripTravellers.value.trim() : '';
-        const dateRange = startDate && endDate
-          ? startDate + ' to ' + endDate
-          : startDate
-            ? startDate + ' (end date to be confirmed)'
-            : endDate
-              ? 'start date to be confirmed, ending ' + endDate
-              : 'to be confirmed';
-        const travellerCount = travellerValue !== '' && Number.isSafeInteger(Number(travellerValue)) && Number(travellerValue) >= 1
-          ? String(Number(travellerValue))
-          : 'to be confirmed';
-        const message = "Hello, I'd like to plan a Jaisalmer trip with Garh Jaisal Haveli.\n" +
-          "Please share current rates, availability and confirmed arrangements for these options:\n" +
-          selections + "\nTravel dates: " + dateRange + ".\nNumber of travellers: " + travellerCount +
-          ".\nPlease confirm what can be arranged for my dates.";
-        destination.searchParams.set('text', message);
-        sendLink.href = destination.toString();
-      } catch {
-        sendLink.href = base || '#';
-      }
-      validateTripDetails();
+    const buildWhatsAppDraft = () => {
+      const destination = new URL(sendButton.dataset.whatsappBase);
+      const selections = tripItems.map(item => '- ' + item.title).join('\n');
+      const startDate = tripStartDate ? tripStartDate.value.trim() : '';
+      const endDate = tripEndDate ? tripEndDate.value.trim() : '';
+      const travellerValue = tripTravellers ? tripTravellers.value.trim() : '';
+      const dateRange = startDate && endDate
+        ? startDate + ' to ' + endDate
+        : startDate
+          ? startDate + ' (end date to be confirmed)'
+          : endDate
+            ? 'start date to be confirmed, ending ' + endDate
+            : 'to be confirmed';
+      const travellerCount = travellerValue !== '' && Number.isSafeInteger(Number(travellerValue)) && Number(travellerValue) >= 1
+        ? String(Number(travellerValue))
+        : 'to be confirmed';
+      const message = "Hello, I'd like to plan a Jaisalmer trip with Garh Jaisal Haveli.\n" +
+        "Please share current rates, availability and confirmed arrangements for these options:\n" +
+        selections + "\nTravel dates: " + dateRange + ".\nNumber of travellers: " + travellerCount +
+        ".\nPlease confirm what can be arranged for my dates.";
+      const optionalDetails = [
+        preferredTime?.value.trim() && 'Preferred service date or time: ' + preferredTime.value.trim(),
+        tripNote?.value.trim() && 'Pickup or trip notes: ' + tripNote.value.trim()
+      ].filter(Boolean);
+      destination.searchParams.set('text', [message, ...optionalDetails].join('\n'));
+      return destination.href;
     };
 
     [tripStartDate, tripEndDate, tripTravellers].forEach((field) => {
-      if (field) field.addEventListener('input', updateOutboundWhatsApp);
+      if (field) field.addEventListener('input', validateTripDetails);
     });
 
     const refreshAddButtons = () => {
@@ -1392,7 +1397,7 @@ document.addEventListener('DOMContentLoaded', () => {
       trigger.hidden = !hasItems;
       countBadge.textContent = String(tripItems.length);
       clearButton.hidden = !hasItems;
-      sendLink.hidden = !hasItems;
+      sendButton.hidden = !hasItems;
       emptyMessage.hidden = hasItems;
       itemsList.replaceChildren();
 
@@ -1423,9 +1428,10 @@ document.addEventListener('DOMContentLoaded', () => {
         if (tripStartDate) tripStartDate.value = '';
         if (tripEndDate) tripEndDate.value = '';
         if (tripTravellers) tripTravellers.value = '';
-        validateTripDetails();
+        if (preferredTime) preferredTime.value = '';
+        if (tripNote) tripNote.value = '';
       }
-      updateOutboundWhatsApp();
+      validateTripDetails();
       updateContactHandoff();
       refreshAddButtons();
     };
@@ -1527,18 +1533,20 @@ document.addEventListener('DOMContentLoaded', () => {
       setPanelOpen(false, false);
       renderTripTray();
     });
-    sendLink.addEventListener('click', (event) => {
-      if (!tripItems.length) {
-        event.preventDefault();
-        return;
-      }
+    sendButton.addEventListener('click', () => {
+      if (!tripItems.length) return;
       if (!validateTripDetails()) {
-        event.preventDefault();
         if (tripEndDate && tripEndDate.getAttribute('aria-invalid') === 'true') {
           tripEndDate.focus();
         } else if (tripTravellers && tripTravellers.getAttribute('aria-invalid') === 'true') {
           tripTravellers.focus();
         }
+        return;
+      }
+      try {
+        window.open(buildWhatsAppDraft(), '_blank', 'noopener,noreferrer');
+      } catch {
+        status.textContent = 'WhatsApp is unavailable. Continue to the contact form to send your shortlist.';
         return;
       }
       trackIntentEvent('trip_send_intent', {
@@ -1587,7 +1595,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const forced = item.classList.contains('is-open');
     const dismissed = item.classList.contains('is-dismissed');
     const live = !forced && !dismissed && (item.matches(':hover') || item.matches(':focus-within'));
-    const compactNavigation = window.matchMedia('(max-width:1366px)').matches;
+    const compactNavigation = window.matchMedia('(max-width:1080px)').matches;
     const open = forced || (!compactNavigation && live);
     toggle.setAttribute('aria-expanded', String(open));
     const label = toggle.dataset.label || '';
@@ -1645,7 +1653,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;
 
-    const compactNavigation = window.matchMedia('(max-width:1366px)').matches;
+    const compactNavigation = window.matchMedia('(max-width:1080px)').matches;
     const hasOpenSubmenu = items.some((item) => item.classList.contains('is-open'));
     if (compactNavigation && nav.classList.contains('is-open') && !hasOpenSubmenu) {
       setMenu(false);

@@ -97,7 +97,7 @@ test('Packages hub presents two clear, responsive experience categories', async 
   await expect(categories.nth(1).locator('a')).toHaveAttribute('href', 'car-tours.php');
 
   const heroLink = page.locator('.package-hero-content a[href="#experience-categories"]');
-  await expect(heroLink).toContainText('Explore tour categories');
+  await expect(heroLink).toContainText('Compare tours');
   await expect(page.locator('#experience-categories')).toHaveCSS('scroll-margin-top', '96px');
 });
 
@@ -123,6 +123,12 @@ test('Packages hub keeps a concise category-first discovery sequence', async ({ 
   expect(positions.every(position => position >= 0)).toBeTruthy();
   expect(positions).toEqual([...positions].sort((a, b) => a - b));
 
+  const quickCompare = page.locator('.experience-quick-compare');
+  await expect(quickCompare.getByRole('listitem')).toHaveCount(5);
+  await expect(quickCompare.locator('a[href="sunset-camel-safari.php"]')).toBeVisible();
+  await expect(quickCompare).toContainText('Back in Jaisalmer the same evening.');
+  await expect(quickCompare).toContainText('Swiss Deluxe Tent');
+
   const categoryLinks = page.locator('#experience-categories .package-category-link');
   await expect(categoryLinks).toHaveCount(2);
   await expect(categoryLinks.nth(0)).toHaveAttribute('href', 'desert-safari.php');
@@ -141,7 +147,7 @@ test('home page exposes clear primary discovery paths', async ({ page }, testInf
   await expect(discovery.locator('a')).toHaveCount(3);
   await expect(discovery.locator('a[href="room.php"]')).toContainText('Stay inside the Fort');
   await expect(discovery.locator('a[href="pack.php"]')).toContainText('Plan an experience');
-  await expect(discovery.locator('a[href="roof.php"]')).toContainText('Dine on the rooftop');
+  await expect(discovery.locator('a[href="restaurant.php"]')).toContainText('Dine on the rooftop');
 });
 
 test('home page surfaces fort arrival constraints and keeps key discovery sections addressable', async ({ page }, testInfo) => {
@@ -154,7 +160,7 @@ test('home page surfaces fort arrival constraints and keeps key discovery sectio
   await expect(arrivalNote).toBeVisible();
   await expect(arrivalNote.getByRole('heading', { name: 'Arriving inside the fort' })).toBeVisible();
   await expect(arrivalNote).toContainText('Vehicles cannot enter Jaisalmer Fort');
-  await expect(arrivalNote).toContainText('confirm current reception hours');
+  await expect(arrivalNote).toContainText('Walk from Fort Parking');
   await expect(arrivalNote).not.toContainText('7:00 AM–10:30 PM');
   await expect(arrivalNote.getByRole('link', { name: 'Read the arrival guide' })).toHaveAttribute('href', 'direction.php');
   await expect(arrivalNote.getByRole('link', { name: 'send an arrival enquiry' }))
@@ -239,12 +245,12 @@ test('Rooms page presents all registered rooms with useful comparison and bookin
     'Booking category',
     'Floor layout',
     'Room facilities',
-    'Rates and availability',
+    'Bed and occupancy',
   ]);
   await expect(roomFacts.locator('dd').nth(0)).toHaveText('Heritage Room');
   await expect(roomFacts.locator('dd').nth(1)).toHaveText('Ground floor and first floor');
   await expect(roomFacts.locator('dd').nth(2)).toHaveText('Vary by room');
-  await expect(roomFacts.locator('dd').nth(3)).toHaveText('Check current rates for your dates');
+  await expect(roomFacts.locator('dd').nth(3)).toHaveText('King-size bed · Up to 2 guests');
   await expect(page.locator('#room-directory')).toHaveCount(1);
   await expect(page.getByRole('heading', { level: 2, name: 'Choose the room that feels right.' })).toBeVisible();
 

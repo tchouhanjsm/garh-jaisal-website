@@ -71,7 +71,9 @@ test('Trip tray combines a selected room and experience, then prepares travel co
   await page.locator('[data-trip-end-date]').fill('2026-11-14');
   await page.locator('[data-trip-travellers]').fill('3');
 
-  const messageHref = await page.locator('[data-trip-send]').getAttribute('href');
+  await page.evaluate(() => { window.open = url => { window.testWhatsAppDraft = url; }; });
+  await page.locator('[data-trip-send]').click();
+  const messageHref = await page.evaluate(() => window.testWhatsAppDraft);
   const message = new URL(messageHref).searchParams.get('text');
   expect(message).toContain(roomName);
   expect(message).toContain('Overnight Safari in a Swiss Tent');
@@ -112,7 +114,9 @@ test('Trip tray travel details validate date order and remain optional, tab-only
   await expect(startDate).toHaveValue('');
   await expect(endDate).toHaveValue('');
   await expect(travellers).toHaveValue('');
-  let draft = new URL(await send.getAttribute('href')).searchParams.get('text');
+  await page.evaluate(() => { window.open = url => { window.testWhatsAppDraft = url; }; });
+  await send.click();
+  let draft = new URL(await page.evaluate(() => window.testWhatsAppDraft)).searchParams.get('text');
   expect(draft).toContain('Travel dates: to be confirmed.');
   expect(draft).toContain('Number of travellers: to be confirmed.');
 
@@ -122,12 +126,9 @@ test('Trip tray travel details validate date order and remain optional, tab-only
   await expect(error).toBeVisible();
   await expect(error).toContainText('Travel end date must be on or after the start date.');
 
-  let popupOpened = false;
-  const observePage = () => { popupOpened = true; };
-  page.context().on('page', observePage);
+  await page.evaluate(() => { window.testWhatsAppDraft = null; });
   await send.click();
-  page.context().off('page', observePage);
-  expect(popupOpened, 'Invalid travel dates must not open a WhatsApp draft').toBe(false);
+  expect(await page.evaluate(() => window.testWhatsAppDraft), 'Invalid travel dates must not open a draft').toBeNull();
   await expect(endDate).toBeFocused();
 
   await endDate.fill('2026-11-18');
@@ -136,16 +137,14 @@ test('Trip tray travel details validate date order and remain optional, tab-only
   await expect(travellers).toHaveAttribute('aria-invalid', 'true');
   await expect(error).toContainText('Enter a whole number of travellers greater than zero');
 
-  popupOpened = false;
-  page.context().on('page', observePage);
   await send.click();
-  page.context().off('page', observePage);
-  expect(popupOpened, 'Invalid traveller count must not open a WhatsApp draft').toBe(false);
+  expect(await page.evaluate(() => window.testWhatsAppDraft), 'Invalid traveller count must not open a draft').toBeNull();
   await expect(travellers).toBeFocused();
 
   await travellers.fill('2');
   await expect(error).toBeHidden();
-  draft = new URL(await send.getAttribute('href')).searchParams.get('text');
+  await send.click();
+  draft = new URL(await page.evaluate(() => window.testWhatsAppDraft)).searchParams.get('text');
   expect(draft).toContain('Travel dates: 2026-11-14 to 2026-11-18.');
   expect(draft).toContain('Number of travellers: 2.');
 

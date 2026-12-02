@@ -20,12 +20,22 @@ test.describe('Unified Trip shortlist to Contact', () => {
     await page.locator('[data-trip-end-date]').fill('2026-12-13');
     await page.locator('[data-trip-travellers]').fill('2');
 
+    await page.getByLabel('Preferred service date or time').fill('Dinner at 7 pm');
+    await page.getByLabel('Pickup or trip notes').fill('Two bags');
+    await page.evaluate(() => { window.open = url => { window.testWhatsAppDraft = url; }; });
+    const send = page.locator('[data-trip-send]');
+    await expect(send).not.toHaveAttribute('href');
+    await send.click();
+    const whatsapp = new URL(await page.evaluate(() => window.testWhatsAppDraft));
+    expect(whatsapp.searchParams.get('text')).toContain('Preferred service date or time: Dinner at 7 pm');
+    expect(whatsapp.searchParams.get('text')).toContain('Pickup or trip notes: Two bags');
+
     const contactLink = page.locator('[data-trip-contact]');
     await expect(contactLink).toBeVisible();
     const target = new URL(await contactLink.getAttribute('href'), 'http://127.0.0.1:8080');
     expect(target.pathname).toBe('/contact.php');
     expect(target.searchParams.getAll('trip[]')).toEqual(['heritage-room-stay', 'sunset-camel-safari']);
-    expect(target.search).not.toMatch(/2026-12-10|2026-12-13|traveller|travellers|start-date/i);
+    expect(target.search).not.toMatch(/2026-12-10|2026-12-13|traveller|travellers|start-date|Dinner|bags/i);
 
     await contactLink.click();
     await expect(page).toHaveURL(/\/contact\.php\?trip/);

@@ -72,7 +72,7 @@ if (!$isQuickEnquiry) {
 
 <?php if (!$isQuickEnquiry): ?>
   <?php include __DIR__ . '/include/footer-v2.php'; ?>
-  <script src="js/garh-v2.js"></script>
+  <script src="<?= $htmlEscape($versionedAssetUrl('js/garh-v2.js')) ?>"></script>
 <?php else: ?>
   <script src="<?= $htmlEscape($versionedAssetUrl('js/quick-enquiry.js')) ?>" defer></script>
 <?php endif; ?>

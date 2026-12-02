@@ -37,7 +37,7 @@ test('Fort at Dusk tokens, CTA contrast and responsive navigation remain usable'
   const width = page.viewportSize().width;
   const navToggle = page.locator('.nav-toggle');
   const nav = page.locator('#main-nav');
-  if (width <= 1366) {
+  if (width <= 1080) {
     await expect(navToggle).toBeVisible();
     const toggleBox = await navToggle.boundingBox();
     expect(toggleBox).not.toBeNull();

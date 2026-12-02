@@ -126,9 +126,9 @@ require __DIR__ . '/include/page-head.php';
         <p>Settle in above the sandstone rooftops at Garh Jaisal's Kitchen. <?= $menuOwnerConfirmed ? 'Browse the menu and ask us' : 'Ask us' ?> about dietary options and table availability.</p>
         <div class="actions">
           <a class="button button-primary" href="#reserve" data-cta-id="enquiry-restaurant-table" data-cta-location="restaurant-hero">Enquire about a table</a>
-          <a class="button button-light" href="<?= e($waLink) ?>" target="_blank" rel="noopener" data-cta-id="whatsapp-restaurant-hero" data-cta-location="restaurant-hero">WhatsApp</a>
+          <a class="button button-light" href="#menu"><?= $menuOwnerConfirmed ? 'View the menu' : 'Ask about the menu' ?></a>
         </div>
-        <p class="restaurant-rooftop-link"><a href="#menu"><?= $menuOwnerConfirmed ? 'View the menu' : 'Ask about the menu' ?></a> · <a href="roof.php">Explore rooftop dining</a></p>
+        <p class="restaurant-rooftop-link"><a href="roof.php">Explore rooftop dining</a> · <a href="<?= e($waLink) ?>" target="_blank" rel="noopener" data-cta-id="whatsapp-restaurant-hero" data-cta-location="restaurant-hero">WhatsApp</a></p>
       </div>
 
       <div class="restaurant-hero-media">
@@ -143,10 +143,14 @@ require __DIR__ . '/include/page-head.php';
 
     <div class="site-shell restaurant-hours" aria-label="Dining information">
       <div><span>Dinner hours · Last seating <?= e($lastSeatingLabel) ?></span><strong><?= e($dinnerHoursLabel) ?></strong></div>
-      <div><span>Menu</span><strong>Ask about current dishes and prices</strong></div>
+      <div><span>Menu</span><strong><a href="#menu"><?= $menuOwnerConfirmed ? 'View dishes and prices' : 'Ask about the menu' ?></a></strong></div>
       <div><span>Table availability</span><strong>Confirm for your preferred date and time</strong></div>
     </div>
   </section>
+
+<?php require __DIR__ . '/include/ui/dining-menu.php'; ?>
+
+<?php require __DIR__ . '/include/ui/dining-reservation.php'; ?>
 
   <?php
   $guestDecisionContext = 'dining';
@@ -186,7 +190,6 @@ require __DIR__ . '/include/page-head.php';
         <h2 id="restaurant-instagram-title">More moments from the rooftop.</h2>
         <p>See new restaurant photos and reels on the Garh Jaisal Haveli Instagram profile.</p>
         <a class="button button-primary" href="<?= e($instagramUrl) ?>" target="_blank" rel="noopener">Follow @garhjaisal <span aria-hidden="true">↗</span></a>
-        <p class="restaurant-instagram-note">A lightweight profile link keeps this page quick to load. Individual posts and reels can be featured when their direct URLs are approved.</p>
       </aside>
     </div>
   </section>
@@ -208,8 +211,6 @@ require __DIR__ . '/include/page-head.php';
       </div>
     </div>
   </section>
-
-<?php require __DIR__ . '/include/ui/dining-menu.php'; ?>
 
   <section class="section restaurant-info-section">
     <div class="site-shell restaurant-info-grid">
@@ -262,8 +263,6 @@ require __DIR__ . '/include/page-head.php';
       </div>
     </div>
   </section>
-
-<?php require __DIR__ . '/include/ui/dining-reservation.php'; ?>
 
   <section class="section site-faq restaurant-faq" aria-labelledby="restaurant-faq-title">
     <div class="site-shell">

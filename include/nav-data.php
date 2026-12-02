@@ -10,8 +10,18 @@
 return [
     'main' => [
         [
+            'key' => 'stay',
+            'label' => 'Stay',
+            'url' => 'room.php',
+            'active' => ['rooms'],
+            'children' => [
+                ['label' => 'Heritage rooms', 'url' => 'room.php'],
+                ['label' => 'Book direct', 'url' => 'book-rooms-in-jaisalmer.php'],
+            ],
+        ],
+        [
             'key' => 'about',
-            'label' => 'About',
+            'label' => 'The Haveli',
             'url' => 'about.php',
             'active' => ['about', 'gallery'],
             'children' => [
@@ -20,25 +30,14 @@ return [
             ],
         ],
         [
-            'key' => 'stay',
-            'label' => 'Stay',
-            'url' => 'room.php',
-            'active' => ['rooms'],
-            'children' => [
-                ['label' => 'Heritage rooms', 'url' => 'room.php'],
-                ['label' => 'Book direct', 'url' => 'book-rooms-in-jaisalmer.php'],
-                ['label' => 'Swiss tent desert stay', 'url' => 'swiss-tent-safari.php'],
-            ],
-        ],
-        [
             'key' => 'dining',
             'label' => 'Dining',
-            'url' => 'roof.php',
+            'url' => 'restaurant.php',
             'active' => ['dining'],
         ],
         [
             'key' => 'packages',
-            'label' => 'Packages',
+            'label' => 'Experiences',
             'url' => 'pack.php',
             'active' => ['packages'],
             'groups' => [
@@ -67,25 +66,19 @@ return [
                     ],
                 ],
             ],
-            'footer_link' => ['label' => 'All packages', 'url' => 'pack.php'],
+            'footer_link' => ['label' => 'All experiences', 'url' => 'pack.php'],
         ],
         [
             'key' => 'directions',
-            'label' => 'Directions',
+            'label' => 'Plan your visit',
             'url' => 'direction.php',
-            'active' => ['directions'],
-        ],
-        [
-            'key' => 'blog',
-            'label' => 'Blog',
-            'url' => 'blog.php',
-            'active' => ['blog'],
-        ],
-        [
-            'key' => 'contact',
-            'label' => 'Contact',
-            'url' => 'contact.php',
-            'active' => ['contact'],
+            'active' => ['directions', 'blog', 'contact'],
+            'children' => [
+                ['label' => 'Arrival and directions', 'url' => 'direction.php'],
+                ['label' => 'Build a trip', 'url' => 'catalogue.php'],
+                ['label' => 'Travel journal', 'url' => 'blog.php'],
+                ['label' => 'Contact', 'url' => 'contact.php'],
+            ],
         ],
     ],
 
@@ -95,7 +88,6 @@ return [
             'children' => [
                 ['label' => 'Heritage Rooms', 'url' => 'room.php'],
                 ['label' => 'Book direct guide', 'url' => 'book-rooms-in-jaisalmer.php'],
-                ['label' => 'Rooftop dining', 'url' => 'roof.php'],
                 ['label' => 'Garh Jaisal’s Kitchen', 'url' => 'restaurant.php'],
             ],
         ],

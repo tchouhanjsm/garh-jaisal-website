@@ -25,7 +25,7 @@ const pages = [
       ['Booking category', 'Heritage Room'],
       ['Floor layout', 'Ground floor and first floor'],
       ['Room facilities', 'Vary by room'],
-      ['Rates and availability', 'Check current rates for your dates'],
+      ['Bed and occupancy', 'King-size bed · Up to 2 guests'],
     ],
   },
   {

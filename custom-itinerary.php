@@ -36,7 +36,7 @@ $builderDescription = $isRajasthan
 
 $breadcrumbs = [
     ['label' => 'Home', 'href' => '/'],
-    ['label' => 'Packages', 'href' => '/pack.php'],
+    ['label' => 'Experiences', 'href' => '/pack.php'],
     ['label' => 'Car & City Tours', 'href' => '/car-tours.php'],
     ['label' => $isRajasthan ? 'Rajasthan tour enquiry' : 'Build your own route'],
 ];

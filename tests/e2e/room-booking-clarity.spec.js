@@ -27,7 +27,7 @@ test('every room card preserves the primary booking and secondary selected-room 
 
     const booking = card.locator('a.room-book');
     await expect(booking, name + ': primary availability action').toBeVisible();
-    await expect(booking).toHaveText('Check availability');
+    await expect(booking).toHaveText('Check Heritage Room availability');
     const bookingHref = await booking.getAttribute('href');
     expect(bookingHref, name + ': booking token and original serialization are preserved')
       .toContain(BOOKING_URL);
@@ -44,7 +44,7 @@ test('every room card preserves the primary booking and secondary selected-room 
     const enquiry = card.locator('a.room-enquiry-link');
     await expect(enquiry, name + ': secondary enquiry action').toBeVisible();
     await expect(enquiry).toHaveAttribute('href', 'contact.php?room=' + slug);
-    await expect(enquiry).toContainText('Ask about this room');
+    await expect(enquiry).toContainText('Request this room');
 
     const actionOrder = await card.locator('.room-card-body').evaluate(body => {
       const primary = body.querySelector('a.room-book');

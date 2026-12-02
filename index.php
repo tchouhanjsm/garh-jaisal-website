@@ -97,7 +97,7 @@ require __DIR__ . '/include/page-head.php';
     <h1>Wake up inside Jaisalmer Fort.</h1>
 
     <p>
-      Stay in an individually styled heritage room, dine on the rooftop and explore Jaisalmer through guided walks, desert safaris and private journeys.
+      Stay in one of seven individually styled heritage rooms, dine above the rooftops and explore Jaisalmer with local guides.
     </p>
 
     <div class="actions">
@@ -142,7 +142,7 @@ require __DIR__ . '/include/page-head.php';
       <span><strong>Plan an experience</strong><small>Desert and city tours</small></span>
       <span class="home-discovery-arrow" aria-hidden="true">↗</span>
     </a>
-    <a class="home-discovery-link" href="roof.php">
+    <a class="home-discovery-link" href="restaurant.php">
       <span class="home-discovery-number" aria-hidden="true">03</span>
       <span><strong>Dine on the rooftop</strong><small>Explore rooftop dining</small></span>
       <span class="home-discovery-arrow" aria-hidden="true">↗</span>
@@ -155,77 +155,11 @@ require __DIR__ . '/include/page-head.php';
     <div class="home-arrival-note-copy">
       <p class="eyebrow">Before you arrive</p>
       <h2 id="home-arrival-title">Arriving inside the fort</h2>
-      <p><strong>Vehicles cannot enter Jaisalmer Fort.</strong> The final stretch to Garh Jaisal Haveli is on foot through the fort lanes. Contact the hotel before travelling to confirm current reception hours and any late-arrival arrangements, or <a href="contact.php?topic=arrival">send an arrival enquiry</a>.</p>
+      <p><strong>Vehicles cannot enter Jaisalmer Fort.</strong> Walk from Fort Parking through the fort lanes. For a late arrival, <a href="contact.php?topic=arrival">send an arrival enquiry</a>.</p>
     </div>
     <a class="button button-primary" href="direction.php">Read the arrival guide</a>
   </div>
 </section>
-
-<section class="section intro home-place-story" data-story-reveal>
-  <div class="site-shell intro-grid">
-
-    <div class="intro-copy">
-
-      <p class="eyebrow">The place</p>
-
-      <h2>Experience the Golden City from inside its living Fort.</h2>
-
-      <p>
-        Wake to the sandstone lanes of a living fort, then return to a heritage
-        room with its own character. Make the Golden City your base for desert,
-        culture and private journeys.
-      </p>
-
-      <div class="feature-list">
-
-        <article class="feature">
-          <span class="feature-num">01</span>
-          <div>
-            <h3>Inside Jaisalmer Fort</h3>
-            <p>
-              Make the living Fort part of the stay, not just a place to visit
-              between transfers.
-            </p>
-          </div>
-        </article>
-
-        <article class="feature">
-          <span class="feature-num">02</span>
-          <div>
-            <h3>Rooftop views</h3>
-            <p>
-              Take in the sandstone skyline over a meal. Ask the team to confirm
-              the current menu, service hours and table availability.
-            </p>
-          </div>
-        </article>
-
-        <article class="feature">
-          <span class="feature-num">03</span>
-          <div>
-            <h3>Help with arrival</h3>
-            <p>
-              Get the practical details before you travel: where vehicles stop,
-              the final walk through the Fort and any assistance that can be
-              confirmed for your arrival time.
-            </p>
-          </div>
-        </article>
-
-      </div>
-
-    </div>
-
-    <div class="image-panel">
-      <img
-        src="<?= htmlspecialchars($homeHeritageIntro['src'], ENT_QUOTES, 'UTF-8') ?>" <?= gj_image_dimension_attributes($homeHeritageIntro['src'], '(max-width: 800px) 100vw, 50vw') ?>
-        alt="<?= htmlspecialchars($homeHeritageIntro['alt'], ENT_QUOTES, 'UTF-8') ?>"
-        loading="lazy" decoding="async">
-    </div>
-
-  </div>
-</section>
-
 
   <section class="section home-rooms" id="rooms-preview" data-story-reveal aria-labelledby="rooms-preview-title">
     <?php
@@ -235,7 +169,7 @@ require __DIR__ . '/include/page-head.php';
       <div class="section-head">
         <div><p class="eyebrow">Stay</p><h2 id="rooms-preview-title">Find your room inside the Fort.</h2></div>
         <div class="home-room-section-intro">
-          <p>See the rooms before you choose. Compare their character and details, then check current rates, availability and room-specific facilities for your dates.</p>
+          <p>One Heritage Room category, seven interiors. Each room has a king-size bed for up to two guests.</p>
           <a
             class="button button-primary home-room-section-booking"
             href="<?= htmlspecialchars($bookingUrl, ENT_QUOTES, 'UTF-8') ?>"
@@ -264,8 +198,32 @@ require __DIR__ . '/include/page-head.php';
           </article>
         <?php endforeach; ?>
       </div>
+      <div class="actions"><a class="button button-light" href="room.php">See all seven rooms</a></div>
     </div>
   </section>
+
+<section class="section intro home-place-story" data-story-reveal>
+  <div class="site-shell intro-grid">
+
+    <div class="intro-copy">
+
+      <p class="eyebrow">The place</p>
+
+      <h2>A Chouhan family haveli inside the Fort.</h2>
+      <p>The Chouhan family runs this restored sandstone haveli. Step outside and you are already in the lanes of Jaisalmer Fort.</p>
+      <a class="text-link" href="about.php">Read the haveli’s story →</a>
+
+    </div>
+
+    <div class="image-panel">
+      <img
+        src="<?= htmlspecialchars($homeHeritageIntro['src'], ENT_QUOTES, 'UTF-8') ?>" <?= gj_image_dimension_attributes($homeHeritageIntro['src'], '(max-width: 800px) 100vw, 50vw') ?>
+        alt="<?= htmlspecialchars($homeHeritageIntro['alt'], ENT_QUOTES, 'UTF-8') ?>"
+        loading="lazy" decoding="async">
+    </div>
+
+  </div>
+</section>
 
 <section class="section section-feature home-rooftop" id="rooftop-dining" data-story-reveal aria-labelledby="rooftop-dining-title">
   <div class="site-shell wide-feature">
@@ -276,13 +234,7 @@ require __DIR__ . '/include/page-head.php';
       <h2 id="rooftop-dining-title">Rooftop dining, with the Golden City around you.</h2>
 
       <p>
-        Take a seat above the sandstone rooftops at Garh Jaisal's Kitchen.
-        Ask about the current dishes, service hours and table availability
-        before you make the evening's plan.
-      </p>
-
-      <p>
-        Candle-light dinners can also be arranged on the rooftop terrace.
+        View the menu or request a candlelight dinner at Garh Jaisal’s Kitchen, overlooking the sandstone rooftops.
       </p>
 
       <div class="actions">
@@ -313,9 +265,7 @@ require __DIR__ . '/include/page-head.php';
       </div>
 
       <p>
-        Choose the kind of desert memory you want to make: an evening among
-        the dunes, a cultural programme or a night beneath the open sky.
-        Routes, timings and inclusions are confirmed for your date.
+        Return after sunset or spend a night in the desert. <a href="pack.php#experience-categories">Compare the tours</a>.
       </p>
     </div>
 
@@ -340,7 +290,7 @@ require __DIR__ . '/include/page-head.php';
           </p>
 
           <a class="text-link" href="sunset-camel-safari.php">
-            Explore desert trips →
+            View the sunset safari →
           </a>
         </div>
       </article>
@@ -454,40 +404,12 @@ require __DIR__ . '/include/page-head.php';
         <h2 id="arrival-guide-title">Arriving at the fort is part of the experience.</h2>
       </div>
 
-      <p>Save these four steps for your arrival day.</p>
-    </div>
-
-    <div class="steps">
-
-      <div class="step">
-        <span>01</span>
-        <strong>Reach Fort Parking</strong>
-        <span>Your vehicle drop-off point outside the fort.</span>
-      </div>
-
-      <div class="step">
-        <span>02</span>
-        <strong>Call the hotel</strong>
-        <span>Let our team know that you have arrived.</span>
-      </div>
-
-      <div class="step">
-        <span>03</span>
-        <strong>Ask about arrival assistance</strong>
-        <span>Contact the hotel before travelling to ask whether help can be arranged; wait for confirmation before relying on it.</span>
-      </div>
-
-      <div class="step">
-        <span>04</span>
-        <strong>Walk to Garh Jaisal</strong>
-        <span>A short walk through the living fort.</span>
-      </div>
-
+      <p>Ask us before travelling if you need help with luggage or a late arrival.</p>
     </div>
 
     <div class="callout">
       <p>
-        <strong>Need help with your arrival?</strong> <a href="contact.php?topic=arrival">Send your arrival details</a> before travelling.
+        Use the arrival guide for the drop-off pin, walking route and driver instructions.
       </p>
 
       <a class="button" href="direction.php">
@@ -581,11 +503,11 @@ $ctaBand = [
     'section_class' => 'section final-cta',
     'inner_class' => 'site-shell final-cta-inner',
     'eyebrow' => 'Plan your stay',
-    'title' => 'Your Jaisalmer story starts inside the Fort.',
-    'text' => 'Choose your room, understand the final walk into the Fort, and ask about the city or desert experiences that fit your trip.',
+    'title' => 'Stay inside Jaisalmer Fort.',
+    'text' => 'Check current Heritage Room rates for your dates.',
     'actions_class' => 'actions',
     'primary' => [
-        'label' => 'Book your stay',
+        'label' => 'Check availability',
         'href' => $bookingUrl,
         'class' => 'button button-primary',
         'target' => '_blank',
@@ -609,6 +531,6 @@ require __DIR__ . '/include/ui/cta-band.php';
 </main>
 
 <?php include __DIR__ . '/include/footer-v2.php'; ?>
-<script src="js/garh-v2.js"></script>
+<script src="<?= $htmlEscape($versionedAssetUrl('js/garh-v2.js')) ?>"></script>
 </body>
 </html>

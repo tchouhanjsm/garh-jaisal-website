@@ -107,7 +107,7 @@ test('skip link is the first tab stop and transfers focus to main content', asyn
 });
 
 test('compact navigation Escape closes the submenu and restores focus to its toggle', async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== 'desktop-1280', 'Compact navigation keyboard behavior is checked once');
+  test.skip(testInfo.project.name !== 'mobile-390', 'Compact navigation keyboard behavior is checked once');
   await page.goto('/');
   const navToggle = page.locator('.nav-toggle');
   const nav = page.locator('#main-nav');
@@ -125,6 +125,12 @@ test('compact navigation Escape closes the submenu and restores focus to its tog
   await expect(toggle).toHaveAttribute('aria-expanded', 'false');
   await expect(item.locator('.nav-sub')).toBeHidden();
   await expect(nav, 'Escape should close the submenu before closing the overall compact menu').toBeVisible();
+  await page.setViewportSize({ width: 320, height: 430 });
+  await nav.getByRole('button', { name: 'Show Plan your visit submenu' }).click();
+  const contact = nav.getByRole('link', { name: 'Contact', exact: true });
+  await contact.click();
+  await expect(page).toHaveURL(/contact\.php$/);
+
 });
 
 test('shared design tokens and primitives are defined with responsive and reduced-motion guards', async ({ page }, testInfo) => {

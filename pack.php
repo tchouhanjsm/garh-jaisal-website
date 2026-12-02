@@ -61,7 +61,7 @@ $experienceDurationLabel = static function ($duration) {
 require_once __DIR__ . '/include/schema.php';
 $breadcrumbs = [
     ['label' => 'Home', 'href' => '/'],
-    ['label' => 'Packages'],
+    ['label' => 'Experiences'],
 ];
 $breadcrumbSchema = gj_schema_breadcrumb_list($siteUrl, '/pack.php', $breadcrumbs);
 $faqItems = [
@@ -120,14 +120,12 @@ require __DIR__ . '/include/page-head.php';
 
     <div class="site-shell package-hero-content">
       <?php require __DIR__ . '/include/ui/breadcrumb.php'; ?>
-      <p class="eyebrow">Packages and experiences</p>
-      <h1>Jaisalmer desert experiences and tours.</h1>
+      <h1>Jaisalmer tours and desert safaris.</h1>
       <p>
-        Stay inside Jaisalmer Fort, then choose a desert safari or a guided tour
-        that fits the time you have in Jaisalmer.
+        Choose a desert safari, guided city tour or private Rajasthan journey.
       </p>
       <div class="actions">
-        <a class="button button-primary" href="#experience-categories">Explore tour categories</a>
+        <a class="button button-primary" href="#experience-categories">Compare tours</a>
         <a class="button button-light" href="#tanot-trip">Tanot Temple trip</a>
       </div>
     </div>
@@ -137,28 +135,40 @@ require __DIR__ . '/include/page-head.php';
     <div class="site-shell">
       <div class="section-head">
         <div>
-          <p class="eyebrow">Choose your experience</p>
-          <h2 id="experience-categories-title">Find your kind of journey.</h2>
+          <h2 id="experience-categories-title">Compare popular tours</h2>
         </div>
-        <p>Find the experience that suits your trip.</p>
       </div>
 
-      <nav class="actions" aria-label="Travel service shortcuts">
-        <a class="button button-secondary" href="desert-safari.php">Desert safaris</a>
-        <a class="button button-secondary" href="city-tour.php">Walking tours</a>
-        <a class="button button-secondary" href="car-tours.php#proposed-itineraries">Private day tours</a>
+      <ul class="experience-quick-compare">
+        <?php foreach (['sunset-camel-safari', 'sleep-under-the-stars', 'swiss-tent-safari', 'half-day-jaisalmer-tour', 'full-day-jaisalmer-tour'] as $slug): ?>
+          <?php if (!isset($visibleExperiences[$slug])) { continue; } ?>
+          <?php
+          $choice = $visibleExperiences[$slug];
+          $facts = $choice['at_a_glance'];
+          $comparisonDetail = $slug === 'sunset-camel-safari'
+              ? 'Back in Jaisalmer the same evening.'
+              : ($facts['Focus'] ?? $facts['Accommodation'] ?? $facts['Overnight'] ?? '');
+          ?>
+          <li>
+            <a href="<?= htmlspecialchars($slug, ENT_QUOTES, 'UTF-8') ?>.php"><?= htmlspecialchars($choice['menu_label'], ENT_QUOTES, 'UTF-8') ?></a>
+            <span><?= htmlspecialchars($facts['Duration'] ?? '', ENT_QUOTES, 'UTF-8') ?></span>
+            <p><?= htmlspecialchars($comparisonDetail, ENT_QUOTES, 'UTF-8') ?></p>
+          </li>
+        <?php endforeach; ?>
+      </ul>
+      <nav class="actions" aria-label="More travel services">
         <a class="button button-secondary" href="rajasthan-tours.php">Rajasthan journeys</a>
-        <a class="button button-secondary" href="car-rental.php">Car services</a>
+        <a class="button button-secondary" href="car-rental.php">Airport pickups and private cars</a>
       </nav>
       <div class="package-category-grid" role="group" aria-label="Tour categories">
         <article class="package-category-card package-category-card--desert">
-          <p class="package-category-kicker">01 / Desert experiences</p>
+          <p class="package-category-kicker">Desert experiences</p>
           <h3>Explore the Thar Desert</h3>
           <p>Compare sunset camel safaris, cultural desert evenings and overnight stays under the stars or in a Swiss tent.</p>
           <a class="package-category-link" href="desert-safari.php">Explore Desert Tours <span aria-hidden="true">→</span></a>
         </article>
         <article class="package-category-card package-category-card--city">
-          <p class="package-category-kicker">02 / City experiences</p>
+          <p class="package-category-kicker">City experiences</p>
           <h3>Discover Jaisalmer</h3>
           <p>Explore guided half-day or full-day city tours, walk inside the Fort, and ask about car arrangements.</p>
           <a class="package-category-link" href="car-tours.php">Explore Car &amp; City Tours <span aria-hidden="true">→</span></a>
@@ -300,26 +310,8 @@ require __DIR__ . '/include/page-head.php';
 
   <section class="section packages-planning" id="plan-by-time" data-story-reveal>
     <div class="site-shell">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">Plan your stay</p>
-          <h2>Start with the time you have.</h2>
-        </div>
-        <p>
-          You do not need to fit every experience into one trip. Use the route
-          below to narrow down the options, then ask us for the current details.
-        </p>
-      </div>
-
-      <div class="planner-grid">
-        <article><strong>4 hours</strong><p>Choose the <a href="half-day-jaisalmer-tour.php">half-day guided Jaisalmer tour</a> when your time is limited.</p></article>
-        <article><strong>One evening</strong><p>Choose a sunset camel safari or cultural desert safari and return to Jaisalmer.</p></article>
-        <article><strong>One night</strong><p>Choose sleeping under the stars or a Swiss tent depending on the overnight setup you prefer.</p></article>
-        <article><strong>Full day</strong><p>Choose the <a href="full-day-jaisalmer-tour.php">full-day guided city tour</a> or <a href="desert-safari.php">compare desert experiences</a>.</p></article>
-      </div>
-
       <section class="package-note holiday-ideas" id="holiday-ideas" aria-labelledby="holiday-ideas-title">
-        <h3 id="holiday-ideas-title">Tailor-made holiday ideas</h3>
+        <h2 id="holiday-ideas-title">Tailor-made holiday ideas</h2>
         <p>Choose a starting point for your personalised quote. These are enquiry ideas, not fixed packages or guaranteed inclusions.</p>
         <ul class="holiday-ideas-grid">
           <li><a data-cta-id="holiday-golden-city" data-cta-location="packages-holiday-ideas" href="custom-itinerary.php?idea=golden-city"><strong>Golden City Escape</strong><span>Heritage stay, guided city tour and sunset safari.</span></a></li>
@@ -331,9 +323,6 @@ require __DIR__ . '/include/page-head.php';
         </ul>
         <p><a href="custom-itinerary.php">Prefer something different? Build your own itinerary.</a></p>
       </section>
-      <div class="package-note">
-        <p><strong>Current rates and timings:</strong> Confirm the price, availability, route, pickup arrangement, guide availability and exact inclusions for your travel date before booking.</p>
-      </div>
     </div>
   </section>
 
@@ -398,8 +387,6 @@ require __DIR__ . '/include/page-head.php';
     </div>
   </section>
 
-  <?php require __DIR__ . '/include/ui/stay-booking-note.php'; ?>
-
   <section class="section site-faq packages-faq" data-story-reveal aria-labelledby="packages-faq-title">
     <div class="site-shell">
       <div class="section-head">
@@ -416,36 +403,24 @@ require __DIR__ . '/include/page-head.php';
       ?>
     </div>
   </section>
-<section class="section packages-cta" data-story-reveal>
+<section class="section packages-cta planning-path" data-story-reveal>
     <div class="site-shell">
       <div class="packages-cta-inner">
         <p class="eyebrow">Need help choosing?</p>
         <h2>Tell us how much time you have in Jaisalmer.</h2>
         <p>We can help you compare the desert and city experiences available for your dates.</p>
-        <p>Planning a trip beyond Jaisalmer? <a href="custom-itinerary.php?mode=rajasthan">Enquire about a Rajasthan tour</a> with your route, dates and what you would like the quote to include.</p>
-        <div class="actions">
-          <a class="button button-primary" href="contact.php">Contact us</a>
+        <nav class="actions" aria-label="Related planning pages">
+          <a class="button button-primary" href="contact.php?topic=visit-planning">Ask about your dates</a>
+          <a class="button button-secondary" href="custom-itinerary.php?mode=rajasthan">Request a Rajasthan itinerary</a>
           <a class="button button-secondary" href="direction.php">Plan your arrival</a>
-        </div>
+        </nav>
       </div>
     </div>
   </section>
 
-<?php
-$planningPath = [
-    'title' => 'Plan your Jaisalmer itinerary',
-    'intro' => 'Pair a desert experience with a Fort stay and a guided visit, checking date-specific details with the hotel.',
-    'links' => [
-        ['label' => 'Desert safari options', 'href' => 'desert-safari.php', 'description' => 'Compare camel safaris, cultural evenings and overnight stays.'],
-        ['label' => 'Explore the rooms', 'href' => 'room.php', 'description' => 'Review the heritage rooms and check dates.'],
-        ['label' => 'Guided city tours', 'href' => 'guided-jaisalmer-tour.php', 'description' => 'Compare half-day and full-day guided tour options.'],
-    ],
-];
-require __DIR__ . '/include/ui/planning-path.php';
-?>
 </main>
 
 <?php include __DIR__ . '/include/footer-v2.php'; ?>
-<script src="js/garh-v2.js"></script>
+<script src="<?= $htmlEscape($versionedAssetUrl('js/garh-v2.js')) ?>"></script>
 </body>
 </html>

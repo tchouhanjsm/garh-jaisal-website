@@ -139,6 +139,8 @@ require __DIR__ . '/include/page-head.php';
         <label>Drop-off date <input name="dropoffDate" type="date" required></label>
         <label>Passengers <input name="passengers" type="number" min="1" step="1" inputmode="numeric" required></label>
         <label>Luggage (optional) <input name="luggage" type="text" maxlength="120" placeholder="e.g. 2 suitcases"></label>
+        <label>Pickup time (optional, India time) <input name="pickupTime" type="time"></label>
+        <label>Vehicle preference (optional) <input name="vehicle" type="text" maxlength="100" placeholder="e.g. roomy vehicle for luggage"></label>
         <label class="car-quote-wide">Sample route (optional)
           <select name="route">
             <option value="">I'll enter my own stops</option>

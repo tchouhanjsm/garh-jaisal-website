@@ -375,6 +375,6 @@ require __DIR__ . '/page-head.php';
   ?>
 </main>
 <?php include __DIR__ . '/footer-v2.php'; ?>
-<script src="js/garh-v2.js"></script>
+<script src="<?= $htmlEscape($versionedAssetUrl('js/garh-v2.js')) ?>"></script>
 </body>
 </html>

@@ -287,7 +287,9 @@ test.describe('Room comparison journey', () => {
     await expect(page.locator('[data-trip-items]')).not.toContainText('Heritage room stay');
     await expect(page.locator('[data-trip-close]')).toBeFocused();
 
-    const sendHref = await page.locator('[data-trip-send]').getAttribute('href');
+    await page.evaluate(() => { window.open = url => { window.testWhatsAppDraft = url; }; });
+    await page.locator('[data-trip-send]').click();
+    const sendHref = await page.evaluate(() => window.testWhatsAppDraft);
     const message = new URL(sendHref).searchParams.get('text');
     expect(message).toContain('Room options: ' + firstName + ', ' + secondName);
     expect(message).toContain('Overnight Safari in a Swiss Tent');

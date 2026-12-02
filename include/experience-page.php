@@ -69,7 +69,7 @@ $canonical = $siteUrl . $experiencePath;
 
 $breadcrumbs = [
     ['name' => 'Home', 'url' => $siteUrl . '/'],
-    ['name' => 'Packages', 'url' => $siteUrl . '/pack.php'],
+    ['name' => 'Experiences', 'url' => $siteUrl . '/pack.php'],
 ];
 $parentSlug = $experience['parent'] ?? 'pack';
 if ($parentSlug !== 'pack' && isset($experiences[$parentSlug]) && ($experiences[$parentSlug]['status'] ?? 'live') === 'live') {

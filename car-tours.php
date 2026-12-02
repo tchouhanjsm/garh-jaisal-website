@@ -19,7 +19,7 @@ $faqItems = [
 ];
 $breadcrumbs = [
     ['label' => 'Home', 'href' => '/'],
-    ['label' => 'Packages', 'href' => '/pack.php'],
+    ['label' => 'Experiences', 'href' => '/pack.php'],
     ['label' => 'Car & City Tours'],
 ];
 $breadcrumbSchema = gj_schema_breadcrumb_list($siteUrl, '/car-tours.php', $breadcrumbs);
@@ -199,6 +199,6 @@ require __DIR__ . '/include/page-head.php';
   </section>
 </main>
 <?php include __DIR__ . '/include/footer-v2.php'; ?>
-<script src="js/garh-v2.js"></script>
+<script src="<?= $htmlEscape($versionedAssetUrl('js/garh-v2.js')) ?>"></script>
 </body>
 </html>

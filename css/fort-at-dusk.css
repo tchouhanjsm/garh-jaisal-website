@@ -194,10 +194,10 @@ main .map-preview {
   background: var(--surface-muted);
 }
 
-@media (max-width: 1366px) {
+@media (max-width: 1080px) {
   .site-header .nav-inner { min-height: 4.35rem; }
   .site-header .brand img { width: 42px; height: 42px; flex-basis: 42px; }
-  .site-header .main-nav { top: 100%; max-height: calc(100dvh - 4.35rem); }
+  .site-header .main-nav { top: 100%; }
   .site-header .main-nav,
   .site-header .nav-sub { background: var(--night); }
   .site-header .main-nav { border-color: var(--line-on-dark); }

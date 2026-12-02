@@ -310,6 +310,9 @@ require __DIR__ . '/include/page-head.php';
           </p>
           <h2>Address</h2>
           <p>Hotel Garh Jaisal Haveli, Fort Kotari Para, Jaisalmer, Rajasthan 345001</p>
+          <?php if ($contactTopicKey !== 'post-stay'): ?>
+            <p><a class="text-link" href="contact.php?topic=post-stay#contact-form">Need help after your stay?</a></p>
+          <?php endif; ?>
           <?php if ($contactTopicKey !== 'travel-trade'): ?>
             <h2>Travel agents</h2>
             <p>Request a seasonal rate sheet, FIT or group quotation, or a combined stay and tour proposal.</p>
@@ -402,6 +405,6 @@ require __DIR__ . '/include/ui/planning-path.php';
 
 <?php include __DIR__ . '/include/footer-v2.php'; ?>
 <script src="https://www.google.com/recaptcha/api.js" async defer></script>
-<script src="js/garh-v2.js"></script>
+<script src="<?= $htmlEscape($versionedAssetUrl('js/garh-v2.js')) ?>"></script>
 </body>
 </html>
