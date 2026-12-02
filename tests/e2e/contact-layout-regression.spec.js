@@ -75,3 +75,31 @@ test.describe('Contact layout and anti-spam regressions', () => {
     }
   });
 });
+
+test('quick enquiry opens on the current page and preserves a draft after a CAPTCHA error', async ({ page }, testInfo) => {
+  test.skip(!['mobile-320', 'desktop-1280'].includes(testInfo.project.name), 'Check the contact dock on narrow mobile and desktop.');
+  await page.route('https://www.google.com/recaptcha/**', route => route.abort());
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  const trigger = page.getByRole('link', { name: 'Enquire', exact: true });
+  const dialog = page.getByRole('dialog', { name: 'Send a quick enquiry' });
+  await expect(page.locator('#quick-enquiry-dialog iframe')).not.toHaveAttribute('src', /./);
+  await trigger.click();
+  await expect(dialog).toBeVisible();
+  await expect(page).toHaveURL(/\/$/);
+
+  const frame = page.frameLocator('iframe[title="Quick enquiry form"]');
+  const topics = frame.getByLabel('What can we help with?');
+  await expect(topics.locator('option')).toHaveText(['Choose a topic', 'Room', 'Desert tour', 'Transport service']);
+  await frame.getByLabel('Name', { exact: true }).fill('Synthetic guest');
+  await frame.getByLabel('Email', { exact: true }).fill('guest@example.invalid');
+  await topics.selectOption('transport-service');
+  await frame.getByLabel('Message', { exact: true }).fill('Synthetic transport enquiry');
+  await frame.getByRole('checkbox').check();
+  await frame.getByRole('button', { name: 'Send enquiry' }).click();
+  await expect(frame.getByRole('alert')).toContainText('The security check did not pass');
+  await expect(topics).toHaveValue('transport-service');
+  await expect(frame.getByLabel('Message', { exact: true })).toHaveValue('Synthetic transport enquiry');
+  await frame.getByLabel('Message', { exact: true }).press('Escape');
+  await expect(dialog).toBeHidden();
+  await expect(trigger).toBeFocused();
+});

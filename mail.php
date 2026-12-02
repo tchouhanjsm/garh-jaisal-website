@@ -9,17 +9,20 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     exit;
 }
 
+$isQuickEnquiry = ($_POST['form_variant'] ?? '') === 'quick';
+$invalidUrl = $isQuickEnquiry ? 'contact.php?view=quick&error=invalid' : 'contact.php?error=invalid';
+
 // Reject malformed form values before casting, validating or calling CAPTCHA.
-foreach (['csrf_token', 'enquiry_context_token', 'website', 'name', 'email', 'phone', 'message', 'consent', 'g-recaptcha-response'] as $field) {
+foreach (['csrf_token', 'enquiry_context_token', 'website', 'name', 'email', 'phone', 'message', 'consent', 'g-recaptcha-response', 'form_variant', 'quick_topic'] as $field) {
     if (array_key_exists($field, $_POST) && !is_string($_POST[$field])) {
-        header('Location: contact.php?error=invalid', true, 303);
+        header('Location: ' . $invalidUrl, true, 303);
         exit;
     }
 }
 $csrfToken = (string) ($_POST['csrf_token'] ?? '');
 $sessionToken = (string) ($_SESSION['contact_csrf'] ?? '');
 if ($csrfToken === '' || $sessionToken === '' || !hash_equals($sessionToken, $csrfToken)) {
-    header('Location: contact.php?error=invalid');
+    header('Location: ' . $invalidUrl);
     exit;
 }
 
@@ -49,9 +52,28 @@ $enquiryContext = gj_resolve_enquiry_context(
     $storedContext['slug'] ?? ''
 );
 
+$quickTopic = $_POST['quick_topic'] ?? '';
+$quickTopics = $isQuickEnquiry ? require __DIR__ . '/include/quick-enquiry-topics.php' : [];
+if ($isQuickEnquiry) {
+    unset($_SESSION['quick_enquiry_draft']);
+    $enquiryContext = gj_resolve_enquiry_context('topic', isset($quickTopics[$quickTopic]) ? $quickTopic : '');
+}
+$returnUrl = static function (string $error) use ($enquiryContext, $isQuickEnquiry, $quickTopic): string {
+    if (!$isQuickEnquiry) {
+        return gj_contact_context_return_url($enquiryContext, $error);
+    }
+    $_SESSION['quick_enquiry_draft'] = [
+        'name' => substr($_POST['name'] ?? '', 0, 320),
+        'email' => substr($_POST['email'] ?? '', 0, 120),
+        'message' => substr($_POST['message'] ?? '', 0, 8000),
+        'topic' => substr($quickTopic, 0, 70),
+    ];
+    return 'contact.php?view=quick&error=' . $error;
+};
+
 $honeypot = trim((string) ($_POST['website'] ?? ''));
 if ($honeypot !== '') {
-    header('Location: ' . gj_contact_context_return_url($enquiryContext, 'send'));
+    header('Location: ' . $returnUrl('send'));
     exit;
 }
 
@@ -62,7 +84,7 @@ $message = trim((string) ($_POST['message'] ?? ''));
 $consent = trim((string) ($_POST['consent'] ?? ''));
 $captcha = trim((string) ($_POST['g-recaptcha-response'] ?? ''));
 if ($captcha === '') {
-    header('Location: ' . gj_contact_context_return_url($enquiryContext, 'captcha'));
+    header('Location: ' . $returnUrl('captcha'));
     exit;
 }
 
@@ -79,17 +101,18 @@ $valid = $name !== ''
     && ($phone === '' || preg_match('/^[0-9 +\-]+$/', $phone))
     && $message !== ''
     && $messageLength <= 2000
-    && $consent === '1';
+    && $consent === '1'
+    && (!$isQuickEnquiry || isset($quickTopics[$quickTopic]));
 
 if (!$valid) {
-    header('Location: ' . gj_contact_context_return_url($enquiryContext, 'invalid'));
+    header('Location: ' . $returnUrl('invalid'));
     exit;
 }
 
 $now = time();
 $lastSubmission = (int) ($_SESSION['contact_last_submission'] ?? 0);
 if ($lastSubmission > 0 && ($now - $lastSubmission) < 30) {
-    header('Location: ' . gj_contact_context_return_url($enquiryContext, 'send'));
+    header('Location: ' . $returnUrl('send'));
     exit;
 }
 // Apply the session throttle before making a remote CAPTCHA verification request.
@@ -97,7 +120,7 @@ $_SESSION['contact_last_submission'] = $now;
 
 $secretKey = trim((string) ($siteConfig['recaptcha_secret'] ?? ''));
 if ($secretKey === '' || preg_match('/(?:PASTE_|REPLACE_WITH_|CHANGE_ME|YOUR[_ -]?)/i', $secretKey)) {
-    header('Location: ' . gj_contact_context_return_url($enquiryContext, 'config'));
+    header('Location: ' . $returnUrl('config'));
     exit;
 }
 
@@ -147,7 +170,7 @@ if (
     || $captchaHost === ''
     || !in_array($captchaHost, $allowedCaptchaHosts, true)
 ) {
-    header('Location: ' . gj_contact_context_return_url($enquiryContext, 'captcha'));
+    header('Location: ' . $returnUrl('captcha'));
     exit;
 }
 
@@ -170,7 +193,7 @@ $leadResult = gj_store_lead(
     ['max_per_ip' => 10, 'max_per_phone' => 5, 'duplicate_window_seconds' => 300]
 );
 if (empty($leadResult['ok'])) {
-    header('Location: ' . gj_contact_context_return_url($enquiryContext, (($leadResult['error'] ?? '') === 'rate_limited' ? 'send' : 'storage')));
+    header('Location: ' . $returnUrl(($leadResult['error'] ?? '') === 'rate_limited' ? 'send' : 'storage'));
     exit;
 }
 $leadReference = $leadResult['reference'];
@@ -191,7 +214,7 @@ if (!empty($leadResult['duplicate'])) {
     $_SESSION['enquiry_reference'] = $leadReference;
     $_SESSION['enquiry_notification_sent'] = !empty($leadResult['email_notified']);
     $_SESSION['enquiry_duplicate'] = true;
-    header('Location: thank-you.php', true, 303);
+    header('Location: thank-you.php' . ($isQuickEnquiry ? '?view=quick' : ''), true, 303);
     exit;
 }
 unset($_SESSION['enquiry_duplicate']);
@@ -263,5 +286,5 @@ unset($_SESSION['contact_csrf']);
 $_SESSION['enquiry_received'] = true;
 $_SESSION['enquiry_reference'] = $leadReference;
 $_SESSION['enquiry_notification_sent'] = $sent;
-header('Location: thank-you.php', true, 303);
+header('Location: thank-you.php' . ($isQuickEnquiry ? '?view=quick' : ''), true, 303);
 exit;

@@ -205,6 +205,7 @@ $analyticsIds = array_values(array_unique(array_filter(
   <link rel="stylesheet" href="<?= $htmlEscape($versionedAssetUrl('css/tokens.css')) ?>">
   <link rel="stylesheet" href="<?= $htmlEscape($versionedAssetUrl('css/conversion-system.css')) ?>">
   <link rel="stylesheet" href="<?= $htmlEscape($versionedAssetUrl('css/fort-at-dusk.css')) ?>">
+  <link rel="stylesheet" href="<?= $htmlEscape($versionedAssetUrl('css/quick-enquiry.css')) ?>">
   <!-- User motion preferences override page-specific animation and transition rules. -->
   <link rel="stylesheet" href="<?= $htmlEscape($versionedAssetUrl('css/accessibility.css')) ?>">
 <?php foreach ($preloads as $preload): ?>

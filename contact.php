@@ -3,6 +3,33 @@ require_once __DIR__ . '/include/session.php';
 
 $activePage = 'contact';
 $siteConfig = require __DIR__ . '/include/site-config.php';
+
+if (empty($_SESSION['contact_csrf'])) {
+    $_SESSION['contact_csrf'] = bin2hex(random_bytes(32));
+}
+$contactCsrf = $_SESSION['contact_csrf'];
+
+$errorKey = $_GET['error'] ?? '';
+if (!is_string($errorKey)) {
+    $errorKey = '';
+}
+
+$errorMessages = [
+    'captcha' => 'The security check did not pass. Please complete it and try again.',
+    'invalid' => 'Please check your name, email, and message, then try again.',
+    'send' => 'We could not send your message. Please call or email the hotel instead.',
+    'config' => 'The contact form is temporarily unavailable. Please call or email the hotel instead.',
+    'storage' => 'We could not securely record this enquiry. Please call or message the hotel instead.',
+];
+$errorMessage = $errorMessages[$errorKey] ?? '';
+
+if (($_GET['view'] ?? '') === 'quick') {
+    $quickDraft = $errorMessage !== '' ? ($_SESSION['quick_enquiry_draft'] ?? []) : [];
+    unset($_SESSION['quick_enquiry_draft']);
+    require __DIR__ . '/include/ui/quick-enquiry-form.php';
+    exit;
+}
+
 $bookingUrl = $siteConfig['booking_url'];
 $hotelPhone = (string) ($siteConfig['hotel_phone'] ?? '');
 $hotelPhoneDisplay = (string) ($siteConfig['hotel_phone_display'] ?? $hotelPhone);
@@ -156,10 +183,6 @@ if ($contactExperience !== null) {
     $prefilledMessage = $contactTopic['message'];
 }
 
-if (empty($_SESSION['contact_csrf'])) {
-    $_SESSION['contact_csrf'] = bin2hex(random_bytes(32));
-}
-$contactCsrf = $_SESSION['contact_csrf'];
 
 $contextTokenIssuedAt = time();
 $contactContextTokens = $_SESSION['contact_context_tokens'] ?? [];
@@ -201,19 +224,6 @@ $contactContextTokens[$contactContextToken] = [
 ];
 $_SESSION['contact_context_tokens'] = $contactContextTokens;
 
-$errorKey = $_GET['error'] ?? '';
-if (!is_string($errorKey)) {
-    $errorKey = '';
-}
-
-$errorMessages = [
-    'captcha' => 'The security check did not pass. Please complete it and try again.',
-    'invalid' => 'Please check your name, email, and message, then try again.',
-    'send' => 'We could not send your message. Please call or email the hotel instead.',
-    'config' => 'The contact form is temporarily unavailable. Please call or email the hotel instead.',
-    'storage' => 'We could not securely record this enquiry. Please call or message the hotel instead.',
-];
-$errorMessage = $errorMessages[$errorKey] ?? '';
 
 $pageTitle = 'Contact Hotel Garh Jaisal Haveli in Jaisalmer Fort';
 $pageDescription = 'Contact Garh Jaisal Haveli about rooms, arrival, rooftop dining and desert or city experiences. Call, email or send an enquiry for your stay.';

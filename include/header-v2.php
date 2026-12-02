@@ -127,11 +127,16 @@ $e = static function ($value) {
     <img src="img/whatsapp.png" alt="" width="22" height="22" decoding="async">
     <span>WhatsApp</span>
   </a>
+
+  <a class="contact-dock-item quick-enquiry-trigger" href="contact.php#contact-form" data-quick-enquiry-trigger>
+    <span>Enquire</span>
+  </a>
 </nav>
 
 <nav class="mobile-cta" aria-label="Quick contact actions">
   <a href="tel:<?= htmlspecialchars($hotelPhone, ENT_QUOTES, 'UTF-8') ?>" class="mobile-cta-contact" data-cta-id="call-mobile-sticky" data-cta-location="mobile-sticky-bar">Call</a>
   <a href="<?= htmlspecialchars($whatsappUrl, ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener" class="mobile-cta-whatsapp" data-cta-id="whatsapp-mobile-sticky" data-cta-location="mobile-sticky-bar">WhatsApp</a>
+  <a class="quick-enquiry-trigger" href="contact.php#contact-form" data-quick-enquiry-trigger>Enquire</a>
   <a href="<?= htmlspecialchars($bookingUrl, ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener" class="mobile-cta-book" data-cta-id="booking-mobile-sticky" data-cta-location="mobile-sticky-bar">Book Now</a>
 </nav>
 <?php endif; ?>

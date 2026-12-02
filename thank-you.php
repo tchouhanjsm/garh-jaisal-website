@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/include/session.php';
 
+$isQuickEnquiry = ($_GET['view'] ?? '') === 'quick';
 $enquiryReceived = !empty($_SESSION['enquiry_received']);
 $enquiryReference = is_string($_SESSION['enquiry_reference'] ?? null) ? $_SESSION['enquiry_reference'] : '';
 $enquiryNotificationSent = !empty($_SESSION['enquiry_notification_sent']);
@@ -23,10 +24,12 @@ $page = [
 <!doctype html>
 <html lang="en">
 <?php require __DIR__ . '/include/page-head.php'; ?>
-<body>
+<body<?= $isQuickEnquiry ? ' class="quick-enquiry-frame"' : '' ?>>
 <?php
 $activePage = '';
-include __DIR__ . '/include/header-v2.php';
+if (!$isQuickEnquiry) {
+    include __DIR__ . '/include/header-v2.php';
+}
 ?>
 
 <main class="section">
@@ -43,8 +46,12 @@ include __DIR__ . '/include/header-v2.php';
     <?php else: ?>
       <p>Thank you for visiting Hotel Garh Jaisal Haveli in Jaisalmer Fort.</p>
     <?php endif; ?>
+    <?php if ($isQuickEnquiry): ?>
+      <p><a href="contact.php?view=quick">Send another enquiry</a></p>
+    <?php else: ?>
     <p><a class="button button-primary" href="/">Back to home</a></p>
     <p><a class="button button-primary" href="contact.php">Contact the hotel</a></p>
+    <?php endif; ?>
   </div>
 </main>
 
@@ -63,7 +70,11 @@ include __DIR__ . '/include/header-v2.php';
 </script>
 <?php endif; ?>
 
-<?php include __DIR__ . '/include/footer-v2.php'; ?>
-<script src="js/garh-v2.js"></script>
+<?php if (!$isQuickEnquiry): ?>
+  <?php include __DIR__ . '/include/footer-v2.php'; ?>
+  <script src="js/garh-v2.js"></script>
+<?php else: ?>
+  <script src="<?= $htmlEscape($versionedAssetUrl('js/quick-enquiry.js')) ?>" defer></script>
+<?php endif; ?>
 </body>
 </html>
