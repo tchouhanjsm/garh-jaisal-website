@@ -28,23 +28,27 @@ $escape = static function (string $value): string {
         <label for="quick-website">Website</label>
         <input id="quick-website" name="website" type="text" tabindex="-1" autocomplete="off">
       </div>
-      <label for="quick-name">Name
+      <div class="quick-enquiry-field">
+        <label for="quick-name">Name</label>
         <input id="quick-name" name="name" autocomplete="name" required maxlength="80" value="<?= $escape($quickDraft['name'] ?? '') ?>">
-      </label>
-      <label for="quick-email">Email
+      </div>
+      <div class="quick-enquiry-field">
+        <label for="quick-email">Email</label>
         <input id="quick-email" name="email" type="email" autocomplete="email" required maxlength="120" value="<?= $escape($quickDraft['email'] ?? '') ?>">
-      </label>
-      <label for="quick-topic">What can we help with?
+      </div>
+      <div class="quick-enquiry-field">
+        <label for="quick-topic">What can we help with?</label>
         <select id="quick-topic" name="quick_topic" required>
           <option value="">Choose a topic</option>
           <?php foreach ($quickTopics as $key => $label): ?>
             <option value="<?= $escape($key) ?>"<?= ($quickDraft['topic'] ?? '') === $key ? ' selected' : '' ?>><?= $escape($label) ?></option>
           <?php endforeach; ?>
         </select>
-      </label>
-      <label for="quick-message">Message
+      </div>
+      <div class="quick-enquiry-field">
+        <label for="quick-message">Message</label>
         <textarea id="quick-message" name="message" rows="3" required maxlength="2000"><?= $escape($quickDraft['message'] ?? '') ?></textarea>
-      </label>
+      </div>
       <label class="quick-enquiry-consent" for="quick-consent">
         <input id="quick-consent" type="checkbox" name="consent" value="1" required>
         <span>I agree that the hotel may use my details to reply. <a href="privacy.php" target="_blank" rel="noopener">Privacy policy</a></span>

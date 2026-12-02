@@ -75,7 +75,8 @@
 .quick-enquiry-frame main.section .site-shell { width: 100%; margin: 0; }
 .quick-enquiry-frame a { color: #204b61; }
 .quick-enquiry-form { display: grid; gap: 10px; }
-.quick-enquiry-form label { display: grid; gap: 4px; font-weight: 650; }
+.quick-enquiry-field { display: grid; gap: 4px; }
+.quick-enquiry-form label { font-weight: 650; }
 .quick-enquiry-form :is(input:not([type="checkbox"]), select, textarea) {
   box-sizing: border-box;
   width: 100%;
