@@ -89,16 +89,16 @@ test('quick enquiry opens on the current page and preserves a draft after a CAPT
 
   const frame = page.frameLocator('iframe[title="Quick enquiry form"]');
   const topics = frame.getByLabel('What can we help with?');
-  await expect(topics.locator('option')).toHaveText(['Choose a topic', 'Room', 'Desert tour', 'Transport service']);
+  await expect(topics.locator('option')).toHaveText(['Choose a topic', 'Room', 'Desert tour', 'Transport service', 'Pickup']);
   await frame.getByLabel('Name', { exact: true }).fill('Synthetic guest');
   await frame.getByLabel('Email', { exact: true }).fill('guest@example.invalid');
-  await topics.selectOption('transport-service');
-  await frame.getByLabel('Message', { exact: true }).fill('Synthetic transport enquiry');
+  await topics.selectOption('pickup');
+  await frame.getByLabel('Message', { exact: true }).fill('Synthetic pickup enquiry');
   await frame.getByRole('checkbox').check();
   await frame.getByRole('button', { name: 'Send enquiry' }).click();
   await expect(frame.getByRole('alert')).toContainText('The security check did not pass');
-  await expect(topics).toHaveValue('transport-service');
-  await expect(frame.getByLabel('Message', { exact: true })).toHaveValue('Synthetic transport enquiry');
+  await expect(topics).toHaveValue('pickup');
+  await expect(frame.getByLabel('Message', { exact: true })).toHaveValue('Synthetic pickup enquiry');
   await frame.getByLabel('Message', { exact: true }).press('Escape');
   await expect(dialog).toBeHidden();
   await expect(trigger).toBeFocused();

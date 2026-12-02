@@ -9,6 +9,10 @@ return [
         'label' => 'Transport service',
         'message' => 'Hello, I would like a transport quote. Pickup: [location and date]. Drop-off: [location]. Travellers and luggage: [details]. Please confirm availability and the total quote.',
     ],
+    'pickup' => [
+        'label' => 'Pickup',
+        'message' => 'Hello, I would like to request a pickup. Location: [airport, station or address]. Date and time: [details]. Drop-off: [location]. Travellers and luggage: [details]. Please confirm availability and the total quote.',
+    ],
     'arrival' => [
         'label' => 'Arrival arrangements',
         'message' => 'Hello, I would like to confirm arrival arrangements for my stay. My check-in date is: [add date]. My expected arrival time is: [add time]. Please confirm current reception hours, the route from Fort Parking, and whether meet-and-assist or luggage help can be arranged for that date and time. Please confirm the official check-in/check-out times and any instructions for arrivals outside reception hours.',
