@@ -14,9 +14,9 @@ $escape = static function (string $value): string {
   <title>Quick enquiry | Garh Jaisal Haveli</title>
   <link rel="stylesheet" href="css/quick-enquiry.css?v=<?= substr(hash_file('sha256', dirname(__DIR__, 2) . '/css/quick-enquiry.css'), 0, 12) ?>">
   <script src="https://www.google.com/recaptcha/api.js" async defer></script>
-  <script src="js/quick-enquiry.js" defer></script>
 </head>
 <body class="quick-enquiry-frame">
+  <script src="js/quick-enquiry.js?v=<?= substr(hash_file('sha256', dirname(__DIR__, 2) . '/js/quick-enquiry.js'), 0, 12) ?>"></script>
   <main>
     <form class="quick-enquiry-form" action="mail.php" method="post" aria-label="Quick enquiry">
       <?php if ($errorMessage !== ''): ?>

@@ -79,6 +79,13 @@ test.describe('Contact layout and anti-spam regressions', () => {
 test('quick enquiry opens on the current page and preserves a draft after a CAPTCHA error', async ({ page }, testInfo) => {
   test.skip(!['mobile-320', 'desktop-1280'].includes(testInfo.project.name), 'Check the contact dock on narrow mobile and desktop.');
   await page.route('https://www.google.com/recaptcha/**', route => route.abort());
+  await page.route(/\/js\/quick-enquiry\.js(?:\?|$)/, async route => {
+    if (route.request().frame() !== page.mainFrame()) {
+      // A delayed iframe script previously left the form interactive before Escape worked.
+      await new Promise(resolve => setTimeout(resolve, 900));
+    }
+    await route.continue();
+  });
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   const trigger = page.getByRole('link', { name: 'Enquire', exact: true });
   const dialog = page.getByRole('dialog', { name: 'Send a quick enquiry' });
