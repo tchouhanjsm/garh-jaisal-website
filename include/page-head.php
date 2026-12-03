@@ -222,10 +222,28 @@ $analyticsIds = array_values(array_unique(array_filter(
       destinations: <?php echo json_encode($analyticsIds, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP); ?>,
       bookingUrl: <?php echo json_encode((string) ($siteConfig['booking_url'] ?? ''), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP); ?>
     };
-    gtag('js', new Date());
-<?php foreach ($analyticsIds as $analyticsId): ?>
-    gtag('config', <?= json_encode($analyticsId, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) ?>);
-<?php endforeach; ?>
+    (() => {
+      const campaignFields = {
+        utm_source: 'campaign_source',
+        utm_medium: 'campaign_medium',
+        utm_campaign: 'campaign_name',
+        utm_content: 'campaign_content'
+      };
+      const query = new URLSearchParams(window.location.search);
+      const settings = {
+        page_location: <?= json_encode($canonical, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,
+        page_referrer: document.referrer ? new URL(document.referrer).origin : ''
+      };
+      for (const [queryKey, campaignKey] of Object.entries(campaignFields)) {
+        const value = query.get(queryKey);
+        if (value && /^[A-Za-z0-9._-]{1,80}$/.test(value)) settings[campaignKey] = value;
+      }
+
+      gtag('js', new Date());
+      for (const id of window.gjAnalyticsConfig.destinations) {
+        gtag('config', id, settings);
+      }
+    })();
   </script>
 <?php endif; ?>
   <script type="application/ld+json"><?= $schemaJson ?></script>

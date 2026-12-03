@@ -133,6 +133,23 @@ test('compact navigation Escape closes the submenu and restores focus to its tog
 
 });
 
+test('Escape dismisses the desktop hover menu without moving focus', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop-1280', 'Desktop hover behavior is checked once');
+  await page.goto('/');
+  const item = page.locator('.nav-item').filter({ has: page.getByRole('link', { name: 'Experiences', exact: true }) });
+  const toggle = item.locator('.nav-sub-toggle');
+  const submenu = item.locator('.nav-sub');
+  const booking = page.locator('.nav-book');
+  await booking.focus();
+  await item.getByRole('link', { name: 'Experiences', exact: true }).hover();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  await expect(submenu).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(submenu).toBeHidden();
+  await expect(booking).toBeFocused();
+});
+
 test('shared design tokens and primitives are defined with responsive and reduced-motion guards', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop-1280', 'Design-system invariants are checked once');
   await page.goto('/');

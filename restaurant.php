@@ -221,7 +221,7 @@ require __DIR__ . '/include/page-head.php';
       <div class="restaurant-info-list">
         <article><h3>Location</h3><p>Fort Kotari Para, inside Jaisalmer Fort.</p></article>
         <article><h3>Dietary requests</h3><p>Ask the hotel about current vegetarian, vegan, Jain and allergy options.</p></article>
-        <article><h3>Walk-ins</h3><p>Availability can vary. Contact the hotel ahead of time, especially for larger groups.</p></article>
+        <article><h3>Visiting for dinner</h3><p>Contact us before coming to check table availability and restaurant access.</p></article>
         <p class="restaurant-contact-help">Questions about current menu options or dietary requests? <a class="text-link" href="contact.php?topic=dining">Send a dining enquiry →</a></p>
       </div>
     </div>

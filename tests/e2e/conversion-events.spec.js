@@ -43,7 +43,21 @@ test('booking, call and WhatsApp intent events route to both approved GA4 IDs', 
   await page.route('https://www.googletagmanager.com/**', route => route.abort());
   await preventTrackedNavigation(page);
 
-  await page.goto('/contact.php?utm_source=google&utm_medium=cpc&utm_campaign=fort_offer&topic=arrival&email=private%40example.com', { waitUntil: 'domcontentloaded' });
+  await page.goto('/contact.php?utm_source=google&utm_medium=cpc&utm_campaign=fort_offer&topic=arrival&email=private%40example.com', { waitUntil: 'domcontentloaded', referer: 'https://example.com/referrer/private%40example.com?email=private%40example.com' });
+  const pageViewConfigs = await page.evaluate(() => window.dataLayer
+    .filter(entry => entry[0] === 'config')
+    .map(entry => ({ destination: entry[1], settings: entry[2] })));
+  expect(pageViewConfigs.map(entry => entry.destination)).toEqual(EXPECTED_ANALYTICS_IDS);
+  for (const { settings } of pageViewConfigs) {
+    expect(settings).toEqual({
+      page_location: 'https://www.hotelgarhjaisal.com/contact.php',
+      page_referrer: 'https://example.com',
+      campaign_source: 'google',
+      campaign_medium: 'cpc',
+      campaign_name: 'fort_offer'
+    });
+  }
+
   const config = await page.evaluate(() => window.gjAnalyticsConfig || null);
   expect(config, 'shared page head exposes analytics routing from site config').not.toBeNull();
   expect(config.destinations).toEqual(EXPECTED_ANALYTICS_IDS);

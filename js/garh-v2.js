@@ -1651,7 +1651,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   document.addEventListener('keydown', (event) => {
-    if (event.key !== 'Escape') return;
+    if (event.defaultPrevented || event.key !== 'Escape') return;
 
     const compactNavigation = window.matchMedia('(max-width:1080px)').matches;
     const hasOpenSubmenu = items.some((item) => item.classList.contains('is-open'));
@@ -1662,16 +1662,17 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    const openItem = items.find((item) =>
-      (item.classList.contains('is-open') || item.contains(document.activeElement)) &&
-      item.querySelector('.nav-sub-toggle')
-    );
-    if (openItem) {
-      openItem.classList.remove('is-open');
-      openItem.classList.add('is-dismissed');
-      const toggle = openItem.querySelector('.nav-sub-toggle');
-      syncItem(openItem);
-      if (toggle) toggle.focus();
+    const openItems = items.filter((item) => item.classList.contains('is-open') ||
+      (!compactNavigation && !item.classList.contains('is-dismissed') &&
+        item.matches(':hover, :focus-within')));
+    if (openItems.length) {
+      const focusedItem = openItems.find((item) => item.contains(document.activeElement));
+      openItems.forEach((item) => {
+        item.classList.remove('is-open');
+        item.classList.add('is-dismissed');
+        syncItem(item);
+      });
+      focusedItem?.querySelector('.nav-sub-toggle')?.focus();
       event.preventDefault();
       return;
     }
