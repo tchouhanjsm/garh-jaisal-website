@@ -60,7 +60,9 @@ $footerNav = $footerNavData['footer'];
   </div>
 </footer>
 
-<?php require __DIR__ . '/ui/trip-tray.php'; ?>
+<?php if (($currentFile ?? '') === 'catalogue.php'): ?>
+  <?php require __DIR__ . '/ui/trip-tray.php'; ?>
+<?php endif; ?>
 
 
 <?php if (($activePage ?? '') !== 'contact'): ?>

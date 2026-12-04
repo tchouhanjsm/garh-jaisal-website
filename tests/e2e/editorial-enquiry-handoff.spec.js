@@ -30,7 +30,7 @@ test('editorial guides pass reader intent into the contact form without auto-con
 
   for (const entry of guideCases) {
     await page.goto(entry.route, { waitUntil: 'domcontentloaded' });
-    const whatsappLink = page.locator('.nav-mega-foot a[href*="wa.me"]').first();
+    const whatsappLink = page.locator('a[data-cta-id="whatsapp-footer"]').first();
     const whatsappUrl = new URL(await whatsappLink.getAttribute('href'));
     expect((whatsappUrl.searchParams.get('text') || '').toLowerCase()).toContain(entry.whatsapp);
 
@@ -55,7 +55,7 @@ test('WhatsApp prefill names the page or experience being enquired about', async
   test.skip(testInfo.project.name !== 'desktop-1280', 'WhatsApp route context runs once on desktop-1280');
   for (const entry of whatsappCases) {
     await page.goto(entry.route, { waitUntil: 'domcontentloaded' });
-    const link = page.locator('.nav-mega-foot a[href*="wa.me"]').first();
+    const link = page.locator('a[data-cta-id="whatsapp-footer"]').first();
     await expect(link).toHaveAttribute('target', '_blank');
     await expect(link).toHaveAttribute('rel', /noopener/);
     const address = new URL(await link.getAttribute('href'));

@@ -19,8 +19,8 @@ $routeIdeas = [
     'Jaipur → Jodhpur → Jaisalmer',
     'Jaipur → Udaipur → Jodhpur',
 ];
-$title = 'Delhi Airport Transfers & Rajasthan Tours | Garh Jaisal';
-$description = 'Enquire about Delhi Airport pickup and return, a Rajasthan tour with hotels and a car, or vehicle-only travel. Share your route and dates for a quote.';
+$title = 'Private Airport Transfers & Intercity Cars | Garh Jaisal';
+$description = 'Request private airport and railway pickups, intercity transfers or a Delhi Airport return car. Share your route, passenger count and luggage for a quote.';
 $faqItems = [
     ['question' => 'Can I start and finish at Delhi Airport?', 'answer' => 'Yes. You can request pickup at Delhi Airport and return to the airport after travelling in Rajasthan. Share both dates, your stops and any flight timing you already know so we can confirm the arrangements.'],
     ['question' => 'What is the difference between the two options?', 'answer' => 'Request a quote for a car with hotels if you want us to consider accommodation as part of the plan. Choose vehicle only if you are arranging your own stays. We will confirm the route, vehicle, availability, inclusions and total price for your dates.'],
@@ -70,15 +70,10 @@ require __DIR__ . '/include/page-head.php';
   <section class="page-hero tour-detail-hero car-service-hero">
     <div class="site-shell page-hero-inner">
       <p class="eyebrow">Pickup and return at Delhi Airport</p>
-      <h1>Delhi Airport transfers and Rajasthan tours</h1>
-      <p>Start at Delhi Airport, travel through Rajasthan and return to the airport. Ask for a car with hotels or a vehicle only, with pickup, stops and drop-off arranged around your dates.</p>
+      <h1>Private airport transfers and intercity cars</h1>
+      <p>Ask about pickup from Delhi Airport, Jaisalmer airport or the railway station. Share where you’re going, your travel dates and luggage so we can quote for a suitable car.</p>
       <div class="actions">
         <a class="button button-primary" href="#car-travel-quote">Request a travel quote</a>
-        <?php
-          $tripItem = ['id' => 'car-arrangements', 'title' => 'SUV and sedan arrangements', 'url' => 'car-rental.php', 'group' => 'transport'];
-          $tripButtonClass = 'button button-outline';
-          require __DIR__ . '/include/ui/trip-add-button.php';
-        ?>
         <a class="button button-outline" href="direction.php">Directions to the haveli</a>
       </div>
     </div>
@@ -87,11 +82,11 @@ require __DIR__ . '/include/page-head.php';
   <section class="section car-offers" aria-labelledby="car-service-types-title">
     <div class="site-shell">
       <div class="section-head">
-        <h2 id="car-service-types-title">How would you like to travel?</h2>
+        <h2 id="car-service-types-title">Choose what your quote should cover</h2>
       </div>
       <div class="car-offer-grid">
         <article class="car-offer car-offer-package">
-          <h3>Rajasthan tour with hotels and a car</h3>
+          <h3>Car with hotel stays</h3>
           <p>Ask for one quote covering accommodation and car travel. Share the cities you want to visit, how long you have and any preferences for your stays.</p>
           <a class="button button-primary" href="#car-travel-quote" data-car-kind="Car with hotels">Enquire about hotels and a car</a>
         </article>
@@ -102,7 +97,7 @@ require __DIR__ . '/include/page-head.php';
         </article>
       </div>
       <div class="car-route-ideas">
-        <h3>Route ideas from Delhi Airport</h3>
+        <h3>Return routes from Delhi Airport</h3>
         <ul>
           <?php foreach ($routeIdeas as $routeIdea): ?>
             <li>

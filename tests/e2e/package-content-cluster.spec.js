@@ -47,74 +47,6 @@ test('Packages connects planning guides and vehicle enquiries to their existing 
 });
 
 
-test('Packages finder searches published experiences and combines category and duration filters', async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== 'desktop-1280', 'Experience finder interactions run once on desktop-1280');
-
-  const response = await page.goto('/pack.php', { waitUntil: 'domcontentloaded' });
-  expect(response, 'Packages should load').not.toBeNull();
-  expect(response.status()).toBeLessThan(400);
-
-  const finder = page.locator('[data-experience-finder]');
-  const cards = page.locator('[data-experience-filter-card]:visible');
-  await expect(finder).toBeVisible();
-  await expect(cards).toHaveCount(9);
-  await expect(finder.locator('[data-experience-result-status]')).toHaveText('Showing 9 of 9 experiences.');
-
-  const search = finder.locator('[data-experience-search]');
-  await search.fill('Swiss tent');
-  await expect(cards).toHaveCount(1);
-  await expect(cards.locator('h3')).toHaveText('Overnight Safari in a Swiss Tent');
-
-  await search.fill('this option does not exist');
-  await expect(cards).toHaveCount(0);
-  await expect(finder.locator('[data-experience-empty]')).toBeVisible();
-  await expect(finder.locator('[data-experience-result-status]')).toHaveText('Showing 0 of 9 experiences.');
-  await finder.locator('[data-experience-reset]').first().click();
-  await expect(cards).toHaveCount(9);
-  await expect(finder.locator('[data-experience-empty]')).toBeHidden();
-
-  await finder.locator('[data-experience-category]').selectOption('city');
-  await finder.locator('[data-experience-duration]').selectOption('full-day');
-  await expect(cards).toHaveCount(1);
-  await expect(cards.locator('h3')).toHaveText('Full-Day Guided Jaisalmer Tour');
-
-  await finder.locator('[data-experience-duration]').selectOption('flexible');
-  await expect(cards).toHaveCount(2);
-  await expect(cards.locator('a[href="longewala-tour.php"]')).toBeVisible();
-  await expect(cards.locator('a[href="rajasthan-tours.php"]')).toBeVisible();
-  await finder.locator('[data-experience-duration]').selectOption('overnight');
-  await expect(cards).toHaveCount(0);
-  await expect(finder.locator('[data-experience-empty]')).toBeVisible();
-
-  await finder.locator('[data-experience-reset]').last().click();
-  await expect(cards).toHaveCount(9);
-  await expect(finder.locator('[data-experience-category]')).toHaveValue('all');
-  await expect(finder.locator('[data-experience-duration]')).toHaveValue('all');
-  await expect(search).toHaveValue('');
-});
-
-test('Packages finder remains responsive and all filter controls meet touch-target minimums', async ({ page }) => {
-  const response = await page.goto('/pack.php', { waitUntil: 'domcontentloaded' });
-  expect(response).not.toBeNull();
-  expect(response.status()).toBeLessThan(400);
-
-  const metrics = await page.evaluate(() => ({
-    viewport: window.innerWidth,
-    document: document.documentElement.scrollWidth
-  }));
-  expect(metrics.document, 'Packages must not overflow horizontally at ' + metrics.viewport + 'px')
-    .toBeLessThanOrEqual(metrics.viewport + 1);
-
-  const finder = page.locator('[data-experience-finder]');
-  await expect(finder).toBeVisible();
-  for (const selector of ['[data-experience-search]', '[data-experience-category]', '[data-experience-duration]', '[data-experience-reset]']) {
-    const control = finder.locator(selector).first();
-    const box = await control.boundingBox();
-    expect(box?.height ?? 0, selector + ' should have a usable 44px touch target')
-      .toBeGreaterThanOrEqual(44);
-  }
-});
-
 test('Packages experience list remains complete when JavaScript is unavailable', async ({ browser }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop-1280', 'No-JavaScript fallback contract runs once on desktop-1280');
 
@@ -128,11 +60,11 @@ test('Packages experience list remains complete when JavaScript is unavailable',
     const noJsResponse = await noJsPage.goto('/pack.php', { waitUntil: 'domcontentloaded' });
     expect(noJsResponse).not.toBeNull();
     expect(noJsResponse.status()).toBeLessThan(400);
-    await expect(noJsPage.locator('[data-experience-finder]')).toBeHidden();
-    await expect(noJsPage.locator('[data-experience-filter-card]')).toHaveCount(9);
-    await expect(noJsPage.locator('#desert-options [data-experience-filter-card]')).toHaveCount(5);
-    await expect(noJsPage.locator('#city-options [data-experience-filter-card]')).toHaveCount(4);
-    await expect(noJsPage.locator('[data-experience-filter-card] a[href$=".php"]')).toHaveCount(9);
+    await expect(noJsPage.locator('[data-experience-finder]')).toHaveCount(0);
+    await expect(noJsPage.locator('#desert-options .experience-card, #city-options .experience-card')).toHaveCount(9);
+    await expect(noJsPage.locator('#desert-options .experience-card')).toHaveCount(5);
+    await expect(noJsPage.locator('#city-options .experience-card')).toHaveCount(4);
+    await expect(noJsPage.locator('#desert-options .experience-card a, #city-options .experience-card a')).toHaveCount(9);
   } finally {
     await context.close();
   }

@@ -154,7 +154,7 @@ if ($schemaJson === false) {
     throw new RuntimeException('Unable to encode the page JSON-LD: ' . json_last_error_msg());
 }
 
-$analyticsIds = $siteConfig['analytics_ids'] ?? [];
+$analyticsIds = ($page['analytics'] ?? true) ? ($siteConfig['analytics_ids'] ?? []) : [];
 if (!is_array($analyticsIds)) {
     $analyticsIds = [];
 }

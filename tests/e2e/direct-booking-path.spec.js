@@ -7,16 +7,15 @@ const experienceHubRoutes = [
   '/car-tours.php',
 ];
 
-test('the stay guide is reachable from shared navigation, the homepage and room selection', async ({ page }, testInfo) => {
+test('the stay guide is reachable from the footer, homepage and room directory', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop-1280', 'Direct-booking discovery assertions run once on desktop-1280.');
 
   const response = await page.goto('/', { waitUntil: 'domcontentloaded' });
   expect(response).not.toBeNull();
   expect(response.status()).toBeLessThan(400);
 
-  await expect(page.locator('.site-header a[href="book-rooms-in-jaisalmer.php"]')).toHaveCount(1);
   await expect(page.locator('.site-footer a[href="book-rooms-in-jaisalmer.php"]')).toHaveCount(1);
-  await expect(page.locator('#start-planning')).toContainText('Read our guide to staying inside the Fort');
+  await expect(page.locator('#arrival-guide a[href="book-rooms-in-jaisalmer.php"]')).toBeVisible();
 
   await page.goto('/room.php', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('.rooms-hero-guide a[href="book-rooms-in-jaisalmer.php"]')).toBeVisible();
@@ -50,14 +49,10 @@ test('the experience and tour hubs keep a separate room-booking action', async (
     expect(response, route + ': HTTP response').not.toBeNull();
     expect(response.status(), route + ': public route remains available').toBeLessThan(400);
 
-    const note = page.locator('[data-stay-booking-note]');
-    await expect(note, route + ': room-first note').toBeVisible();
-    await expect(note).toContainText('Planning an overnight stay?');
-    const checkRooms = note.locator('a').filter({ hasText: 'Check room availability' });
+    const checkRooms = page.locator('.site-header .nav-book');
     await expect(checkRooms).toBeVisible();
     await expect(checkRooms).toHaveAttribute('href', /^https:\/\/asiatech\.in\/booking_engine\/index3\?/);
     expect(new URL(await checkRooms.getAttribute('href')).searchParams.get('token')).toBe('NjA2Ng==');
-    await expect(note.locator('a[href="book-rooms-in-jaisalmer.php"]')).toBeVisible();
   }
 });
 

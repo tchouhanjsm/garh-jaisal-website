@@ -21,7 +21,7 @@ test.describe('Contact layout and anti-spam regressions', () => {
     expect(honeypotBox.height).toBeLessThanOrEqual(1);
 
     const whatsapp = page.locator('.contact-whatsapp-button');
-    const configuredWhatsAppLink = page.locator('.nav-mega-foot a').filter({ hasText: /WhatsApp/i }).first();
+    const configuredWhatsAppLink = page.locator('a[data-cta-id="whatsapp-footer"]').first();
     await expect(whatsapp).toHaveCount(1);
     await expect(whatsapp).toHaveAttribute('href', await configuredWhatsAppLink.getAttribute('href'));
     await expect(whatsapp).toHaveAttribute('target', '_blank');

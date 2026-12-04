@@ -194,24 +194,6 @@ require __DIR__ . '/include/page-head.php';
     </div>
   </section>
 
-  <section class="section restaurant-trip-planner" aria-labelledby="restaurant-trip-planner-title">
-    <div class="site-shell restaurant-trip-planner-inner">
-      <div class="restaurant-trip-planner-copy">
-        <p class="eyebrow">Plan your visit</p>
-        <h2 id="restaurant-trip-planner-title">Keep rooftop dining on your trip shortlist.</h2>
-        <p>Add the rooftop experience to your Trip while you compare rooms and explore Jaisalmer. A saved Trip item is a planning note, not a table request.</p>
-      </div>
-      <div class="restaurant-trip-planner-actions">
-        <?php
-        $tripItem = ['id' => 'rooftop-dining', 'title' => 'Rooftop dining', 'url' => 'roof.php', 'group' => 'dining'];
-        $tripButtonClass = 'button button-primary';
-        require __DIR__ . '/include/ui/trip-add-button.php';
-        ?>
-        <a class="text-link" href="catalogue.php">Explore more ways to plan your stay →</a>
-      </div>
-    </div>
-  </section>
-
   <section class="section restaurant-info-section">
     <div class="site-shell restaurant-info-grid">
       <div>

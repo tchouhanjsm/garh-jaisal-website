@@ -1,7 +1,7 @@
 <?php
 /**
  * Contextual conversion checkpoint after the itinerary and inclusion details.
- * Uses the same enquiry and trip-shortlist state as the experience hero.
+ * Uses the same enquiry destination as the experience hero.
  */
 if (
     !isset($experience, $experienceContactUrl, $experienceContactLabel)
@@ -21,21 +21,7 @@ if (
       </div>
       <div class="actions experience-conversion-checkpoint-actions">
         <a class="button button-primary experience-conversion-contact" href="<?= htmlspecialchars($experienceContactUrl, ENT_QUOTES, 'UTF-8') ?>" <?= !empty($isWhatsAppCityTour) ? 'target="_blank" rel="noopener"' : '' ?>><?= htmlspecialchars($experienceContactLabel, ENT_QUOTES, 'UTF-8') ?></a>
-        <?php if (!empty($isIndexableExperience) && ($experience['duration_type'] ?? 'hub') !== 'hub'): ?>
-          <?php
-          $tripItem = [
-              'id' => (string) $experience['slug'],
-              'title' => (string) $experience['h1'],
-              'url' => (string) $experience['slug'] . '.php',
-          ];
-          $tripButtonClass = 'button button-secondary';
-          require __DIR__ . '/trip-add-button.php';
-          ?>
-        <?php else: ?>
-          <a class="button button-secondary" href="catalogue.php">Build your trip shortlist</a>
-        <?php endif; ?>
       </div>
     </div>
   </div>
 </section>
-<?php unset($tripItem, $tripButtonClass); ?>

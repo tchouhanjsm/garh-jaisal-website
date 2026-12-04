@@ -393,3 +393,16 @@ main.thar-sunset-story--rooms .rooms-hero-summary .at-a-glance__item { border-co
   main.thar-sunset-story--home .hero-content > p:not(.eyebrow) { margin-bottom: .8rem; }
   main.thar-sunset-story--home .hero-content .home-hero-facts { margin-top: .75rem; }
 }
+
+.nav-link-group { display: flex; align-items: center; gap: clamp(.55rem, 1vw, 1.05rem); }
+.nav-link-group--utilities { border-inline-start: 1px solid var(--line-on-dark); padding-inline-start: 1rem; }
+.site-header .nav-link-group--utilities a { font-size: .79rem; }
+@media (max-width: 1080px) {
+  .nav-link-group { display: grid; gap: 0; }
+  .nav-link-group--utilities {
+    border-inline-start: 0;
+    border-top: 1px solid var(--line-on-dark);
+    padding: .35rem 0 0;
+  }
+  .site-header .nav-link-group--utilities a { font-size: .875rem; }
+}

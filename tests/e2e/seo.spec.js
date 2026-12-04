@@ -82,7 +82,7 @@ test('experience hubs render valid structured data and tour breadcrumbs', async 
   }
 });
 
-test('Packages hub presents two clear, responsive experience categories', async ({ page }, testInfo) => {
+test('Packages hub presents four clear, responsive experience categories', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop-1280', 'Category architecture checks run once');
   const response = await page.goto('/pack.php', { waitUntil: 'domcontentloaded' });
   expect(response).not.toBeNull();
@@ -90,7 +90,7 @@ test('Packages hub presents two clear, responsive experience categories', async 
 
   await expect(page.locator('#experience-categories')).toBeVisible();
   const categories = page.locator('#experience-categories .package-category-card');
-  await expect(categories).toHaveCount(2);
+  await expect(categories).toHaveCount(4);
   await expect(categories.nth(0)).toContainText('Explore the Thar Desert');
   await expect(categories.nth(0).locator('a')).toHaveAttribute('href', 'desert-safari.php');
   await expect(categories.nth(1)).toContainText('Discover Jaisalmer');
@@ -130,59 +130,25 @@ test('Packages hub keeps a concise category-first discovery sequence', async ({ 
   await expect(quickCompare).toContainText('Swiss Deluxe Tent');
 
   const categoryLinks = page.locator('#experience-categories .package-category-link');
-  await expect(categoryLinks).toHaveCount(2);
+  await expect(categoryLinks).toHaveCount(4);
   await expect(categoryLinks.nth(0)).toHaveAttribute('href', 'desert-safari.php');
   await expect(categoryLinks.nth(1)).toHaveAttribute('href', 'car-tours.php');
   await expect(page.locator('#desert-options .experience-card').first()).toBeVisible();
   await expect(page.locator('#city-options .experience-card').first()).toBeVisible();
 });
 
-test('home page exposes clear primary discovery paths', async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== 'desktop-1280', 'Home discovery checks run once');
-  const response = await page.goto('/', { waitUntil: 'domcontentloaded' });
-  expect(response).not.toBeNull();
-  expect(response.status()).toBeLessThan(400);
-  const discovery = page.locator('.home-discovery');
-  await expect(discovery).toBeVisible();
-  await expect(discovery.locator('a')).toHaveCount(3);
-  await expect(discovery.locator('a[href="room.php"]')).toContainText('Stay inside the Fort');
-  await expect(discovery.locator('a[href="pack.php"]')).toContainText('Plan an experience');
-  await expect(discovery.locator('a[href="restaurant.php"]')).toContainText('Dine on the rooftop');
-});
-
-test('home page surfaces fort arrival constraints and keeps key discovery sections addressable', async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== 'desktop-1280', 'Homepage content architecture checks run once');
-  const response = await page.goto('/', { waitUntil: 'domcontentloaded' });
-  expect(response).not.toBeNull();
-  expect(response.status()).toBeLessThan(400);
-
-  const arrivalNote = page.locator('.home-arrival-note');
-  await expect(arrivalNote).toBeVisible();
-  await expect(arrivalNote.getByRole('heading', { name: 'Arriving inside the fort' })).toBeVisible();
-  await expect(arrivalNote).toContainText('Vehicles cannot enter Jaisalmer Fort');
-  await expect(arrivalNote).toContainText('Walk from Fort Parking');
-  await expect(arrivalNote).not.toContainText('7:00 AM–10:30 PM');
-  await expect(arrivalNote.getByRole('link', { name: 'Read the arrival guide' })).toHaveAttribute('href', 'direction.php');
-  await expect(arrivalNote.getByRole('link', { name: 'send an arrival enquiry' }))
-    .toHaveAttribute('href', 'contact.php?topic=arrival');
-
-  for (const [id, heading] of [
-    ['rooms-preview', 'Find your room inside the Fort.'],
-    ['rooftop-dining', 'Rooftop dining, with the Golden City around you.'],
-    ['desert-experiences', 'From the Fort to the open Thar.'],
-    ['arrival-guide', 'Arriving at the fort is part of the experience.'],
-    ['property-gallery', 'A glimpse of Garh Jaisal and its surroundings.'],
-  ]) {
-    const section = page.locator(`#${id}`);
-    await expect(section, `Expected homepage section #${id}`).toHaveCount(1);
-    await expect(section.getByRole('heading', { name: heading })).toBeVisible();
-  }
-
-  const bookingLink = page.locator('.hero-content a.button-primary');
-  await expect(bookingLink).toBeVisible();
-  await expect(bookingLink).toHaveAttribute('href', /\S/);
-  await expect(bookingLink).toHaveAttribute('target', '_blank');
-  await expect(bookingLink).toHaveAttribute('rel', /noopener/);
+test('home page provides five guest sections and direct links to the key journeys', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop-1280', 'Homepage hierarchy runs once.');
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  const sections = page.locator('main > section');
+  expect(await sections.evaluateAll(elements => elements.map(el => el.id || el.classList[0]))).toEqual([
+    'hero', 'rooms-preview', 'rooftop-dining', 'desert-experiences', 'arrival-guide'
+  ]);
+  await expect(page.locator('main a[href="room.php"]').first()).toBeVisible();
+  await expect(page.locator('main a[href="restaurant.php#menu"]')).toBeVisible();
+  await expect(page.locator('main a[href="direction.php"]')).toBeVisible();
+  await expect(page.locator('main a[href="blog.php"]')).toBeVisible();
+  await expect(page.locator('#arrival-guide')).toContainText('Fort Parking');
 });
 
 test('the stay-inside-the-fort guide is reachable from Home and Rooms', async ({ page }, testInfo) => {
@@ -201,7 +167,7 @@ test('the stay-inside-the-fort guide is reachable from Home and Rooms', async ({
     const guideLink = page.locator(item.selector);
     await expect(guideLink, `Expected guide link on ${item.route}`).toBeVisible();
     await expect(guideLink).toHaveAttribute('href', 'book-rooms-in-jaisalmer.php');
-    await expect(guideLink).toContainText('Read our guide to staying inside Jaisalmer Fort');
+    await expect(guideLink).toContainText(/direct booking guide|guide to staying inside Jaisalmer Fort/i);
 
     await guideLink.click();
     await expect(page).toHaveURL(/\/book-rooms-in-jaisalmer\.php$/);
@@ -252,7 +218,7 @@ test('Rooms page presents all registered rooms with useful comparison and bookin
   await expect(roomFacts.locator('dd').nth(2)).toHaveText('Vary by room');
   await expect(roomFacts.locator('dd').nth(3)).toHaveText('King-size bed · Up to 2 guests');
   await expect(page.locator('#room-directory')).toHaveCount(1);
-  await expect(page.getByRole('heading', { level: 2, name: 'Choose the room that feels right.' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: 'Seven individually styled interiors.' })).toBeVisible();
 
   const cards = page.locator('.room-card');
   await expect(cards).toHaveCount(7);
@@ -275,7 +241,7 @@ test('Rooms page presents all registered rooms with useful comparison and bookin
       `${name}: every room photo should have descriptive alt text`
     ).toBe(true);
     await expect(card.locator('.room-features li').first()).toBeVisible();
-    await expect(card.getByRole('link', { name: 'Check availability in the Heritage Room category' })).toHaveAttribute('href', /\S/);
+    await expect(card.locator('.room-enquiry-link')).toHaveAttribute('href', /^contact\.php\?room=/);
   }
 
   const floorLinks = page.locator('.rooms-floor-nav-links a');
@@ -291,10 +257,7 @@ test('Rooms page presents all registered rooms with useful comparison and bookin
   await expect(page.locator('.rooms-hero-actions a.button-primary')).toHaveAttribute('target', '_blank');
   await expect(page.locator('.rooms-hero-actions a.button-primary')).toHaveAttribute('rel', /noopener/);
   for (let index = 0; index < await cards.count(); index += 1) {
-    const bookingLink = cards.nth(index).getByRole('link', { name: 'Check availability in the Heritage Room category' });
-    await expect(bookingLink).toHaveAttribute('href', bookingHref);
-    await expect(bookingLink).toHaveAttribute('target', '_blank');
-    await expect(bookingLink).toHaveAttribute('rel', /noopener/);
+    await expect(cards.nth(index).locator('.room-book')).toHaveCount(0);
   }
 });
 

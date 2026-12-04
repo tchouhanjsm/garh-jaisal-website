@@ -27,24 +27,7 @@ $sortExperienceSlugs = static function (&$slugs) use ($visibleExperiences) {
 $sortExperienceSlugs($desertItems);
 $sortExperienceSlugs($guideItems);
 
-$experienceCardCount = count($desertItems) + count($guideItems);
-$experienceCategories = [];
-$experienceDurations = [];
-foreach (array_merge($desertItems, $guideItems) as $slug) {
-    $item = $experiences[$slug];
-    $category = (string) ($item['category'] ?? '');
-    $duration = (string) ($item['duration_type'] ?? '');
-    if ($category !== '' && !in_array($category, $experienceCategories, true)) {
-        $experienceCategories[] = $category;
-    }
-    if ($duration !== '' && $duration !== 'hub' && !in_array($duration, $experienceDurations, true)) {
-        $experienceDurations[] = $duration;
-    }
-}
-$durationOrder = ['half-day' => 10, 'full-day' => 20, 'overnight' => 30];
-usort($experienceDurations, static function ($left, $right) use ($durationOrder) {
-    return ($durationOrder[$left] ?? 999) <=> ($durationOrder[$right] ?? 999);
-});
+
 $experienceDurationLabel = static function ($duration) {
     $labels = [
         'half-day' => 'Half-day',
@@ -156,10 +139,6 @@ require __DIR__ . '/include/page-head.php';
           </li>
         <?php endforeach; ?>
       </ul>
-      <nav class="actions" aria-label="More travel services">
-        <a class="button button-secondary" href="rajasthan-tours.php">Rajasthan journeys</a>
-        <a class="button button-secondary" href="car-rental.php">Airport pickups and private cars</a>
-      </nav>
       <div class="package-category-grid" role="group" aria-label="Tour categories">
         <article class="package-category-card package-category-card--desert">
           <p class="package-category-kicker">Desert experiences</p>
@@ -173,53 +152,16 @@ require __DIR__ . '/include/page-head.php';
           <p>Explore guided half-day or full-day city tours, walk inside the Fort, and ask about car arrangements.</p>
           <a class="package-category-link" href="car-tours.php">Explore Car &amp; City Tours <span aria-hidden="true">→</span></a>
         </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section experience-finder-section" data-experience-finder hidden aria-labelledby="experience-finder-title">
-    <div class="site-shell">
-      <div class="experience-finder-panel">
-        <div class="experience-finder-heading">
-          <p class="eyebrow">Narrow your options</p>
-          <h2 id="experience-finder-title">Find an experience that fits your trip.</h2>
-          <p>Search the published tour descriptions, then narrow by category or the duration type listed for each experience.</p>
-        </div>
-
-        <div class="experience-finder-controls">
-          <label class="experience-finder-search">
-            <span>Search experiences</span>
-            <input type="search" data-experience-search placeholder="Try “camel safari” or “Swiss tent”" autocomplete="off">
-          </label>
-
-          <label class="experience-finder-category">
-            <span>Category</span>
-            <select data-experience-category>
-              <option value="all">All categories</option>
-              <?php foreach ($experienceCategories as $category): ?>
-                <option value="<?= htmlspecialchars($category, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars(ucfirst($category), ENT_QUOTES, 'UTF-8') ?></option>
-              <?php endforeach; ?>
-            </select>
-          </label>
-
-          <label class="experience-finder-duration">
-            <span>Duration type</span>
-            <select data-experience-duration>
-              <option value="all">Any duration</option>
-              <?php foreach ($experienceDurations as $duration): ?>
-                <option value="<?= htmlspecialchars($duration, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($experienceDurationLabel($duration), ENT_QUOTES, 'UTF-8') ?></option>
-              <?php endforeach; ?>
-            </select>
-          </label>
-
-          <button class="experience-finder-reset" type="button" data-experience-reset>Clear filters</button>
-        </div>
-
-        <p class="experience-finder-status" data-experience-result-status role="status" aria-live="polite"><?= $experienceCardCount ?> experiences to explore.</p>
-        <div class="experience-finder-empty" data-experience-empty hidden>
-          <p><strong>No experiences match those filters.</strong> Try a different search or clear the filters to see all published options.</p>
-          <button class="experience-finder-reset" type="button" data-experience-reset>Clear filters</button>
-        </div>
+        <article class="package-category-card">
+          <h3>Rajasthan journeys</h3>
+          <p>Compare multi-city itineraries, driving times and ways to combine a car with hotel stays.</p>
+          <a class="package-category-link" href="rajasthan-tours.php">Compare Rajasthan itineraries <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="package-category-card">
+          <h3>Private transfers</h3>
+          <p>Arrange airport or station pickup, an intercity car or a return to Delhi Airport.</p>
+          <a class="package-category-link" href="car-rental.php">See pickups and transfers <span aria-hidden="true">→</span></a>
+        </article>
       </div>
     </div>
   </section>
@@ -236,7 +178,7 @@ require __DIR__ . '/include/page-head.php';
 
       <div class="experience-card-grid">
         <?php foreach ($desertItems as $slug): $item = $experiences[$slug]; ?>
-          <article class="experience-card" data-experience-filter-card data-experience-category="<?= htmlspecialchars((string) ($item['category'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" data-experience-duration="<?= htmlspecialchars((string) ($item['duration_type'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
+          <article class="experience-card">
             <a href="<?= htmlspecialchars($slug, ENT_QUOTES, 'UTF-8') ?>.php">
               <img src="<?= htmlspecialchars($item['hero_image'], ENT_QUOTES, 'UTF-8') ?>" <?= gj_image_dimension_attributes($item['hero_image'], '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw') ?> alt="<?= htmlspecialchars($item['hero_alt'], ENT_QUOTES, 'UTF-8') ?>" loading="lazy" decoding="async">
               <div>
@@ -247,11 +189,6 @@ require __DIR__ . '/include/page-head.php';
                 <span><?= !empty($item['enquiry_only']) ? 'Explore enquiry options →' : 'View itinerary →' ?></span>
               </div>
             </a>
-            <?php
-              $tripItem = ['id' => $slug, 'title' => $item['h1'], 'url' => $slug . '.php'];
-              $tripButtonClass = 'button button-secondary';
-              require __DIR__ . '/include/ui/trip-add-button.php';
-            ?>
           </article>
         <?php endforeach; ?>
       </div>
@@ -270,7 +207,7 @@ require __DIR__ . '/include/page-head.php';
 
       <div class="experience-card-grid experience-card-grid--two">
         <?php foreach ($guideItems as $slug): $item = $experiences[$slug]; ?>
-          <article class="experience-card" data-experience-filter-card data-experience-category="<?= htmlspecialchars((string) ($item['category'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" data-experience-duration="<?= htmlspecialchars((string) ($item['duration_type'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
+          <article class="experience-card">
             <a href="<?= htmlspecialchars($slug, ENT_QUOTES, 'UTF-8') ?>.php">
               <img src="<?= htmlspecialchars($item['hero_image'], ENT_QUOTES, 'UTF-8') ?>" <?= gj_image_dimension_attributes($item['hero_image'], '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw') ?> alt="<?= htmlspecialchars($item['hero_alt'], ENT_QUOTES, 'UTF-8') ?>" loading="lazy" decoding="async">
               <div>
@@ -281,11 +218,6 @@ require __DIR__ . '/include/page-head.php';
                 <span><?= !empty($item['enquiry_only']) ? 'Explore enquiry options →' : 'View itinerary →' ?></span>
               </div>
             </a>
-            <?php
-              $tripItem = ['id' => $slug, 'title' => $item['h1'], 'url' => $slug . '.php'];
-              $tripButtonClass = 'button button-secondary';
-              require __DIR__ . '/include/ui/trip-add-button.php';
-            ?>
           </article>
         <?php endforeach; ?>
       </div>

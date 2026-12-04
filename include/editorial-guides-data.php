@@ -91,7 +91,7 @@ $editorialGuides = [
                 'items' => [
                     'Read the [Jaisalmer 2-day itinerary](jaisalmer-2-day-itinerary.php) for a shorter visit.',
                     'Compare it with the [Jaisalmer 3-day itinerary](jaisalmer-3-day-itinerary.php) if you want more space between experiences.',
-                    'Use the [Trip Planner](catalogue.php) to shortlist the current room, desert, tour and transport categories.',
+                    'Use [Experiences](pack.php) to compare desert outings, guided tours and private transfers.',
                 ],
             ],
             [
@@ -125,12 +125,12 @@ $editorialGuides = [
         'related' => [
             ['label' => 'Itinerary', 'title' => 'Jaisalmer in 2 Days', 'text' => 'Build a shorter visit around the Fort and a small number of confirmed experiences.', 'href' => 'jaisalmer-2-day-itinerary.php'],
             ['label' => 'Itinerary', 'title' => 'Jaisalmer in 3 Days', 'text' => 'See a more flexible outline before choosing the details for your dates.', 'href' => 'jaisalmer-3-day-itinerary.php'],
-            ['label' => 'Plan together', 'title' => 'Build Your Trip', 'text' => 'Shortlist current room, desert, guided tour and transport options.', 'href' => 'catalogue.php'],
+            ['label' => 'Plan together', 'title' => 'Explore Jaisalmer experiences', 'text' => 'Compare desert outings, guided tours and transfers.', 'href' => 'pack.php'],
         ],
         'cta_title' => 'Make a plan that fits your dates',
         'cta_text' => 'Shortlist your preferred stay and experiences, then confirm current rates and arrangements directly with the hotel.',
         'cta_primary_label' => 'Build your trip',
-        'cta_primary_href' => 'catalogue.php',
+        'cta_primary_href' => 'pack.php',
         'cta_secondary_label' => 'Ask the hotel',
         'cta_secondary_href' => 'contact.php?topic=visit-planning',
     ],
@@ -248,7 +248,7 @@ $editorialGuides = [
         'related' => [
             ['label' => 'Arrival', 'title' => 'Directions to the Haveli', 'text' => 'Read the Fort access instructions before you arrive.', 'href' => 'direction.php'],
             ['label' => 'Stay guide', 'title' => 'Staying Inside Jaisalmer Fort', 'text' => 'Understand what makes a Fort stay different from a city arrival.', 'href' => 'book-rooms-in-jaisalmer.php'],
-            ['label' => 'Plan together', 'title' => 'Build Your Trip', 'text' => 'Shortlist current rooms, desert options, tours and transport.', 'href' => 'catalogue.php'],
+            ['label' => 'Plan together', 'title' => 'Explore Jaisalmer experiences', 'text' => 'Compare desert outings, guided tours and transfers.', 'href' => 'pack.php'],
         ],
         'cta_title' => 'Plan the arrival before the journey',
         'cta_text' => 'Use the Directions guide and share your travel date and arrival details when asking about transport.',
@@ -1510,7 +1510,7 @@ $editorialGuides = [
         'cta_title' => 'Make room for Jaisalmer’s details',
         'cta_text' => 'Ask about a possible heritage walk, current guide availability and arrangements that can be confirmed for your dates.',
         'cta_primary_label' => 'Build your trip',
-        'cta_primary_href' => 'catalogue.php',
+        'cta_primary_href' => 'pack.php',
         'cta_secondary_label' => 'Ask about havelis and architecture',
         'cta_secondary_href' => 'contact.php?topic=heritage-havelis'
     ],
@@ -1621,7 +1621,7 @@ $editorialGuides = [
         'related' => [
             ['href' => 'roof.php', 'label' => 'Dining', 'title' => 'Explore rooftop dining', 'text' => 'Check the current menu and practical details with the hotel.'],
             ['href' => 'jaisalmer-2-day-itinerary.php', 'label' => 'Itinerary', 'title' => 'Jaisalmer in 2 Days', 'text' => 'Plan time for food and heritage without overloading the day.'],
-            ['href' => 'catalogue.php', 'label' => 'Plan together', 'title' => 'Build your Jaisalmer trip', 'text' => 'Shortlist the current room and experience categories.']
+            ['href' => 'pack.php', 'label' => 'Plan together', 'title' => 'Explore Jaisalmer experiences', 'text' => 'Shortlist the current room and experience categories.']
         ],
         'cta_title' => 'Ask what is on the menu for your visit',
         'cta_text' => 'Confirm current dishes, prices, service arrangements and dietary questions directly with the team.',
@@ -1834,7 +1834,7 @@ $editorialGuides = [
         'related' => [
             ['href' => 'jaisalmer-havelis-guide.php', 'label' => 'Architecture', 'title' => 'Explore Jaisalmer’s havelis', 'text' => 'Learn what to notice on a heritage walk.'],
             ['href' => 'jaisalmer-2-day-itinerary.php', 'label' => 'Itinerary', 'title' => 'Jaisalmer in 2 Days', 'text' => 'Leave space for both the Fort and bazaar lanes.'],
-            ['href' => 'catalogue.php', 'label' => 'Plan together', 'title' => 'Build your Jaisalmer trip', 'text' => 'Shortlist current stay and tour categories.']
+            ['href' => 'pack.php', 'label' => 'Plan together', 'title' => 'Explore Jaisalmer experiences', 'text' => 'Shortlist current stay and tour categories.']
         ],
         'cta_title' => 'Plan a thoughtful walk through the old city',
         'cta_text' => 'Ask about the current feasibility of a market and heritage route, with stops and guide arrangements confirmed before you go.',

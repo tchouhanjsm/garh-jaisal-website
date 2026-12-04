@@ -121,14 +121,6 @@ require __DIR__ . '/include/page-head.php';
                 <span class="experience-card-detail-cta">More details →</span>
               </div>
             </a>
-            <div class="experience-card-plan-action">
-              <?php
-              $tripItem = ['id' => $slug, 'title' => $item['h1'], 'url' => $slug . '.php'];
-              $tripButtonClass = 'button button-secondary';
-              require __DIR__ . '/include/ui/trip-add-button.php';
-              unset($tripItem, $tripButtonClass);
-              ?>
-            </div>
           </article>
         <?php endforeach; ?>
       </div>
@@ -173,7 +165,7 @@ require __DIR__ . '/include/page-head.php';
         <article><strong>More time to explore</strong><p>The full-day tour adds Nathmal Ki Haveli, Salim Singh Ki Haveli and a walk beside Gadisar Lake.</p></article>
       </div>
       <div class="actions guided-tour-planning-actions">
-        <a class="button button-secondary" href="catalogue.php">Build your trip shortlist</a>
+        <a class="button button-secondary" href="pack.php">See all experiences</a>
         <a class="text-link" href="car-tours.php#proposed-itineraries">Explore private car day-tour ideas →</a>
       </div>
     </div>
