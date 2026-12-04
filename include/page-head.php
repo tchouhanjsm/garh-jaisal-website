@@ -63,6 +63,7 @@ $isProductionOrigin = is_array($siteUrlParts)
 // request may opt into indexing. Proxy-supplied host headers do not override this.
 $requestHost = strtolower((string) ($_SERVER['HTTP_HOST'] ?? ''));
 $isProductionRequest = in_array($requestHost, ['www.hotelgarhjaisal.com', 'www.hotelgarhjaisal.com:443'], true);
+$omitReferrer = !empty($page['omit_referrer']);
 $robots = $isProductionOrigin && $isProductionRequest
     ? ($page['robots'] ?? 'index,follow')
     : 'noindex,follow';
@@ -170,6 +171,9 @@ $analyticsIds = array_values(array_unique(array_filter(
   <title><?= $htmlEscape($pageTitle) ?></title>
   <meta name="description" content="<?= $htmlEscape($pageDescription) ?>">
   <meta name="robots" content="<?= $htmlEscape($robots) ?>">
+<?php if ($omitReferrer): ?>
+  <meta name="referrer" content="no-referrer">
+<?php endif; ?>
   <link rel="canonical" href="<?= $htmlEscape($canonical) ?>">
 
   <meta property="og:type" content="<?= $htmlEscape($ogType) ?>">

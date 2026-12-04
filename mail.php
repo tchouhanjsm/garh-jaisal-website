@@ -58,9 +58,24 @@ if ($isQuickEnquiry) {
     unset($_SESSION['quick_enquiry_draft']);
     $enquiryContext = gj_resolve_enquiry_context('topic', isset($quickTopics[$quickTopic]) ? $quickTopic : '');
 }
-$returnUrl = static function (string $error) use ($enquiryContext, $isQuickEnquiry, $quickTopic): string {
+$returnUrl = static function (string $error, bool $keepDraft = true) use (
+    $enquiryContext, $isQuickEnquiry, $quickTopic, $contactContextTokenValid, $contactContextToken
+): string {
     if (!$isQuickEnquiry) {
-        return gj_contact_context_return_url($enquiryContext, $error);
+        $location = gj_contact_context_return_url($enquiryContext, $error);
+        if (!$keepDraft || !$contactContextTokenValid) {
+            return $location;
+        }
+        $_SESSION['contact_context_tokens'][$contactContextToken]['retry'] = [
+            'expires_at' => time() + 600,
+            'error' => $error,
+            'name' => substr($_POST['name'] ?? '', 0, 320),
+            'email' => substr($_POST['email'] ?? '', 0, 120),
+            'phone' => substr($_POST['phone'] ?? '', 0, 20),
+            'message' => substr($_POST['message'] ?? '', 0, 8000),
+            'consent' => ($_POST['consent'] ?? '') === '1',
+        ];
+        return $location . '&retry=' . $contactContextToken . '#contact-error';
     }
     $_SESSION['quick_enquiry_draft'] = [
         'name' => substr($_POST['name'] ?? '', 0, 320),
@@ -73,7 +88,7 @@ $returnUrl = static function (string $error) use ($enquiryContext, $isQuickEnqui
 
 $honeypot = trim((string) ($_POST['website'] ?? ''));
 if ($honeypot !== '') {
-    header('Location: ' . $returnUrl('send'));
+    header('Location: ' . $returnUrl('send', false));
     exit;
 }
 
@@ -112,7 +127,7 @@ if (!$valid) {
 $now = time();
 $lastSubmission = (int) ($_SESSION['contact_last_submission'] ?? 0);
 if ($lastSubmission > 0 && ($now - $lastSubmission) < 30) {
-    header('Location: ' . $returnUrl('send'));
+    header('Location: ' . $returnUrl('retry-later'));
     exit;
 }
 // Apply the session throttle before making a remote CAPTCHA verification request.

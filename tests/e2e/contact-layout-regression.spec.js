@@ -110,3 +110,56 @@ test('quick enquiry opens on the current page and preserves a draft after a CAPT
   await expect(dialog).toBeHidden();
   await expect(trigger).toBeFocused();
 });
+
+test('full contact retries preserve a session-bound enquiry draft once', async ({ page, browser }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop-1280', 'The retry storage path is shared across viewport sizes.');
+  await page.route('https://www.google.com/recaptcha/**', route => route.abort());
+  await page.goto('/contact.php?topic=arrival', { waitUntil: 'domcontentloaded' });
+
+  const form = page.locator('#contact-form');
+  const message = 'Our train arrives at 8 pm. <Please confirm the route & meeting point.>';
+  const response = await page.request.post('/mail.php', {
+    maxRedirects: 0,
+    form: {
+      csrf_token: await form.locator('[name="csrf_token"]').inputValue(),
+      enquiry_context_token: await form.locator('[name="enquiry_context_token"]').inputValue(),
+      name: 'Synthetic Guest',
+      email: 'guest@example.invalid',
+      phone: '+1 202 555 0127',
+      message,
+      consent: '1',
+    },
+  });
+
+  expect(response.status()).toBe(302);
+  const retry = new URL(response.headers().location, page.url());
+  expect(retry.search).toMatch(/^\?topic=arrival&error=captcha&retry=[a-f0-9]{32}$/);
+  expect(retry.hash).toBe('#contact-error');
+
+  const otherSession = await browser.newContext({ baseURL: new URL(page.url()).origin });
+  try {
+    await otherSession.route('https://www.google.com/recaptcha/**', route => route.abort());
+    const other = await otherSession.newPage();
+    await other.goto(retry.href, { waitUntil: 'domcontentloaded' });
+    await expect(other.locator('#name')).toHaveValue('');
+  } finally {
+    await otherSession.close();
+  }
+
+  await page.goto(retry.href.replace('topic=arrival', 'topic=dining'), { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('#name')).toHaveValue('');
+
+  const result = await page.goto(retry.href, { waitUntil: 'domcontentloaded' });
+  expect(result.headers()['cache-control']).toContain('no-store');
+  await expect(page.locator('meta[name=referrer]')).toHaveAttribute('content', 'no-referrer');
+  await expect(page.locator('#contact-error')).toBeFocused();
+  await expect(page.locator('#name')).toHaveValue('Synthetic Guest');
+  await expect(page.locator('#email')).toHaveValue('guest@example.invalid');
+  await expect(page.locator('#phone')).toHaveValue('+1 202 555 0127');
+  await expect(page.locator('#message')).toHaveValue(message);
+  await expect(page.locator('#consent')).toBeChecked();
+
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await expect(page.locator('#name')).toHaveValue('');
+  await expect(page.locator('#message')).not.toHaveValue(message);
+});
