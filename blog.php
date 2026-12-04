@@ -178,11 +178,12 @@ require __DIR__ . '/include/page-head.php';
             if (!preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/D', $slug)) continue;
         ?>
           <?php
+          $cardIsJapanese = ($guide['language'] ?? '') === 'ja';
           $cardTopic = (string) ($guide['topic'] ?? 'trip-planning');
           if (!isset($editorialTopicTaxonomy[$cardTopic])) $cardTopic = 'trip-planning';
           $topicAnchor = (($journalTopicAnchors[$cardTopic] ?? '') === $slug) ? $cardTopic : '';
           ?>
-          <article class="blog-card<?= $isFeatured ? ' blog-card--featured' : '' ?>"<?= $topicAnchor !== '' ? ' id="' . htmlspecialchars($topicAnchor, ENT_QUOTES, 'UTF-8') . '"' : '' ?> data-journal-card data-journal-topic="<?= htmlspecialchars($cardTopic, ENT_QUOTES, 'UTF-8') ?>">
+          <article class="blog-card<?= $isFeatured ? ' blog-card--featured' : '' ?>"<?= $topicAnchor !== '' ? ' id="' . htmlspecialchars($topicAnchor, ENT_QUOTES, 'UTF-8') . '"' : '' ?><?= $cardIsJapanese ? ' lang="ja"' : '' ?> data-journal-card data-journal-topic="<?= htmlspecialchars($cardTopic, ENT_QUOTES, 'UTF-8') ?>">
             <a href="<?= htmlspecialchars($slug . '.php', ENT_QUOTES, 'UTF-8') ?>">
               <?php if ($cardImage !== ''): ?>
                 <?php $cardImageSizes = $isFeatured ? '(max-width: 900px) 100vw, 60vw' : '(max-width: 760px) 100vw, (max-width: 900px) 50vw, 33vw'; ?>
@@ -192,7 +193,7 @@ require __DIR__ . '/include/page-head.php';
                 <p class="blog-card-meta"><?= htmlspecialchars($cardCategory, ENT_QUOTES, 'UTF-8') ?></p>
                 <h2><?= htmlspecialchars($cardTitle, ENT_QUOTES, 'UTF-8') ?></h2>
                 <p><?= htmlspecialchars($cardDescription, ENT_QUOTES, 'UTF-8') ?></p>
-                <span class="text-link">Read the guide →</span>
+                <span class="text-link"><?= $cardIsJapanese ? '日本語で読む →' : 'Read the guide →' ?></span>
               </div>
             </a>
           </article>

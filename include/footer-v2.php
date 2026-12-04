@@ -10,7 +10,7 @@ $footerBookingUrl = (string) ($siteConfig['booking_url'] ?? '');
 $footerNavData = require __DIR__ . '/nav-data.php';
 $footerNav = $footerNavData['footer'];
 ?>
-<footer class="site-footer">
+<footer class="site-footer"<?= !empty($isJapanese) ? ' lang="en"' : '' ?>>
   <div class="footer-fort-art" aria-hidden="true"></div>
   <div class="site-shell footer-grid">
     <div>

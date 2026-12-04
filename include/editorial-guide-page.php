@@ -69,6 +69,21 @@ $guideHeroImageObject = gj_schema_image_object($siteUrl, $guide['hero_image'], $
 $escapeGuide = static function ($value) {
     return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 };
+$isJapanese = ($guide['language'] ?? '') === 'ja';
+$guideLanguage = $isJapanese ? 'ja' : 'en';
+$languageAlternates = [];
+if (($guide['status'] ?? 'live') === 'live') {
+    $sourceSlug = $guide['translation_of'] ?? $guide['slug'];
+    if (isset($editorialGuides[$sourceSlug]) && ($editorialGuides[$sourceSlug]['status'] ?? 'live') === 'live') {
+        foreach ($editorialGuides as $slug => $candidate) {
+            if (($candidate['status'] ?? 'live') === 'live' && ($candidate['translation_of'] ?? $slug) === $sourceSlug) {
+                $language = ($candidate['language'] ?? '') === 'ja' ? 'ja' : 'en';
+                $languageAlternates[$language] = $siteUrl . '/' . $slug . '.php';
+            }
+        }
+    }
+}
+if (count($languageAlternates) < 2) $languageAlternates = [];
 $guideBreadcrumbLabel = (string) ($guide['breadcrumb_label'] ?? $guide['h1']);
 $breadcrumbs = [
     ['label' => 'Home', 'href' => '/'],
@@ -120,7 +135,7 @@ $schemaGraph = [
         'author' => ['@type' => 'Organization', 'name' => 'Hotel Garh Jaisal Haveli', 'url' => $siteUrl . '/'],
         'publisher' => ['@id' => $siteUrl . '/#hotel'],
         'mainEntityOfPage' => ['@id' => $canonical . '#webpage'],
-        'inLanguage' => 'en-IN',
+        'inLanguage' => $isJapanese ? 'ja' : 'en-IN',
     ],
     [
         '@type' => 'WebPage',
@@ -132,7 +147,7 @@ $schemaGraph = [
         'isPartOf' => ['@id' => $siteUrl . '/#website'],
         'about' => ['@id' => $siteUrl . '/#hotel'],
         'breadcrumb' => ['@id' => $canonical . '#breadcrumb'],
-        'inLanguage' => 'en-IN',
+        'inLanguage' => $isJapanese ? 'ja' : 'en-IN',
     ],
     $breadcrumbSchema,
 ];
@@ -146,6 +161,7 @@ $page = [
     'path' => '/' . $guide['slug'] . '.php',
     'robots' => $isDraft ? 'noindex,follow' : 'index,follow',
     'og_type' => 'article',
+    'language_alternates' => $languageAlternates,
     'og_title' => $guide['title'],
     'og_description' => $guide['description'],
     'og_image' => '/' . ltrim($guide['hero_image'], '/'),
@@ -159,7 +175,7 @@ $page = [
 ];
 ?>
 <!doctype html>
-<html lang="en">
+<html lang="<?= $guideLanguage ?>">
 <?php
 require __DIR__ . '/page-head.php';
 ?>
@@ -171,21 +187,24 @@ require __DIR__ . '/page-head.php';
       <?php require __DIR__ . '/ui/breadcrumb.php'; ?>
       <p class="eyebrow"><?= $escapeGuide($guide['eyebrow']) ?></p>
       <div class="article-meta">
-        <span>Published <?= $escapeGuide($guide['date_display']) ?></span>
+        <span><?= $isJapanese ? '公開日 ' : 'Published ' ?><?= $escapeGuide($guide['date_display']) ?></span>
         <span><?= $escapeGuide($guide['meta_note'] ?? 'Prepared from official travel guidance and current hotel information') ?></span>
       </div>
       <h1><?= $escapeGuide($guide['h1']) ?></h1>
       <p class="lede"><?= $escapeGuide($guide['lede']) ?></p>
+      <?php if ($languageAlternates): $otherLanguage = $isJapanese ? 'en' : 'ja'; ?>
+        <p><a href="<?= $escapeGuide(basename($languageAlternates[$otherLanguage])) ?>" lang="<?= $otherLanguage ?>" hreflang="<?= $otherLanguage ?>"><?= $isJapanese ? 'Read in English' : '日本語で読む' ?></a></p>
+      <?php endif; ?>
     </div>
   </header>
 
   <section class="section" data-story-reveal>
     <div class="site-shell article-layout">
-      <nav class="article-toc" aria-label="On this page">
+      <nav class="article-toc" aria-label="<?= $isJapanese ? '目次' : 'On this page' ?>">
         <?php foreach ($guide['toc'] as $item): ?>
           <a href="#<?= $escapeGuide($item['id']) ?>"><?= $escapeGuide($item['label']) ?></a>
         <?php endforeach; ?>
-        <a href="#official-sources">Sources and further reading</a>
+        <a href="#official-sources"> <?= $isJapanese ? '出典と参考情報' : 'Sources and further reading' ?> </a>
       </nav>
       <article class="article-content">
         <figure class="article-image">
@@ -224,8 +243,8 @@ require __DIR__ . '/page-head.php';
         <?php endforeach; ?>
 
         <section id="official-sources" data-story-reveal>
-          <h2>Sources and further reading</h2>
-          <p>Use official references for broad destination guidance. Re-check time-sensitive transport, access and weather details close to your travel date.</p>
+          <h2> <?= $isJapanese ? '出典と参考情報' : 'Sources and further reading' ?> </h2>
+          <p><?= $isJapanese ? '交通やアクセスの最新情報は、旅行日が近づいたらご確認ください。' : 'Use official references for broad destination guidance. Re-check time-sensitive transport, access and weather details close to your travel date.' ?></p>
           <ul>
             <?php foreach ($guide['sources'] as $source): ?>
               <li>

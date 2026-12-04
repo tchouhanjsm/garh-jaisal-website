@@ -16,7 +16,7 @@ $e = static function ($value) {
 
 <a class="skip-link" href="#main-content">Skip to main content</a>
 
-<header class="site-header">
+<header class="site-header"<?= !empty($isJapanese) ? ' lang="en"' : '' ?>>
   <div class="nav-wrap">
     <div class="site-shell nav-inner">
 

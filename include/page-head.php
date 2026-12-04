@@ -175,6 +175,9 @@ $analyticsIds = array_values(array_unique(array_filter(
   <meta name="referrer" content="no-referrer">
 <?php endif; ?>
   <link rel="canonical" href="<?= $htmlEscape($canonical) ?>">
+<?php foreach (($page['language_alternates'] ?? []) as $language => $alternate): ?>
+  <link rel="alternate" hreflang="<?= $htmlEscape($language) ?>" href="<?= $htmlEscape($alternate) ?>">
+<?php endforeach; ?>
 
   <meta property="og:type" content="<?= $htmlEscape($ogType) ?>">
   <meta property="og:title" content="<?= $htmlEscape($ogTitle) ?>">
