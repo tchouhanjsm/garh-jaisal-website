@@ -1,7 +1,6 @@
 const { test, expect } = require('@playwright/test');
 
 const routes = [
-  { path: '/', context: 'home', topic: 'visit-planning' },
   { path: '/room.php', context: 'stay', topic: 'stay' },
   { path: '/restaurant.php', context: 'dining', topic: 'dining' },
   { path: '/direction.php', context: 'arrival', topic: 'arrival' },
@@ -10,7 +9,7 @@ const routes = [
 
 const viewportWidths = [320, 375, 390, 430, 768, 1366, 1440, 1920];
 
-test('guest decision panels render one truthful, actionable guide on every route', async ({ page }, testInfo) => {
+test('guest decision panels render one truthful, actionable guide on each decision route', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop-1280', 'Cross-route panel contract runs once on desktop-1280');
 
   for (const route of routes) {
@@ -37,6 +36,16 @@ test('guest decision panels render one truthful, actionable guide on every route
       await expect(primary).toHaveAttribute('href', new RegExp('contact\\.php\\?topic=' + route.topic));
     }
   }
+});
+
+test('the homepage arrival summary connects guests to directions and rates', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop-1280', 'Homepage handoff is checked once on desktop-1280');
+  await page.goto('/');
+  const arrival = page.locator('#arrival-guide');
+  await expect(arrival).toContainText('Fort Parking');
+  await expect(arrival.getByRole('link', { name: 'View directions' })).toHaveAttribute('href', 'direction.php');
+  await expect(arrival.getByRole('link', { name: 'Check dates & rates' }))
+    .toHaveAttribute('href', /^https:\/\/asiatech\.in\/booking_engine\/index3\?token=/);
 });
 
 test('room directory summary follows the maintained room registry and keeps the booking engine', async ({ page }, testInfo) => {

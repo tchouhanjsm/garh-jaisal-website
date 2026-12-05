@@ -619,7 +619,7 @@ $editorialGuides = [
         'hero_alt' => 'Camel riders crossing the dunes in the Thar Desert',
         'hero_caption' => 'Choose a safari by its route and duration, and confirm the inclusions for your travel date.',
         'date_published' => '2026-10-06',
-        'date_modified' => '2026-10-15',
+        'date_modified' => '2026-12-05',
         'date_display' => '2026-10-06',
         'meta_note' => 'Prepared from Garh Jaisal Haveli\'s current guest information',
         'schema_headline' => 'Desert Safari in Jaisalmer: How to Choose an Experience | Garh Jaisal Haveli',
@@ -675,43 +675,37 @@ $editorialGuides = [
                 'heading' => 'Choose the experience by time and overnight style.',
                 'blocks' => [
                     [
+                        'type' => 'paragraph',
+                        'text' => 'These three options include jeep transport and a camel ride. The differences are when you return, where you sleep and which meals are included.'
+                    ],
+                    [
                         'type' => 'table',
                         'headers' => [
                             'Experience',
-                            'Overnight',
-                            'Camel ride',
-                            'Best fit'
+                            'Return to Jaisalmer',
+                            'Meals and overnight setup'
                         ],
                         'rows' => [
                             [
                                 '[Sunset Camel Safari](sunset-camel-safari.php)',
-                                'No',
-                                'Yes',
-                                'Sunset and return to Jaisalmer the same evening'
-                            ],
-                            [
-                                '[Cultural Desert Safari](cultural-safari.php)',
-                                'Check package',
-                                'Yes',
-                                'Desert evening with cultural programme'
+                                'Same evening',
+                                'Tea, coffee and snacks at sunset, followed by dinner prepared in the desert.'
                             ],
                             [
                                 '[Sleep Under the Stars](sleep-under-the-stars.php)',
-                                'Yes',
-                                'Yes',
-                                'Open-sky overnight experience'
+                                'Following day',
+                                'Vegetarian dinner and breakfast. Sleep in the open with a mattress and blankets.'
                             ],
                             [
                                 '[Swiss Tent Safari](swiss-tent-safari.php)',
-                                'Yes',
-                                'Yes',
-                                'Overnight desert stay in a Swiss Deluxe Tent'
+                                'Following day',
+                                'High tea, folk music, vegetarian buffet dinner and breakfast. Stay in a Swiss Deluxe Tent with a king-size bed and attached bathroom.'
                             ]
                         ]
                     ],
                     [
                         'type' => 'paragraph',
-                        'text' => 'The current [desert safari hub](desert-safari.php) is the best place to compare the full set of options.'
+                        'text' => 'For a camp evening with folk music and dinner, see the [Cultural Desert Safari](cultural-safari.php). Browse all options on the [desert safari hub](desert-safari.php).'
                     ]
                 ]
             ],

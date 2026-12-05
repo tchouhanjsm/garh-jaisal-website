@@ -3,7 +3,6 @@ const path = require('node:path');
 const { test, expect } = require('@playwright/test');
 const { getSitemapRoutes, REPOSITORY_ROOT } = require('./helpers/sitemap-routes');
 
-const BASE_URL = 'http://127.0.0.1:8080';
 const FIXTURE_PATH = path.join(REPOSITORY_ROOT, 'tests/fixtures/head-snapshot.json');
 const ARTIFACT_PATH = path.join(REPOSITORY_ROOT, 'artifacts/head-snapshot/head-snapshot.json');
 // The three formerly unpublished routes are now explicit enquiry-only public pages.
@@ -126,15 +125,11 @@ async function captureHead(page, route, expectedStatus = 'success') {
       }
     }
 
-    const inlineScriptText = Array.from(document.querySelectorAll('script:not([src])'))
-      .map(script => script.textContent || '')
-      .join('\n');
-    const gtagConfigIds = [];
-    const configPattern = /gtag\s*\(\s*['"]config['"]\s*,\s*['"]([^'"]+)['"]\s*\)/g;
-    let match;
-    while ((match = configPattern.exec(inlineScriptText)) !== null) {
-      gtagConfigIds.push(match[1]);
-    }
+    // The shared bootstrap supplies IDs from configuration instead of spelling
+    // out one literal gtag('config', ...) call per destination.
+    const gtagConfigIds = (window.dataLayer || [])
+      .filter(event => event[0] === 'config' && typeof event[1] === 'string')
+      .map(event => event[1]);
 
     return {
       title: document.querySelector('title')?.textContent?.trim() || null,
@@ -266,7 +261,7 @@ test('sitemap head output matches the reviewed public-page metadata baseline', a
   test.setTimeout(240_000);
 
   const context = await browser.newContext({
-    baseURL: BASE_URL,
+    baseURL: testInfo.project.use.baseURL,
     viewport: { width: 1280, height: 800 },
     deviceScaleFactor: 1,
   });
@@ -355,7 +350,7 @@ test('migrated page heads contain one shared Hotel and WebSite schema node', asy
 
   const routes = getSitemapRoutes();
   const context = await browser.newContext({
-    baseURL: BASE_URL,
+    baseURL: testInfo.project.use.baseURL,
     viewport: { width: 1280, height: 800 },
     deviceScaleFactor: 1,
   });

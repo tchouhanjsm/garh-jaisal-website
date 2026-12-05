@@ -55,6 +55,8 @@ Regression coverage verifies action count and destination parity on the live exp
 |---|---|---|
 | P1 | Host validation | HTTPS staging, deployed package SHA, PHP/Apache behavior, CAPTCHA and mail delivery require real-host verification. |
 | P1 | Business-content approval | Menu/prices/hours, policies/privacy, check-in/reception, room rates and verified review quotations need owner approval. |
+| P1 | Fort arrival details | Reception to verify the exact Fort Parking map pin and driver drop-off point, current vehicle access and any parking charges. Walk the published route to confirm distance, landmarks, cobbles and steps. Confirm how guests can request luggage help. |
+| P1 | Room suitability | Reception to confirm the access route and steps for each floor, guest-facing descriptions of room and bathroom facilities, and when a named interior can be requested. All interiors are in the single Heritage Room category, each with one king-size bed for up to two guests. |
 | P2 | Human design/accessibility review | Review exact-head artifacts at 320/390/768/1280/1440px, keyboard/focus, contrast, reduced motion and assistive technology. |
 | P1 | Production release | No deployment performed; owner approval remains mandatory. |
 

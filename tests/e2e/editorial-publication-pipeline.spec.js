@@ -119,6 +119,29 @@ test.describe('Editorial publication and reader journey', () => {
     }
   });
 
+  test('arrival guide language switch is reciprocal and stays separate from topic suggestions', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop-1280', 'Language editions are viewport-independent.');
+    const editions = {
+      en: '/how-to-reach-jaisalmer.php',
+      ja: '/how-to-reach-jaisalmer-ja.php',
+    };
+    const origin = 'https://www.hotelgarhjaisal.com';
+
+    for (const [language, route] of Object.entries(editions)) {
+      const otherLanguage = language === 'en' ? 'ja' : 'en';
+      const otherRoute = editions[otherLanguage];
+      const response = await page.goto(route, { waitUntil: 'domcontentloaded' });
+      expect(response.status()).toBe(200);
+      await expect(page.locator('html')).toHaveAttribute('lang', language);
+      await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute('href', origin + route);
+      for (const [locale, edition] of Object.entries(editions)) {
+        await expect(page.locator(`head link[rel="alternate"][hreflang="${locale}"]`)).toHaveAttribute('href', origin + edition);
+      }
+      await expect(page.locator(`main a[hreflang="${otherLanguage}"]`)).toHaveAttribute('href', otherRoute.slice(1));
+      await expect(page.locator(`.article-related-discovery a[href="${otherRoute.slice(1)}"]`)).toHaveCount(0);
+    }
+  });
+
   test('new topic discovery stays usable across mobile, tablet and desktop widths', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'desktop-1280', 'Responsive topic layouts run once per viewport matrix.');
     const widths = [320, 390, 768, 1280, 1440];

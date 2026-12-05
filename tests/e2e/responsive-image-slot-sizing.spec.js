@@ -1,11 +1,9 @@
 const { test, expect } = require('@playwright/test');
 
-const BASE_URL = 'http://127.0.0.1:8080';
 const GALLERY_THUMB_SIZES = '(max-width: 500px) 100vw, (max-width: 760px) 50vw, (max-width: 1000px) 33vw, 25vw';
 const ROOM_CAROUSEL_SIZES = '(max-width: 1080px) 100vw, min(45vw, 600px)';
 const EXPERIENCE_CAROUSEL_SIZES = '(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 95vw';
 const CARD_SIZES = '(max-width: 760px) 100vw, (max-width: 900px) 50vw, 33vw';
-const NARROW_CARD_SIZES = '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw';
 
 const responsiveSlots = [
   { route: '/about.php', selector: '.intro-grid img[src="img/v2/courtyard.jpg"]', sizes: '(max-width: 760px) 100vw, 50vw' },
@@ -17,12 +15,9 @@ const responsiveSlots = [
   { route: '/blog.php', selector: '.blog-card img[src="img/jcity.jpg"]', sizes: CARD_SIZES },
   { route: '/car-tours.php', selector: '.package-hero-media img[src="img/jcity.jpg"]', sizes: '(max-width: 1000px) 100vw, 1000px' },
   { route: '/car-tours.php', selector: '.experience-card-grid img[src="img/j10.jpg"]', sizes: CARD_SIZES },
-  { route: '/', selector: '.home-experiences img[src="img/tent.jpg"]', sizes: NARROW_CARD_SIZES },
-  { route: '/', selector: '.gallery-strip figure:first-child img[src="img/jcity.jpg"]', sizes: '(max-width: 760px) 100vw, 50vw' },
-  { route: '/', selector: '.gallery-strip figure:nth-child(2) img[src="img/courtyard.jpg"]', sizes: '(max-width: 760px) 50vw, 28vw' },
-  { route: '/', selector: '.gallery-strip figure:nth-child(3) img[src="img/recep1.jpg"]', sizes: '(max-width: 760px) 50vw, 28vw' },
-  { route: '/', selector: '.gallery-strip figure:nth-child(4) img[src="img/s4.jpg"]', sizes: '(max-width: 760px) 50vw, 28vw' },
-  { route: '/', selector: '.gallery-strip figure:nth-child(5) img[src="img/big9.jpg"]', sizes: '(max-width: 760px) 50vw, 28vw' },
+  { route: '/', selector: '.home-experiences img[src="img/desert7.jpg"]', sizes: '(max-width: 760px) 100vw, 50vw' },
+  { route: '/', selector: '.home-experiences img[src="img/jcity.jpg"]', sizes: '(max-width: 760px) 100vw, 50vw' },
+  { route: '/', selector: '.home-rooftop img[src="img/roofslide.webp"]', sizes: '(max-width: 760px) 100vw, 50vw' },
   { route: '/gallery.php', selector: '.gallery-hero img[src="img/v2/rooftop-dusk.jpg"]', sizes: '100vw' },
   { route: '/direction.php', selector: '.arrival-entrance img[src="img/v2/facade.jpg"]', sizes: '(max-width: 520px) 128px, 200px' },
   { route: '/jaisalmer-fort-guide.php', selector: '.article-image img[src="img/j1.jpg"]', sizes: '(max-width: 768px) 100vw, 60vw' },
@@ -41,7 +36,6 @@ const responsiveSlots = [
   { route: '/restaurant.php', selector: '.restaurant-hero-media img[src="img/rest2.jpg"]', sizes: '(max-width: 760px) 100vw, 45vw' },
   { route: '/roof.php', selector: '.page-hero-media img[src="img/roofslide.webp"]', sizes: '100vw' },
   { route: '/roof.php', selector: '.roof-banner img[src="img/rest3.jpg"]', sizes: '(max-width: 1000px) 100vw, 1000px' },
-  { route: '/', selector: '.home-experiences img[src="img/v2/swiss-tent.webp"]', sizes: NARROW_CARD_SIZES },
 ];
 
 const galleryResponsiveSources = [
@@ -73,7 +67,7 @@ const galleryResponsiveSources = [
 
 test('half-day tour card uses a full-resolution responsive source', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop-1280', 'Responsive source-fit contract runs once.');
-  await page.goto(BASE_URL + '/guided-jaisalmer-tour.php', { waitUntil: 'domcontentloaded' });
+  await page.goto('/guided-jaisalmer-tour.php', { waitUntil: 'domcontentloaded' });
   const cardImage = page.locator('.experience-card-grid--two img[src="img/j5.jpg"]');
   await expect(cardImage).toHaveCount(1);
   await expect(cardImage).toHaveAttribute('width', '1366');
@@ -91,7 +85,7 @@ test('responsive image candidates receive slot-accurate sizes hints', async ({ p
   test.setTimeout(90_000);
 
   for (const slot of responsiveSlots) {
-    const response = await page.goto(BASE_URL + slot.route, { waitUntil: 'domcontentloaded', timeout: 20_000 });
+    const response = await page.goto(slot.route, { waitUntil: 'domcontentloaded', timeout: 20_000 });
     expect(response, slot.route + ' should return source markup').not.toBeNull();
     const sourceMarkup = await response.text();
     const mediaTags = sourceMarkup.match(/<(?:img|source)\b[^>]*>/gi) || [];
@@ -105,7 +99,7 @@ test('responsive image candidates receive slot-accurate sizes hints', async ({ p
     await expect(image, slot.route + ' should expose an approved responsive candidate').toHaveAttribute('srcset', /(?:^|\/)img\/responsive\//);
   }
 
-  await page.goto(BASE_URL + '/gallery.php', { waitUntil: 'domcontentloaded', timeout: 20_000 });
+  await page.goto('/gallery.php', { waitUntil: 'domcontentloaded', timeout: 20_000 });
   for (const source of galleryResponsiveSources) {
     const exact = page.locator('.gallery-item img[src="' + source + '"]');
     await expect(exact, 'Gallery should render responsive source ' + source).toHaveCount(1);
@@ -128,7 +122,7 @@ test('room and experience carousel source candidates cover their rendered image 
 
   for (const width of [390, 1280]) {
     const context = await browser.newContext({
-      baseURL: BASE_URL,
+      baseURL: testInfo.project.use.baseURL,
       viewport: { width, height: width < 768 ? 844 : 800 },
       deviceScaleFactor: 1,
       isMobile: width <= 390,
@@ -229,7 +223,7 @@ test('wide rooftop and city-tour hero slots select source-appropriate desktop ca
   ];
 
   for (const item of cases) {
-    const response = await page.goto(BASE_URL + item.route, { waitUntil: 'domcontentloaded' });
+    const response = await page.goto(item.route, { waitUntil: 'domcontentloaded' });
     expect(response, item.route + ' should return the desktop image markup').not.toBeNull();
     expect(response.status()).toBe(200);
 

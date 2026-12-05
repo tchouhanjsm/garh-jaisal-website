@@ -91,13 +91,16 @@ test('home and stay guides do not republish unconfirmed arrival promises', async
       expect(renderedCopy, 'Home must not imply an unverified drinks offering in any section or card').not.toMatch(/quiet drink/i);
       expect(rooftopCopy, 'Home rooftop section must not promise unconfirmed breakfast service').not.toMatch(/\bbreakfast\b/i);
       expect(rooftopCopy, 'Home rooftop section must not imply an unverified drinks offering').not.toMatch(/quiet drink/i);
-      await expect(rooftop.getByRole('link', { name: 'Explore the restaurant' })).toHaveAttribute('href', 'restaurant.php');
+      await expect(rooftop.getByRole('link', { name: 'View the rooftop menu' })).toHaveAttribute('href', 'restaurant.php#menu');
     }
 
-    expect(
-      await main.locator('a[href="contact.php?topic=arrival"]').count(),
-      entry.label + ' offers a contextual arrival enquiry'
-    ).toBeGreaterThan(0);
+    if (entry.path === '/') {
+      await expect(main.locator('#arrival-guide').getByRole('link', { name: 'View directions' }))
+        .toHaveAttribute('href', 'direction.php');
+    } else {
+      expect(await main.locator('a[href="contact.php?topic=arrival"]').count(),
+        entry.label + ' offers a contextual arrival enquiry').toBeGreaterThan(0);
+    }
     expect(
       await main.locator('a[href="direction.php"]').count(),
       entry.label + ' retains a link to the full arrival guide'

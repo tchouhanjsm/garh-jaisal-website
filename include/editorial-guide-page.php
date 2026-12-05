@@ -71,9 +71,9 @@ $escapeGuide = static function ($value) {
 };
 $isJapanese = ($guide['language'] ?? '') === 'ja';
 $guideLanguage = $isJapanese ? 'ja' : 'en';
+$sourceSlug = $guide['translation_of'] ?? $guide['slug'];
 $languageAlternates = [];
 if (($guide['status'] ?? 'live') === 'live') {
-    $sourceSlug = $guide['translation_of'] ?? $guide['slug'];
     if (isset($editorialGuides[$sourceSlug]) && ($editorialGuides[$sourceSlug]['status'] ?? 'live') === 'live') {
         foreach ($editorialGuides as $slug => $candidate) {
             if (($candidate['status'] ?? 'live') === 'live' && ($candidate['translation_of'] ?? $slug) === $sourceSlug) {
@@ -295,7 +295,7 @@ require __DIR__ . '/page-head.php';
               || !preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/D', $candidateSlug)
               || !is_array($candidateGuide)
               || ($candidateGuide['status'] ?? 'live') !== 'live'
-              || $candidateSlug === (string) $guide['slug']
+              || ($candidateGuide['translation_of'] ?? $candidateSlug) === $sourceSlug
           ) {
               continue;
           }

@@ -31,8 +31,11 @@ test.describe('technical SEO metadata', () => {
       await expect(description, 'Expected exactly one meta description').toHaveCount(1);
       await expect(description).toHaveAttribute('content', /\S/);
       const descriptionText = ((await description.getAttribute('content')) || '').trim();
-      expect(descriptionText.length, 'Internal meta-description target is 120–160 characters for ' + route).toBeGreaterThanOrEqual(120);
-      expect(descriptionText.length, 'Internal meta-description target is 120–160 characters for ' + route).toBeLessThanOrEqual(160);
+      const language = await page.locator('html').getAttribute('lang');
+      const [minimumLength, maximumLength] = language === 'ja' ? [40, 80] : [120, 160];
+      const descriptionTarget = `Internal meta-description target is ${minimumLength}–${maximumLength} characters for ${route}`;
+      expect(descriptionText.length, descriptionTarget).toBeGreaterThanOrEqual(minimumLength);
+      expect(descriptionText.length, descriptionTarget).toBeLessThanOrEqual(maximumLength);
 
       const canonical = page.locator('head link[rel="canonical"]');
       await expect(canonical, 'Expected exactly one canonical link').toHaveCount(1);

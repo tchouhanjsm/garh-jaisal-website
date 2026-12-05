@@ -2,7 +2,6 @@ const { test, expect } = require('@playwright/test');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const BASE_URL = 'http://127.0.0.1:8080';
 const VIEWPORTS = [
   { width: 320, height: 700, mobile: true },
   { width: 390, height: 844, mobile: true },
@@ -30,17 +29,13 @@ const VISUAL_REVIEW_ROUTES = new Set(['/', '/room.php', '/pack.php', '/catalogue
 const VISUAL_REVIEW_WIDTHS = new Set([320, 768, 1440]);
 const VISUAL_REVIEW_DIR = path.join('artifacts', 'screenshots', 'responsive-spotchecks');
 
-function normalizePath(value) {
-  try { return new URL(value, BASE_URL).pathname; } catch { return ''; }
-}
-
 test('shared visual system stays consistent across five viewports and twelve page archetypes', async ({ browser }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop-1280', 'This contract creates its own five viewport contexts');
   test.setTimeout(180_000);
 
   for (const viewport of VIEWPORTS) {
     const context = await browser.newContext({
-      baseURL: BASE_URL,
+      baseURL: testInfo.project.use.baseURL,
       viewport: { width: viewport.width, height: viewport.height },
       deviceScaleFactor: 1,
       isMobile: viewport.mobile,
@@ -67,11 +62,12 @@ test('shared visual system stays consistent across five viewports and twelve pag
           const tokenStylesheetIndex = cssLinks.findIndex(path => path.endsWith('/css/tokens.css'));
           const conversionStylesheetIndex = cssLinks.findIndex(path => path.endsWith('/css/conversion-system.css'));
           const themeStylesheetIndex = cssLinks.findIndex(path => path.endsWith('/css/fort-at-dusk.css'));
+          const quickEnquiryStylesheetIndex = cssLinks.findIndex(path => path.endsWith('/css/quick-enquiry.css'));
           const accessibilityStylesheetIndex = cssLinks.findIndex(path => path.endsWith('/css/accessibility.css'));
           // The accessibility preference layer intentionally follows route CSS and shared tokens.
           // It must not be counted as a route stylesheet expected to precede tokens.css.
           const routeStylesheets = cssLinks.filter(path => ![
-            '/css/garh-v2.css', '/css/tokens.css', '/css/conversion-system.css', '/css/fort-at-dusk.css', '/css/accessibility.css'
+            '/css/garh-v2.css', '/css/tokens.css', '/css/conversion-system.css', '/css/fort-at-dusk.css', '/css/quick-enquiry.css', '/css/accessibility.css'
           ].includes(path));
           const h1Styles = h1 ? window.getComputedStyle(h1) : null;
           const shellRect = shell?.getBoundingClientRect() || null;
@@ -90,6 +86,8 @@ test('shared visual system stays consistent across five viewports and twelve pag
               && routeStylesheets.every(path => tokenStylesheetIndex > cssLinks.indexOf(path)),
             conversionSystemAfterTokens: tokenStylesheetIndex >= 0 && conversionStylesheetIndex > tokenStylesheetIndex,
             themeBeforeAccessibility: themeStylesheetIndex > conversionStylesheetIndex && accessibilityStylesheetIndex > themeStylesheetIndex,
+            quickEnquiryBeforeAccessibility: quickEnquiryStylesheetIndex > themeStylesheetIndex
+              && accessibilityStylesheetIndex > quickEnquiryStylesheetIndex,
             accessibilityAfterAllOtherStyles: accessibilityStylesheetIndex >= 0
               && cssLinks.every((path, index) => path.endsWith('/css/accessibility.css') || index < accessibilityStylesheetIndex),
             tokensPresent: Boolean(rootStyles.getPropertyValue('--page-gutter').trim())
@@ -112,6 +110,7 @@ test('shared visual system stays consistent across five viewports and twelve pag
         expect(state.tokensAfterRouteCSS, archetype.route + ' loads shared tokens after route-specific CSS').toBe(true);
         expect(state.conversionSystemAfterTokens, archetype.route + ' loads conversion components after shared tokens').toBe(true);
         expect(state.themeBeforeAccessibility, archetype.route + ' loads the theme before preference overrides').toBe(true);
+        expect(state.quickEnquiryBeforeAccessibility, archetype.route + ' loads Quick Enquiry after the theme and before preference overrides').toBe(true);
         expect(state.accessibilityAfterAllOtherStyles, archetype.route + ' loads preference overrides after every other stylesheet').toBe(true);
         expect(state.tokensPresent, archetype.route + ' receives the shared scale tokens').toBe(true);
         expect(state.horizontalOverflow, archetype.route + ' must not introduce horizontal page overflow').toBe(false);
