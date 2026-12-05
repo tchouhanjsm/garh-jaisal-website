@@ -215,7 +215,7 @@ require __DIR__ . '/include/page-head.php';
   <div class="site-shell final-cta-inner">
     <p class="eyebrow">Getting here</p>
     <h2 id="arrival-guide-title">Arriving inside the Fort.</h2>
-    <p id="planning-confidence">Vehicles stop at Fort Parking. The final stretch is on foot along cobbled lanes with steps.</p>
+    <p id="planning-confidence">Vehicles stop at Fort Parking. From there, it is a steep uphill walk on uneven cobbles, with no stairs on this approach.</p>
     <div class="actions">
       <a class="button button-primary" href="<?= htmlspecialchars($bookingUrl, ENT_QUOTES, 'UTF-8') ?>"
          target="_blank" rel="noopener" data-cta-id="booking-home-final" data-cta-location="home-final-cta">Check dates &amp; rates</a>

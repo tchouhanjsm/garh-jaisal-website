@@ -146,7 +146,7 @@ $editorialGuides = [
         'hero_alt' => 'Sandstone fort walls rising above the landscape near Jaisalmer',
         'hero_caption' => 'The sandstone Fort setting is easier to navigate when arrival details are confirmed before you set out.',
         'date_published' => '2026-10-15',
-        'date_modified' => '2026-11-24',
+        'date_modified' => '2026-12-05',
         'date_display' => '15 October 2026',
         'toc' => [
             ['id' => 'choose-route', 'label' => 'Choose your route'],
@@ -208,7 +208,7 @@ $editorialGuides = [
                 'heading' => 'The final stretch into Jaisalmer Fort is on foot',
                 'paragraphs' => [
                     'This is the important detail many first-time visitors miss: cars cannot enter the lanes inside Jaisalmer Fort. Garh Jaisal Haveli is inside the Fort, so the final part of the journey is a walk rather than a vehicle drop at the hotel door. Plan for this before choosing how much luggage to bring or deciding how tightly to schedule your arrival.',
-                    'From Fort Parking, allow about 5–6 minutes to walk 300 metres through narrow lanes with uneven cobbles and two short stair sections. Give yourself extra time if you are carrying luggage.',
+                    'From Fort Parking, allow about 5–6 minutes to walk 300 metres. The final approach is a steep uphill walk on uneven cobbles, with no stairs on this approach. Give yourself extra time if you are carrying luggage.',
                     'Read the full [Directions guide](direction.php) for the arrival route and save the contact details. If your group includes anyone who may need help with bags or walking, ask what assistance can be arranged before departure. Do not assume an arrangement is available until the hotel confirms it.',
                 ],
                 'items' => [
@@ -412,7 +412,7 @@ $editorialGuides = [
         'hero_alt' => 'Golden sandstone walls of Jaisalmer Fort above the old city',
         'hero_caption' => 'Look beyond the walls to the historic lanes, sandstone architecture and viewpoints within the Fort.',
         'date_published' => '2026-10-06',
-        'date_modified' => '2026-10-15',
+        'date_modified' => '2026-12-05',
         'date_display' => '2026-10-06',
         'meta_note' => 'Prepared from Garh Jaisal Haveli\'s current guest information',
         'schema_headline' => 'Jaisalmer Fort Guide | Staying Inside the Living Fort',
@@ -490,7 +490,7 @@ $editorialGuides = [
                     ],
                     [
                         'type' => 'paragraph',
-                        'text' => 'The route is part of staying in the fort, but the cobbled lanes and short stair sections are worth knowing about before arrival. Confirm current reception hours and check-in/check-out times with the hotel. See the full [Jaisalmer Fort arrival guide](direction.php) or [send an arrival enquiry](contact.php?topic=arrival) before your trip.'
+                        'text' => 'From Fort Parking, the final approach is a steep uphill walk on uneven cobbles, with no stairs on this approach. Confirm current reception hours and check-in/check-out times with the hotel. See the full [Jaisalmer Fort arrival guide](direction.php) or [send an arrival enquiry](contact.php?topic=arrival) before your trip.'
                     ]
                 ]
             ],
