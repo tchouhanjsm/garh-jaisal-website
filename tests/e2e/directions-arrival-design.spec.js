@@ -14,7 +14,7 @@ test('Directions puts the arrival essentials and section links within immediate 
   await expect(arrivalCard.getByRole('heading', { level: 2, name: 'Need help arriving?' })).toBeVisible();
   await expect(hero).toContainText('Cars stop at Fort Parking');
   await expect(hero.locator('.arrival-facts')).toContainText(/300 metres\s*About 5–6 min/);
-  await expect(hero.locator('.arrival-facts')).toContainText('Cobbles and steps');
+  await expect(hero.locator('.arrival-facts')).toContainText('Steep uphill walk on uneven cobbles');
   await expect(hero.getByRole('link', { name: /Open hotel pin/ }))
     .toHaveAttribute('href', /^https:\/\/maps\.app\.goo\.gl\//);
 
@@ -38,11 +38,32 @@ test('Directions puts the arrival essentials and section links within immediate 
   await expect(routeSteps).toHaveCount(3);
   await expect(routeSteps.first()).toContainText('Get dropped at Fort Parking');
   await expect(routeSteps.nth(1)).toContainText('Walk through the fort');
-  await expect(page.locator('.arrival-access')).toContainText('two short stair sections');
+  await expect(page.locator('.arrival-access')).toContainText('a steep uphill walk on uneven cobbles');
+  await expect(page.locator('.arrival-access')).toContainText('There are no stairs on this approach');
   await expect(routeSteps.last()).toContainText('Find the haveli entrance');
   await expect(page.locator('.arrival-entrance img')).toHaveAttribute('alt', /Hotel Garh Jaisal sign/);
   await expect(page.getByRole('link', { name: 'Ask for a transfer quote' }))
     .toHaveAttribute('href', 'car-rental.php#car-travel-quote');
+});
+
+test('The Fort Parking approach agrees across the homepage and Journal editions', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop-1280', 'Arrival facts are independent of viewport');
+  for (const [route, selector] of [
+    ['/', '#planning-confidence'],
+    ['/how-to-reach-jaisalmer.php', '#fort-arrival'],
+    ['/jaisalmer-fort-guide.php', '#arrive'],
+  ]) {
+    const response = await page.goto(route, { waitUntil: 'domcontentloaded' });
+    expect(response.status()).toBe(200);
+    const approach = page.locator(selector);
+    await expect(approach).toContainText('steep uphill walk on uneven cobbles');
+    await expect(approach).toContainText('no stairs on this approach');
+  }
+  const response = await page.goto('/how-to-reach-jaisalmer-ja.php', { waitUntil: 'domcontentloaded' });
+  expect(response.status()).toBe(200);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ja');
+  await expect(page.locator('#fort-arrival')).toContainText('凹凸のある石畳の急な上り坂');
+  await expect(page.locator('#fort-arrival')).toContainText('この区間に階段はありません');
 });
 
 test('Directions hero, route cards and section navigation remain usable at key viewport widths', async ({ page }, testInfo) => {
@@ -167,6 +188,7 @@ test('driver arrival note copies the approved drop-off, walking and exact map-pi
   expect(copied).toContain('Cars cannot enter Jaisalmer Fort');
   expect(copied).toContain('Fort Parking');
   expect(copied).toContain('300 metres (5–6 minutes)');
+  expect(copied).toContain('steep uphill walk on uneven cobbles, with no stairs on this approach');
   expect(copied).toContain('https://maps.app.goo.gl/nAbRiZhv78FSbju48');
   expect(copied).not.toMatch(/email|phone|topic|private/i);
 });
