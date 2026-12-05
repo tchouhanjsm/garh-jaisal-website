@@ -30,8 +30,6 @@ test('live experience pages show a contextual checkpoint after the itinerary and
           .toBeVisible();
         await expect(heroActions.getByRole('link', { name: 'Check dates & prices' }))
           .toHaveAttribute('href', 'contact.php?topic=desert-safari');
-        await expect(page.getByRole('link', { name: 'Build your trip shortlist' }), route.path + ': hub keeps a clear next step')
-          .toHaveAttribute('href', 'catalogue.php');
       } else {
         await expect(page.getByRole('link', { name: 'Plan my guided tour' }), route.path + ': city-tour hub keeps a contextual enquiry')
           .toHaveAttribute('href', 'contact.php?topic=visit-planning');
@@ -79,39 +77,9 @@ test('live experience pages show a contextual checkpoint after the itinerary and
       }
     }
 
-    if (route.kind === 'experience') {
-      const addToTrip = checkpoint.locator('[data-trip-add]');
-      await expect(addToTrip).toBeVisible();
-      await expect(addToTrip).toHaveAttribute('data-trip-id', route.slug);
-      await expect(addToTrip).toHaveAttribute('aria-pressed', 'false');
-    } else {
-      await expect(checkpoint.locator('[data-trip-add]')).toHaveCount(0);
-      await expect(checkpoint.getByRole('link', { name: 'Build your trip shortlist' })).toHaveAttribute('href', 'catalogue.php');
-    }
+    await expect(checkpoint.locator('[data-trip-add]')).toHaveCount(0);
+    await expect(page.locator('.experience-hero-actions [data-trip-add]')).toHaveCount(0);
   }
-});
-
-test('hero and checkpoint Add to Trip buttons stay synchronized', async ({ page }, testInfo) => {
-  test.skip(!['desktop-1280', 'mobile-390'].includes(testInfo.project.name), 'Trip action synchronization runs at desktop and mobile widths');
-
-  await page.goto('/swiss-tent-safari.php', { waitUntil: 'domcontentloaded' });
-  const heroActions = page.locator('.experience-hero-actions');
-  await expect(heroActions.locator('a, button')).toHaveCount(2);
-  await expect(heroActions.getByRole('link', { name: 'Build your trip shortlist' })).toHaveCount(0);
-  const heroAdd = page.locator('.experience-hero [data-trip-add][data-trip-id="swiss-tent-safari"]');
-  const checkpointAdd = page.locator('[data-experience-conversion-checkpoint] [data-trip-add][data-trip-id="swiss-tent-safari"]');
-  await expect(heroAdd).toBeVisible();
-  await expect(checkpointAdd).toBeVisible();
-
-  await checkpointAdd.click();
-  await expect(checkpointAdd).toHaveAttribute('aria-pressed', 'true');
-  await expect(heroAdd).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('[data-trip-count]')).toHaveText('1');
-
-  await heroAdd.click();
-  await expect(checkpointAdd).toHaveAttribute('aria-pressed', 'false');
-  await expect(heroAdd).toHaveAttribute('aria-pressed', 'false');
-  await expect(page.locator('[data-trip-count]')).toHaveText('0');
 });
 
 test('experience conversion checkpoint stays within viewport and keeps usable actions', async ({ page }) => {

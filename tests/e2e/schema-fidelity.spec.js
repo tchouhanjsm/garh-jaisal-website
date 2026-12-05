@@ -14,7 +14,7 @@ test.describe('Sprint 29 structured-data fidelity', () => {
       { path: '/contact.php', current: 'Contact', pageType: 'ContactPage' },
       { path: '/direction.php', current: 'Directions', pageType: 'WebPage' },
       { path: '/room.php', current: 'Rooms', pageType: 'WebPage' },
-      { path: '/pack.php', current: 'Packages', pageType: 'WebPage' },
+      { path: '/pack.php', current: 'Experiences', pageType: 'WebPage' },
       { path: '/blog.php', current: 'Blog', pageType: 'WebPage' },
       {
         path: '/jaisalmer-havelis-guide.php',

@@ -125,7 +125,7 @@ p{
 .nav-inner{
   min-height:64px;
   display:grid;
-  grid-template-columns:minmax(160px,auto) minmax(0,1fr);
+  grid-template-columns:minmax(160px,auto) minmax(0,1fr) auto;
   align-items:center;
   gap:20px;
   position:relative;
@@ -203,6 +203,7 @@ p{
 }
 
 .main-nav a:focus-visible,
+.nav-book:focus-visible,
 .button:focus-visible,
 .nav-toggle:focus-visible,
 .contact-dock a:focus-visible,
@@ -211,24 +212,17 @@ p{
   outline-offset:3px;
 }
 
-.main-nav .nav-book{
-  background:var(--brown);
-  color:#fff;
+.nav-book{
+  grid-column:3;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
   padding:8px 14px;
   border-radius:4px;
-  margin-left:3px;
-  transition:
-    background-color .2s ease,
-    transform .2s ease;
-}
-
-.main-nav .nav-book:hover{
-  background:#593822;
-  transform:translateY(-1px);
-}
-
-.main-nav .nav-book::after{
-  display:none;
+  white-space:nowrap;
+  font-size:.875rem;
+  font-weight:700;
 }
 
 .nav-toggle{
@@ -1162,10 +1156,6 @@ p{
     font-size:.8125rem;
   }
 
-  .main-nav .nav-book{
-    padding:10px 15px;
-  }
-
   .site-shell{
     width:min(calc(100% - 30px),var(--max));
   }
@@ -1299,11 +1289,6 @@ p{
 
   .main-nav a:not(.nav-book)::after{
     bottom:5px;
-  }
-
-  .main-nav .nav-book{
-    text-align:center;
-    margin:8px 0 0;
   }
 
 
@@ -2571,7 +2556,7 @@ p{
 
 /* Sprint 22 Batch 1 — owner-approved Thar Sunset action and navigation foundation. */
 .button-primary,
-.main-nav .nav-book,
+.nav-book,
 .mobile-cta-book,
 .site-footer .footer-booking-button{
   background:var(--action-primary);
@@ -2579,7 +2564,7 @@ p{
   color:#fff;
 }
 .button-primary:hover,
-.main-nav .nav-book:hover,
+.nav-book:hover,
 .site-footer .footer-booking-button:hover,
 .site-footer .footer-booking-button:focus-visible{
   background:#923906;
@@ -2593,126 +2578,6 @@ p{
 .mobile-cta a{
   font-size:13px;
 }
-
-/* Keep the full information architecture reachable on smaller laptops without
-   forcing the rest of each page into its mobile layout. */
-@media (min-width:1081px) and (max-width:1366px){
-  .nav-inner{
-    display:flex;
-    min-height:72px;
-    align-items:center;
-    justify-content:space-between;
-    gap:12px;
-    padding:0;
-  }
-  .brand{
-    order:1;
-    flex:1 1 auto;
-    min-width:0;
-  }
-  .nav-toggle{
-    order:2;
-    display:block;
-    flex:0 0 44px;
-    width:44px;
-    height:44px;
-  }
-  .main-nav{
-    position:absolute;
-    left:0;
-    right:0;
-    top:72px;
-    z-index:140;
-    display:none;
-    flex-direction:column;
-    align-items:stretch;
-    gap:0;
-    padding:8px 20px 18px;
-    border-bottom:1px solid var(--line);
-    background:var(--cream);
-    box-shadow:0 15px 35px rgba(0,0,0,.12);
-    max-height:calc(100vh - 72px);
-    overflow-y:auto;
-    overscroll-behavior:contain;
-    font-size:1rem;
-  }
-  .main-nav.is-open{
-    display:flex;
-  }
-  .main-nav a{
-    display:flex;
-    align-items:center;
-    min-height:44px;
-    padding:12px 0;
-    white-space:normal;
-  }
-  .main-nav a:not(.nav-book)::after{
-    bottom:5px;
-  }
-  .nav-item,
-  .nav-item.has-mega{
-    position:static;
-    display:grid;
-    grid-template-columns:minmax(0,1fr) 44px;
-    align-items:center;
-    gap:0;
-  }
-  .nav-sub-toggle{
-    width:44px;
-    height:44px;
-  }
-  .nav-sub,
-  .nav-mega{
-    position:static;
-    grid-column:1 / -1;
-    width:auto;
-    min-width:0;
-    padding:0 0 8px 14px;
-    background:transparent;
-    border:0;
-    border-radius:0;
-    box-shadow:none;
-  }
-  .nav-item.has-sub:hover > .nav-sub,
-  .nav-item.has-sub:focus-within > .nav-sub{
-    display:none;
-  }
-  .nav-item.has-sub.is-open > .nav-sub{
-    display:block;
-  }
-  .nav-item.has-sub:hover > .nav-sub-toggle span{
-    transform:translateY(-2px) rotate(45deg);
-  }
-  .nav-item.is-open > .nav-sub-toggle span{
-    transform:translateY(1px) rotate(225deg);
-  }
-  .nav-mega-grid{
-    grid-template-columns:1fr;
-    gap:4px;
-    padding:0;
-  }
-  .main-nav .nav-sub a{
-    display:flex;
-    min-height:44px;
-    padding:10px 8px;
-  }
-  .nav-mega-foot{
-    flex-direction:column;
-    border-top:0;
-    padding-top:0;
-  }
-  .main-nav .nav-mega-foot a{
-    min-height:44px;
-    padding:10px 8px;
-  }
-  .main-nav .nav-book{
-    justify-content:center;
-    min-height:44px;
-    margin:8px 0 0;
-    padding:12px 15px;
-  }
-}
-
 
 /* Sprint 23 — shared Trip tray and product selection controls. */
 .trip-add-button{
@@ -3285,7 +3150,7 @@ main.thar-sunset-story--rooms [hidden] {
 .main-nav a {
   font-size: .875rem;
 }
-.main-nav .nav-book {
+.nav-book {
   min-height: 46px;
   display: inline-flex;
   align-items: center;
@@ -3295,7 +3160,7 @@ main.thar-sunset-story--rooms [hidden] {
   background: var(--action-primary);
   box-shadow: 0 6px 16px rgba(91, 26, 43, .12);
 }
-.main-nav .nav-book:hover {
+.nav-book:hover {
   background: var(--action-primary-hover, #963A08);
 }
 .main-nav a:focus-visible,
@@ -3361,12 +3226,18 @@ main.thar-sunset-story--rooms [hidden] {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .main-nav .nav-book,
+  .nav-book,
   .contact-dock a {
     transition: none;
   }
-  .main-nav .nav-book:hover,
+  .nav-book:hover,
   .contact-dock a:hover {
     transform: none;
+  }
+}
+
+@media (max-width: 1080px) {
+  .site-header .nav-book {
+    display: none;
   }
 }

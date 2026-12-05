@@ -189,7 +189,6 @@ if (!is_string($component)) {
 }
 
 $routeContracts = [
-    'index.php' => ["$" . "guestDecisionContext = 'home'", 'guest-decision-panel.php'],
     'room.php' => ["$" . "guestDecisionContext = 'stay'", 'contact.php?topic=stay', 'Check live rates'],
     'restaurant.php' => ["$" . "guestDecisionContext = 'dining'", 'guest-decision-panel.php'],
     'direction.php' => ["$" . "guestDecisionContext = 'arrival'", 'guest-decision-panel.php'],
@@ -210,15 +209,14 @@ foreach ($routeContracts as $relative => $needles) {
 }
 
 $homepage = file_get_contents($root . '/index.php');
-if (strpos($homepage, 'class="home-planning-confidence"') === false
-    || strpos($homepage, 'id="planning-confidence"') === false) {
-    $fail('Homepage must retain the planning-confidence section identity for the shared decision guide.');
+if (strpos($homepage, 'id="arrival-guide"') === false || strpos($homepage, 'direction.php') === false) {
+    $fail('The homepage must retain an addressable arrival section and link to detailed directions.');
 }
 if (strpos($homepage, 'home-planning-confidence__grid') !== false) {
     $fail('Homepage should not reintroduce the duplicated three-card planning-confidence grid.');
 }
-if (substr_count($homepage, 'guest-decision-panel.php') !== 1) {
-    $fail('Homepage must render exactly one shared guest decision panel.');
+if (substr_count($homepage, 'guest-decision-panel.php') !== 0) {
+    $fail('Homepage should link to full arrival information without repeating the shared decision panel.');
 }
 $roomPage = file_get_contents($root . '/room.php');
 if (strpos($roomPage, 'rooms-cta-guide-link') === false

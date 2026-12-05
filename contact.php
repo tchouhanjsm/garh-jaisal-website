@@ -3,6 +3,47 @@ require_once __DIR__ . '/include/session.php';
 
 $activePage = 'contact';
 $siteConfig = require __DIR__ . '/include/site-config.php';
+
+if (empty($_SESSION['contact_csrf'])) {
+    $_SESSION['contact_csrf'] = bin2hex(random_bytes(32));
+}
+$contactCsrf = $_SESSION['contact_csrf'];
+
+$errorKey = $_GET['error'] ?? '';
+if (!is_string($errorKey)) {
+    $errorKey = '';
+}
+
+$errorMessages = [
+    'retry-later' => 'Please wait 30 seconds before trying again.',
+    'captcha' => 'The security check did not pass. Please complete it and try again.',
+    'invalid' => 'Please check your name, email, and message, then try again.',
+    'send' => 'We could not send your message. Please call or email the hotel instead.',
+    'config' => 'The contact form is temporarily unavailable. Please call or email the hotel instead.',
+    'storage' => 'We could not securely record this enquiry. Please call or message the hotel instead.',
+];
+$errorMessage = $errorMessages[$errorKey] ?? '';
+
+if (($_GET['view'] ?? '') === 'quick') {
+    header('Cache-Control: private, no-store');
+    header('Referrer-Policy: no-referrer');
+    $quickDraft = [];
+    $candidate = $_SESSION['quick_enquiry_draft'] ?? null;
+    $quickRetryToken = $_GET['retry'] ?? '';
+    if (!is_array($candidate) || ($candidate['expires_at'] ?? 0) < time()) {
+        unset($_SESSION['quick_enquiry_draft']);
+    } elseif ($errorMessage !== ''
+        && ($candidate['error'] ?? '') === $errorKey
+        && is_string($quickRetryToken)
+        && preg_match('/^[a-f0-9]{32}$/D', $quickRetryToken)
+        && hash_equals((string) ($candidate['token'] ?? ''), $quickRetryToken)) {
+        $quickDraft = $candidate;
+        unset($_SESSION['quick_enquiry_draft']);
+    }
+    require __DIR__ . '/include/ui/quick-enquiry-form.php';
+    exit;
+}
+
 $bookingUrl = $siteConfig['booking_url'];
 $hotelPhone = (string) ($siteConfig['hotel_phone'] ?? '');
 $hotelPhoneDisplay = (string) ($siteConfig['hotel_phone_display'] ?? $hotelPhone);
@@ -156,10 +197,6 @@ if ($contactExperience !== null) {
     $prefilledMessage = $contactTopic['message'];
 }
 
-if (empty($_SESSION['contact_csrf'])) {
-    $_SESSION['contact_csrf'] = bin2hex(random_bytes(32));
-}
-$contactCsrf = $_SESSION['contact_csrf'];
 
 $contextTokenIssuedAt = time();
 $contactContextTokens = $_SESSION['contact_context_tokens'] ?? [];
@@ -174,8 +211,29 @@ foreach ($contactContextTokens as $storedToken => $storedContext) {
         || (int) $storedContext['issued_at'] < $contextTokenIssuedAt - 7200
     ) {
         unset($contactContextTokens[$storedToken]);
+    } elseif (isset($storedContext['retry']) && ($storedContext['retry']['expires_at'] ?? 0) < $contextTokenIssuedAt) {
+        unset($contactContextTokens[$storedToken]['retry']);
     }
 }
+$retryToken = $_GET['retry'] ?? '';
+$retryDraft = [];
+$isRetryPage = $errorMessage !== '' && is_string($retryToken) && preg_match('/^[a-f0-9]{32}$/D', $retryToken);
+if ($isRetryPage) {
+    header('Cache-Control: private, no-store');
+    header('Referrer-Policy: no-referrer');
+    $retryContext = $contactContextTokens[$retryToken] ?? [];
+    $candidate = $retryContext['retry'] ?? null;
+    if (is_array($candidate)
+        && ($candidate['error'] ?? '') === $errorKey
+        && ($retryContext['type'] ?? '') === $contactContextType
+        && ($retryContext['slug'] ?? '') === $contactContextSlug) {
+        $retryDraft = $candidate;
+        unset($contactContextTokens[$retryToken]['retry']);
+    }
+}
+$retryValue = static function (string $field, string $fallback = '') use ($retryDraft): string {
+    return htmlspecialchars($retryDraft[$field] ?? $fallback, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+};
 while (count($contactContextTokens) >= 10) {
     $oldestToken = null;
     $oldestIssuedAt = PHP_INT_MAX;
@@ -201,19 +259,6 @@ $contactContextTokens[$contactContextToken] = [
 ];
 $_SESSION['contact_context_tokens'] = $contactContextTokens;
 
-$errorKey = $_GET['error'] ?? '';
-if (!is_string($errorKey)) {
-    $errorKey = '';
-}
-
-$errorMessages = [
-    'captcha' => 'The security check did not pass. Please complete it and try again.',
-    'invalid' => 'Please check your name, email, and message, then try again.',
-    'send' => 'We could not send your message. Please call or email the hotel instead.',
-    'config' => 'The contact form is temporarily unavailable. Please call or email the hotel instead.',
-    'storage' => 'We could not securely record this enquiry. Please call or message the hotel instead.',
-];
-$errorMessage = $errorMessages[$errorKey] ?? '';
 
 $pageTitle = 'Contact Hotel Garh Jaisal Haveli in Jaisalmer Fort';
 $pageDescription = 'Contact Garh Jaisal Haveli about rooms, arrival, rooftop dining and desert or city experiences. Call, email or send an enquiry for your stay.';
@@ -234,6 +279,8 @@ $page = [
     'title' => $pageTitle,
     'description' => $pageDescription,
     'path' => '/contact.php',
+    'robots' => $isRetryPage ? 'noindex,follow' : 'index,follow',
+    'omit_referrer' => (bool) $isRetryPage,
     'og_title' => $pageTitle,
     'og_description' => $pageDescription,
     'og_image' => '/img/v2/sitting-room.jpg',
@@ -300,6 +347,9 @@ require __DIR__ . '/include/page-head.php';
           </p>
           <h2>Address</h2>
           <p>Hotel Garh Jaisal Haveli, Fort Kotari Para, Jaisalmer, Rajasthan 345001</p>
+          <?php if ($contactTopicKey !== 'post-stay'): ?>
+            <p><a class="text-link" href="contact.php?topic=post-stay#contact-form">Need help after your stay?</a></p>
+          <?php endif; ?>
           <?php if ($contactTopicKey !== 'travel-trade'): ?>
             <h2>Travel agents</h2>
             <p>Request a seasonal rate sheet, FIT or group quotation, or a combined stay and tour proposal.</p>
@@ -329,28 +379,28 @@ require __DIR__ . '/include/page-head.php';
             <?php endif; ?>
           <?php endif; ?>
           <?php if ($errorMessage !== ''): ?>
-            <p class="contact-error" role="alert"><?= htmlspecialchars($errorMessage, ENT_QUOTES, 'UTF-8') ?></p>
+            <p class="contact-error" id="contact-error" role="alert" tabindex="-1"><?= htmlspecialchars($errorMessage, ENT_QUOTES, 'UTF-8') ?></p>
             <p class="contact-error-help">You can also <a href="tel:<?= htmlspecialchars($siteConfig['hotel_phone'], ENT_QUOTES, 'UTF-8') ?>">call the hotel</a> or <a href="<?= htmlspecialchars($siteConfig['whatsapp_url'], ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener">message us on WhatsApp</a>.</p>
           <?php endif; ?>
 
           <div class="contact-field">
             <label for="name">Name</label>
-            <input type="text" id="name" name="name" maxlength="80" autocomplete="name" required>
+            <input type="text" id="name" name="name" value="<?= $retryValue('name') ?>" maxlength="80" autocomplete="name" required>
           </div>
           <div class="contact-field">
             <label for="email">Email</label>
-            <input type="email" id="email" name="email" maxlength="120" autocomplete="email" required>
+            <input type="email" id="email" name="email" value="<?= $retryValue('email') ?>" maxlength="120" autocomplete="email" required>
           </div>
           <div class="contact-field">
             <label for="phone">Phone</label>
-            <input type="text" id="phone" name="phone" maxlength="20" autocomplete="tel" inputmode="tel">
+            <input type="text" id="phone" name="phone" value="<?= $retryValue('phone') ?>" maxlength="20" autocomplete="tel" inputmode="tel">
           </div>
           <div class="contact-field">
             <label for="message">Message</label>
-            <textarea id="message" name="message" maxlength="2000" rows="6" required><?= htmlspecialchars($prefilledMessage, ENT_QUOTES, 'UTF-8') ?></textarea>
+            <textarea id="message" name="message" maxlength="2000" rows="6" required><?= $retryValue('message', $prefilledMessage) ?></textarea>
           </div>
           <div class="contact-field contact-consent">
-            <label for="consent"><input type="checkbox" id="consent" name="consent" value="1" required> I agree that the hotel may use these details to respond to my enquiry.</label>
+            <label for="consent"><input type="checkbox" id="consent" name="consent" value="1"<?= !empty($retryDraft['consent']) ? ' checked' : '' ?> required> I agree that the hotel may use these details to respond to my enquiry.</label>
           </div>
           <div class="hp-field" aria-hidden="true">
             <label for="website">Leave this field empty</label>
@@ -372,7 +422,7 @@ require __DIR__ . '/include/page-head.php';
       width="100%"
       height="360"
       loading="lazy"
-      referrerpolicy="no-referrer-when-downgrade"
+      referrerpolicy="strict-origin"
       allowfullscreen></iframe>
   </section>
 
@@ -392,6 +442,6 @@ require __DIR__ . '/include/ui/planning-path.php';
 
 <?php include __DIR__ . '/include/footer-v2.php'; ?>
 <script src="https://www.google.com/recaptcha/api.js" async defer></script>
-<script src="js/garh-v2.js"></script>
+<script src="<?= $htmlEscape($versionedAssetUrl('js/garh-v2.js')) ?>"></script>
 </body>
 </html>

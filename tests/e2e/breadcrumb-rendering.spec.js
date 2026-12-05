@@ -9,7 +9,7 @@ test('Car & City Tours uses the shared breadcrumb component with readable hero c
   await expect(breadcrumb).toHaveCount(1);
   await expect(breadcrumb.locator('ol, li')).toHaveCount(0);
   await expect(breadcrumb.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/');
-  await expect(breadcrumb.getByRole('link', { name: 'Packages' })).toHaveAttribute('href', '/pack.php');
+  await expect(breadcrumb.getByRole('link', { name: 'Experiences' })).toHaveAttribute('href', '/pack.php');
   await expect(breadcrumb.locator('[aria-current="page"]')).toHaveText('Car & City Tours');
   await expect(breadcrumb).toHaveCSS('display', 'flex');
   await expect(breadcrumb).toHaveCSS('color', 'rgb(240, 223, 204)');

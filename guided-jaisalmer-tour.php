@@ -64,7 +64,7 @@ $page = [
             '@id' => $canonical . '#breadcrumb',
             'itemListElement' => [
                 ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => $siteUrl . '/'],
-                ['@type' => 'ListItem', 'position' => 2, 'name' => 'Packages', 'item' => $siteUrl . '/pack.php'],
+                ['@type' => 'ListItem', 'position' => 2, 'name' => 'Experiences', 'item' => $siteUrl . '/pack.php'],
                 ['@type' => 'ListItem', 'position' => 3, 'name' => 'Guided Jaisalmer Tours', 'item' => $canonical],
             ],
         ],
@@ -80,7 +80,7 @@ require __DIR__ . '/include/page-head.php';
     <?php require __DIR__ . '/include/ui/experience-hub-media.php'; ?>
     <div class="site-shell experience-hero-content">
       <nav class="experience-breadcrumbs" aria-label="Breadcrumb">
-        <a href="/">Home</a><span aria-hidden="true">/</span><a href="pack.php">Packages</a><span aria-hidden="true">/</span><span aria-current="page">Guided Jaisalmer Tours</span>
+        <a href="/">Home</a><span aria-hidden="true">/</span><a href="pack.php">Experiences</a><span aria-hidden="true">/</span><span aria-current="page">Guided Jaisalmer Tours</span>
       </nav>
       <p class="eyebrow">Jaisalmer tours</p>
       <h1>See Jaisalmer with a guide, at your pace.</h1>
@@ -121,14 +121,6 @@ require __DIR__ . '/include/page-head.php';
                 <span class="experience-card-detail-cta">More details →</span>
               </div>
             </a>
-            <div class="experience-card-plan-action">
-              <?php
-              $tripItem = ['id' => $slug, 'title' => $item['h1'], 'url' => $slug . '.php'];
-              $tripButtonClass = 'button button-secondary';
-              require __DIR__ . '/include/ui/trip-add-button.php';
-              unset($tripItem, $tripButtonClass);
-              ?>
-            </div>
           </article>
         <?php endforeach; ?>
       </div>
@@ -173,7 +165,7 @@ require __DIR__ . '/include/page-head.php';
         <article><strong>More time to explore</strong><p>The full-day tour adds Nathmal Ki Haveli, Salim Singh Ki Haveli and a walk beside Gadisar Lake.</p></article>
       </div>
       <div class="actions guided-tour-planning-actions">
-        <a class="button button-secondary" href="catalogue.php">Build your trip shortlist</a>
+        <a class="button button-secondary" href="pack.php">See all experiences</a>
         <a class="text-link" href="car-tours.php#proposed-itineraries">Explore private car day-tour ideas →</a>
       </div>
     </div>
@@ -221,6 +213,6 @@ require __DIR__ . '/include/ui/planning-path.php';
 ?>
 </main>
 <?php include __DIR__ . '/include/footer-v2.php'; ?>
-<script src="js/garh-v2.js"></script>
+<script src="<?= $htmlEscape($versionedAssetUrl('js/garh-v2.js')) ?>"></script>
 </body>
 </html>

@@ -40,6 +40,9 @@ test('prepares a Delhi Airport return quote with the selected package', async ({
   expect(await form.getByLabel('Drop-off date').evaluate(input => input.validity.rangeUnderflow)).toBe(true);
   await form.getByLabel('Drop-off date').fill('2099-01-16');
 
+  await form.getByLabel('Pickup time').fill('14:00');
+  await form.getByLabel('Vehicle preference').fill('Large luggage space');
+
   const target = new URL(await form.getAttribute('data-whatsapp-url'));
   let draftUrl;
   await page.route(url => url.origin === target.origin, async route => {
@@ -53,9 +56,9 @@ test('prepares a Delhi Airport return quote with the selected package', async ({
     page_context: 'experiences',
     send_to: ['G-0C646S1FQ0', 'G-6S5PCEVXH4']
   });
-  expect(JSON.stringify(quoteIntent)).not.toMatch(/suitcases|jaipur|2099-01-10/i);
+  expect(JSON.stringify(quoteIntent)).not.toMatch(/suitcases|jaipur|2099-01-10|14:00|luggage space/i);
   for (const line of ['Package: Car with hotels', 'Pickup: Delhi Airport on 2099-01-10',
-    'Drop-off: Delhi Airport on 2099-01-16', 'Passengers: 3', 'Luggage: 2 suitcases',
+    'Drop-off: Delhi Airport on 2099-01-16', 'Passengers: 3', 'Luggage: 2 suitcases', 'Pickup time (India time): 14:00', 'Vehicle preference: Large luggage space',
     'Sample route: Jaipur → Jodhpur → Jaisalmer', 'Stops or other details: Jaipur and Jaisalmer', 'the total price']) {
     expect(draftUrl.searchParams.get('text')).toContain(line);
   }

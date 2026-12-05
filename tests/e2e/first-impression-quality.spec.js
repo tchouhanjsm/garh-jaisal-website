@@ -75,8 +75,9 @@ test.describe('Cross-page first-impression quality', () => {
     expect(response).not.toBeNull();
     expect(response.status()).toBe(200);
 
-    const bookingAction = page.locator('main a.button-primary').filter({ hasText: /book/i }).first();
+    const bookingAction = page.locator('[data-cta-id="booking-home-hero"]');
     await expect(bookingAction).toBeVisible();
+    await expect(bookingAction).toBeInViewport();
     const bookingHref = await bookingAction.getAttribute('href');
     expect(bookingHref).toBeTruthy();
 

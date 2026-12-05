@@ -55,9 +55,11 @@
       'Hello, I would like a quote for a Rajasthan trip.',
       'Package: ' + value('kind'),
       'Pickup: ' + value('pickup') + ' on ' + value('pickupDate'),
+      value('pickupTime') && 'Pickup time (India time): ' + value('pickupTime'),
       'Drop-off: ' + value('dropoff') + ' on ' + value('dropoffDate'),
       'Passengers: ' + value('passengers'),
       'Luggage: ' + (value('luggage') || 'Not specified'),
+      value('vehicle') && 'Vehicle preference: ' + value('vehicle'),
       value('route') && 'Sample route: ' + value('route'),
       'Stops or other details: ' + (value('stops') || 'Not specified'),
       'Please confirm availability, what the quote includes, and the total price.'

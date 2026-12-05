@@ -124,7 +124,7 @@ test('legacy high-intent guides use the shared renderer and retain their public 
   test.skip(testInfo.project.name !== 'desktop-1280', 'Shared renderer coverage runs once on desktop-1280');
   const cases = [
     { route: '/jaisalmer-fort-guide.php', h1: 'Jaisalmer Fort Guide', facts: 2, cards: 3 },
-    { route: '/desert-safari-guide.php', h1: 'Desert Safari in Jaisalmer: How to Choose an Experience', tableRows: 4, cards: 3 },
+    { route: '/desert-safari-guide.php', h1: 'Desert Safari in Jaisalmer: How to Choose an Experience', tableRows: 3, cards: 3 },
     { route: '/jaisalmer-2-day-itinerary.php', h1: 'Jaisalmer 2-Day Itinerary', subheadings: 5, cards: 3 },
     { route: '/jaisalmer-3-day-itinerary.php', h1: 'Jaisalmer in 3 Days: A Flexible Fort, Heritage and Desert Itinerary', cards: 3 },
     { route: '/jaisalmer-honeymoon-guide.php', h1: 'Plan a Jaisalmer Honeymoon Around a Fort Stay and Desert Night', cards: 3 },
@@ -140,7 +140,14 @@ test('legacy high-intent guides use the shared renderer and retain their public 
     await expect(page.locator('.article-footer-cta a.button-primary')).toHaveAttribute('rel', /noopener/);
     expect(await page.locator('script[type="application/ld+json"]').textContent()).toContain('BlogPosting');
     if (entry.facts) await expect(page.locator('.article-facts .article-fact')).toHaveCount(entry.facts);
-    if (entry.tableRows) await expect(page.locator('.article-table tbody tr')).toHaveCount(entry.tableRows);
+    if (entry.tableRows) {
+      const table = page.locator('.article-table');
+      await expect(table.locator('tbody tr')).toHaveCount(entry.tableRows);
+      for (const href of ['sunset-camel-safari.php', 'sleep-under-the-stars.php', 'swiss-tent-safari.php']) {
+        await expect(table.locator('a[href="' + href + '"]')).toBeVisible();
+      }
+      await expect(page.locator('#compare a[href="cultural-safari.php"]')).toBeVisible();
+    }
     if (entry.subheadings) await expect(page.locator('.article-content h3')).toHaveCount(entry.subheadings);
   }
 });

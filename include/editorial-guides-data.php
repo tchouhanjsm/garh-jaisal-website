@@ -91,7 +91,7 @@ $editorialGuides = [
                 'items' => [
                     'Read the [Jaisalmer 2-day itinerary](jaisalmer-2-day-itinerary.php) for a shorter visit.',
                     'Compare it with the [Jaisalmer 3-day itinerary](jaisalmer-3-day-itinerary.php) if you want more space between experiences.',
-                    'Use the [Trip Planner](catalogue.php) to shortlist the current room, desert, tour and transport categories.',
+                    'Use [Experiences](pack.php) to compare desert outings, guided tours and private transfers.',
                 ],
             ],
             [
@@ -99,7 +99,7 @@ $editorialGuides = [
                 'heading' => 'A final checklist before choosing your dates',
                 'paragraphs' => [
                     'Before you finalise the trip, note your arrival and departure details, number of nights, outdoor priorities and any needs that affect walking or overnight comfort. Ask about the exact experience rather than relying on a generic label. A sunset option, an open-sky night and a Swiss-tent stay are different formats; check the current inclusions and arrangement for the one you select.',
-                    'Confirm room rates and availability through the existing booking path, and contact the hotel for date-specific questions about tours or car arrangements. Adding an option to the Trip Planner creates a shortlist for an enquiry; it does not reserve a room, confirm a tour or lock in a price.',
+                    'Confirm room rates and availability through the existing booking path, and contact the hotel for date-specific questions about tours or car arrangements. Check room availability separately from service enquiries, and ask the hotel to confirm tour prices and timings for your dates.',
                     'The best plan is one you can explain simply: when you arrive, where you stay, which experience you are asking about and what still needs confirmation. That leaves less room for surprises and makes it easier for the hotel to respond usefully.',
                 ],
                 'items' => [
@@ -125,12 +125,12 @@ $editorialGuides = [
         'related' => [
             ['label' => 'Itinerary', 'title' => 'Jaisalmer in 2 Days', 'text' => 'Build a shorter visit around the Fort and a small number of confirmed experiences.', 'href' => 'jaisalmer-2-day-itinerary.php'],
             ['label' => 'Itinerary', 'title' => 'Jaisalmer in 3 Days', 'text' => 'See a more flexible outline before choosing the details for your dates.', 'href' => 'jaisalmer-3-day-itinerary.php'],
-            ['label' => 'Plan together', 'title' => 'Build Your Trip', 'text' => 'Shortlist current room, desert, guided tour and transport options.', 'href' => 'catalogue.php'],
+            ['label' => 'Plan together', 'title' => 'Explore Jaisalmer experiences', 'text' => 'Compare desert outings, guided tours and transfers.', 'href' => 'pack.php'],
         ],
         'cta_title' => 'Make a plan that fits your dates',
         'cta_text' => 'Shortlist your preferred stay and experiences, then confirm current rates and arrangements directly with the hotel.',
         'cta_primary_label' => 'Build your trip',
-        'cta_primary_href' => 'catalogue.php',
+        'cta_primary_href' => 'pack.php',
         'cta_secondary_label' => 'Ask the hotel',
         'cta_secondary_href' => 'contact.php?topic=visit-planning',
     ],
@@ -222,7 +222,7 @@ $editorialGuides = [
                 'heading' => 'Arrival checklist for a smoother first hour',
                 'paragraphs' => [
                     'A little preparation removes uncertainty from the arrival. Keep your booking information, arrival ticket, transfer conversation and hotel contact details together. If the travel schedule changes, tell the hotel as soon as reasonably possible and confirm any revised arrangement rather than assuming the original plan remains in place.',
-                    'If you are building a broader trip, separate the decisions into stay, arrival, tour and desert experience. The Trip Planner lets you shortlist the current options, but adding an item is not a booking and does not confirm a pickup. A person at the hotel must confirm the exact rates and arrangement for your dates.',
+                    'If you are building a broader trip, separate the decisions into stay, arrival, tour and desert experience. Review the [experiences overview](pack.php) for tours and transfers, then ask the hotel to confirm the pickup details and price for your dates.',
                     'For a practical sequence, review the arrival instructions, decide how you will reach the city, confirm any vehicle arrangement, then plan what to do after you have reached the hotel. Keep the first evening simple if the journey is long, and leave detailed sightseeing plans until the transport and actual arrival time are settled.',
                 ],
                 'items' => [
@@ -248,7 +248,7 @@ $editorialGuides = [
         'related' => [
             ['label' => 'Arrival', 'title' => 'Directions to the Haveli', 'text' => 'Read the Fort access instructions before you arrive.', 'href' => 'direction.php'],
             ['label' => 'Stay guide', 'title' => 'Staying Inside Jaisalmer Fort', 'text' => 'Understand what makes a Fort stay different from a city arrival.', 'href' => 'book-rooms-in-jaisalmer.php'],
-            ['label' => 'Plan together', 'title' => 'Build Your Trip', 'text' => 'Shortlist current rooms, desert options, tours and transport.', 'href' => 'catalogue.php'],
+            ['label' => 'Plan together', 'title' => 'Explore Jaisalmer experiences', 'text' => 'Compare desert outings, guided tours and transfers.', 'href' => 'pack.php'],
         ],
         'cta_title' => 'Plan the arrival before the journey',
         'cta_text' => 'Use the Directions guide and share your travel date and arrival details when asking about transport.',
@@ -285,7 +285,7 @@ $editorialGuides = [
                 'heading' => 'Confirm the exact desert experience before you pack',
                 'paragraphs' => [
                     '“Desert safari” can refer to more than one kind of outing. A sunset camel safari, a cultural evening, sleeping under the stars and an overnight Swiss-tent stay do not necessarily share the same itinerary or inclusions. Start with the exact option and date you are enquiring about. Confirm the meeting point, transport, meal arrangements, overnight format, return plan and any item the operator expects you to bring.',
-                    'Do not rely on a photograph or a package name to infer facilities. Ask the hotel which current arrangement applies, what is supplied, what costs extra and what you should carry yourself. A Trip Planner shortlist is only a planning tool; it does not reserve a place, confirm availability or finalise a rate.',
+                    'Do not rely on a photograph or a package name to infer facilities. Ask the hotel which current arrangement applies, what is supplied, what costs extra and what you should carry yourself. Check those details for your chosen safari before packing or making a reservation.',
                     'Keep the packing list deliberately small. The desert may be one part of a wider visit that includes a heritage room inside Jaisalmer Fort. Bring what you need for the activity you have confirmed, while keeping everyday medication, tickets and valuables organised for the complete trip.',
                 ],
                 'items' => [
@@ -361,7 +361,7 @@ $editorialGuides = [
                 'paragraphs' => [
                     'Before you depart, check that you know the meeting point, the contact method and whether any part of the itinerary is still waiting for confirmation. Make sure the people in your group understand the agreed plan. If a route, pickup time or inclusion was not confirmed, ask the hotel rather than relying on an assumption from an old listing.',
                     'Respect the places and communities you visit. Rajasthan Tourism Development Corporation advises travellers to use authorised guides rather than unknown guides or touts. Follow local rules, treat heritage and natural areas with care, and take your rubbish away. Do not enter restricted areas or undertake an activity that has not been included in the confirmed plan.',
-                    'When you return, the rest of your stay can remain flexible. You can add rooftop dining or another experience to your shortlist, then ask the hotel to check the current details. The aim of the list is to help you arrive prepared, not to imply that a particular activity, facility or schedule is guaranteed.',
+                    'When you return, the rest of your stay can remain flexible. If you would like rooftop dining after your safari, [view the menu and request a table](restaurant.php). Confirm your safari return time before choosing a dinner slot.',
                 ],
                 'items' => [
                     'Confirm the outing, meeting point and current departure/return arrangement.',
@@ -619,7 +619,7 @@ $editorialGuides = [
         'hero_alt' => 'Camel riders crossing the dunes in the Thar Desert',
         'hero_caption' => 'Choose a safari by its route and duration, and confirm the inclusions for your travel date.',
         'date_published' => '2026-10-06',
-        'date_modified' => '2026-10-15',
+        'date_modified' => '2026-12-05',
         'date_display' => '2026-10-06',
         'meta_note' => 'Prepared from Garh Jaisal Haveli\'s current guest information',
         'schema_headline' => 'Desert Safari in Jaisalmer: How to Choose an Experience | Garh Jaisal Haveli',
@@ -675,43 +675,37 @@ $editorialGuides = [
                 'heading' => 'Choose the experience by time and overnight style.',
                 'blocks' => [
                     [
+                        'type' => 'paragraph',
+                        'text' => 'These three options include jeep transport and a camel ride. The differences are when you return, where you sleep and which meals are included.'
+                    ],
+                    [
                         'type' => 'table',
                         'headers' => [
                             'Experience',
-                            'Overnight',
-                            'Camel ride',
-                            'Best fit'
+                            'Return to Jaisalmer',
+                            'Meals and overnight setup'
                         ],
                         'rows' => [
                             [
                                 '[Sunset Camel Safari](sunset-camel-safari.php)',
-                                'No',
-                                'Yes',
-                                'Sunset and return to Jaisalmer the same evening'
-                            ],
-                            [
-                                '[Cultural Desert Safari](cultural-safari.php)',
-                                'Check package',
-                                'Yes',
-                                'Desert evening with cultural programme'
+                                'Same evening',
+                                'Tea, coffee and snacks at sunset, followed by dinner prepared in the desert.'
                             ],
                             [
                                 '[Sleep Under the Stars](sleep-under-the-stars.php)',
-                                'Yes',
-                                'Yes',
-                                'Open-sky overnight experience'
+                                'Following day',
+                                'Vegetarian dinner and breakfast. Sleep in the open with a mattress and blankets.'
                             ],
                             [
                                 '[Swiss Tent Safari](swiss-tent-safari.php)',
-                                'Yes',
-                                'Yes',
-                                'Overnight desert stay in a Swiss Deluxe Tent'
+                                'Following day',
+                                'High tea, folk music, vegetarian buffet dinner and breakfast. Stay in a Swiss Deluxe Tent with a king-size bed and attached bathroom.'
                             ]
                         ]
                     ],
                     [
                         'type' => 'paragraph',
-                        'text' => 'The current [desert safari hub](desert-safari.php) is the best place to compare the full set of options.'
+                        'text' => 'For a camp evening with folk music and dinner, see the [Cultural Desert Safari](cultural-safari.php). Browse all options on the [desert safari hub](desert-safari.php).'
                     ]
                 ]
             ],
@@ -1510,7 +1504,7 @@ $editorialGuides = [
         'cta_title' => 'Make room for Jaisalmer’s details',
         'cta_text' => 'Ask about a possible heritage walk, current guide availability and arrangements that can be confirmed for your dates.',
         'cta_primary_label' => 'Build your trip',
-        'cta_primary_href' => 'catalogue.php',
+        'cta_primary_href' => 'pack.php',
         'cta_secondary_label' => 'Ask about havelis and architecture',
         'cta_secondary_href' => 'contact.php?topic=heritage-havelis'
     ],
@@ -1621,7 +1615,7 @@ $editorialGuides = [
         'related' => [
             ['href' => 'roof.php', 'label' => 'Dining', 'title' => 'Explore rooftop dining', 'text' => 'Check the current menu and practical details with the hotel.'],
             ['href' => 'jaisalmer-2-day-itinerary.php', 'label' => 'Itinerary', 'title' => 'Jaisalmer in 2 Days', 'text' => 'Plan time for food and heritage without overloading the day.'],
-            ['href' => 'catalogue.php', 'label' => 'Plan together', 'title' => 'Build your Jaisalmer trip', 'text' => 'Shortlist the current room and experience categories.']
+            ['href' => 'pack.php', 'label' => 'Plan together', 'title' => 'Explore Jaisalmer experiences', 'text' => 'Shortlist the current room and experience categories.']
         ],
         'cta_title' => 'Ask what is on the menu for your visit',
         'cta_text' => 'Confirm current dishes, prices, service arrangements and dietary questions directly with the team.',
@@ -1834,7 +1828,7 @@ $editorialGuides = [
         'related' => [
             ['href' => 'jaisalmer-havelis-guide.php', 'label' => 'Architecture', 'title' => 'Explore Jaisalmer’s havelis', 'text' => 'Learn what to notice on a heritage walk.'],
             ['href' => 'jaisalmer-2-day-itinerary.php', 'label' => 'Itinerary', 'title' => 'Jaisalmer in 2 Days', 'text' => 'Leave space for both the Fort and bazaar lanes.'],
-            ['href' => 'catalogue.php', 'label' => 'Plan together', 'title' => 'Build your Jaisalmer trip', 'text' => 'Shortlist current stay and tour categories.']
+            ['href' => 'pack.php', 'label' => 'Plan together', 'title' => 'Explore Jaisalmer experiences', 'text' => 'Shortlist current stay and tour categories.']
         ],
         'cta_title' => 'Plan a thoughtful walk through the old city',
         'cta_text' => 'Ask about the current feasibility of a market and heritage route, with stops and guide arrangements confirmed before you go.',
@@ -1865,5 +1859,11 @@ foreach ($studioFiles as $studioFile) {
     if (array_key_exists($slug, $editorialGuides)) throw new RuntimeException('Duplicate editorial slug in Content Studio registry: ' . $slug);
     $editorialGuides[$slug] = $record;
 }
-return $editorialGuides;
+// Locale editions use the same public renderer but are maintained with its
+// language links until Content Studio can safely validate multilingual records.
+$translations = json_decode((string) file_get_contents(__DIR__ . '/editorial-translations.json'), true);
+if (!is_array($translations) || array_intersect_key($editorialGuides, $translations)) {
+    throw new RuntimeException('Invalid or conflicting Journal translation records.');
+}
+return $editorialGuides + $translations;
 

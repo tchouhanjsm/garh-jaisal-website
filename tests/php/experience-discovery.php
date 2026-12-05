@@ -1,6 +1,6 @@
 <?php
 /**
- * Guard the Sprint 32 discovery-to-shortlist contract.
+ * Guard experience discovery and existing catalogue bookmarks.
  * Run with: php tests/php/experience-discovery.php
  */
 $root = dirname(__DIR__, 2);
@@ -9,7 +9,7 @@ $errors = [];
 $required = [
     'desert-safari.php' => ['sunset-camel-safari', 'cultural-safari', 'sleep-under-the-stars', 'swiss-tent-safari'],
     'guided-jaisalmer-tour.php' => ['half-day-jaisalmer-tour', 'full-day-jaisalmer-tour'],
-    'car-tours.php' => ['guided-jaisalmer-tour', 'fort-walk', 'car-arrangements'],
+    'car-tours.php' => ['guided-jaisalmer-tour', 'city-tour', 'car-rental'],
 ];
 foreach ($required as $path => $ids) {
     $source = file_get_contents($root . '/' . $path);
@@ -17,13 +17,11 @@ foreach ($required as $path => $ids) {
         $errors[] = $path . ': could not read hub page';
         continue;
     }
-    if (strpos($source, 'catalogue.php') === false || strpos($source, 'Build your trip shortlist') === false) {
-        $errors[] = $path . ': missing contextual link to the unified Trip shortlist';
+    if (strpos($source, 'trip-add-button.php') !== false || strpos($source, 'catalogue.php') !== false) {
+        $errors[] = $path . ': discovery pages should lead directly to the tour details';
     }
     if (in_array($path, ['desert-safari.php', 'guided-jaisalmer-tour.php'], true)) {
         if (strpos($source, 'foreach ($items as $slug)') === false
-            || strpos($source, '\'id\' => $slug') === false
-            || strpos($source, '\'url\' => $slug . \'.php\'') === false
             || strpos($source, 'experience-card-detail-cta') === false
             || strpos($source, 'More details →') === false) {
             $errors[] = $path . ': live experiences must be rendered from the registry with an explicit details-page CTA';
@@ -38,8 +36,8 @@ foreach ($required as $path => $ids) {
         }
     } else {
         foreach ($ids as $id) {
-            if (strpos($source, "'id' => '" . $id . "'") === false) {
-                $errors[] = $path . ': missing Trip shortlist item ' . $id;
+            if (strpos($source, 'href="' . $id . '.php"') === false) {
+                $errors[] = $path . ': missing contextual page link ' . $id;
             }
         }
     }
@@ -114,4 +112,4 @@ if ($errors) {
     }
     exit(1);
 }
-echo "PASS: source-backed discovery hubs route to the session-only Trip shortlist without creating offers or server-side leads.\n";
+echo "PASS: source-backed discovery hubs and legacy catalogue bookmark contracts.\n";

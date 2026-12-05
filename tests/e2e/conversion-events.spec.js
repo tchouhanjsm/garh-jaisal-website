@@ -43,7 +43,21 @@ test('booking, call and WhatsApp intent events route to both approved GA4 IDs', 
   await page.route('https://www.googletagmanager.com/**', route => route.abort());
   await preventTrackedNavigation(page);
 
-  await page.goto('/contact.php?utm_source=google&utm_medium=cpc&utm_campaign=fort_offer&topic=arrival&email=private%40example.com', { waitUntil: 'domcontentloaded' });
+  await page.goto('/contact.php?utm_source=google&utm_medium=cpc&utm_campaign=fort_offer&topic=arrival&email=private%40example.com', { waitUntil: 'domcontentloaded', referer: 'https://example.com/referrer/private%40example.com?email=private%40example.com' });
+  const pageViewConfigs = await page.evaluate(() => window.dataLayer
+    .filter(entry => entry[0] === 'config')
+    .map(entry => ({ destination: entry[1], settings: entry[2] })));
+  expect(pageViewConfigs.map(entry => entry.destination)).toEqual(EXPECTED_ANALYTICS_IDS);
+  for (const { settings } of pageViewConfigs) {
+    expect(settings).toEqual({
+      page_location: 'https://www.hotelgarhjaisal.com/contact.php',
+      page_referrer: 'https://example.com',
+      campaign_source: 'google',
+      campaign_medium: 'cpc',
+      campaign_name: 'fort_offer'
+    });
+  }
+
   const config = await page.evaluate(() => window.gjAnalyticsConfig || null);
   expect(config, 'shared page head exposes analytics routing from site config').not.toBeNull();
   expect(config.destinations).toEqual(EXPECTED_ANALYTICS_IDS);
@@ -59,7 +73,7 @@ test('booking, call and WhatsApp intent events route to both approved GA4 IDs', 
   expect(bookingUrl.searchParams.has('email')).toBe(false);
   expect(bookingUrl.searchParams.has('topic')).toBe(false);
 
-  const genericWhatsAppHref = await page.locator('.nav-mega-foot a[href*="wa.me"]').first().getAttribute('href');
+  const genericWhatsAppHref = await page.locator('a[data-cta-id="whatsapp-footer"]').first().getAttribute('href');
   const genericWhatsAppUrl = new URL(genericWhatsAppHref);
   expect(genericWhatsAppUrl.searchParams.get('text')).toMatch(/enquiring about/i);
   expect(genericWhatsAppUrl.searchParams.get('email')).toBeNull();
@@ -95,7 +109,7 @@ test('first-touch campaign attribution survives internal navigation to a room bo
   await page.goto('/jaisalmer-honeymoon-guide.php?utm_source=google&utm_medium=cpc&utm_campaign=fort_offer&email=private%40example.com', { waitUntil: 'domcontentloaded' });
   await page.goto('/room.php', { waitUntil: 'domcontentloaded' });
 
-  const bookingLink = page.locator('a.room-book').first();
+  const bookingLink = page.locator('.rooms-hero-actions .button-primary');
   const bookingUrl = new URL(await bookingLink.getAttribute('href'), 'https://www.hotelgarhjaisal.com');
   expect(bookingUrl.searchParams.get('utm_source')).toBe('google');
   expect(bookingUrl.searchParams.get('utm_medium')).toBe('cpc');
@@ -106,8 +120,8 @@ test('first-touch campaign attribution survives internal navigation to a room bo
   await bookingLink.click();
   const events = await readTrackedEvents(page);
   const booking = expectRoutedOnce(events, 'booking_outbound_click', '/room.php', 'rooms');
-  expect(booking.cta_id).toBe('booking-room-card');
-  expect(booking.cta_location).toBe('room-card');
+  expect(booking.cta_id).toBe('booking-rooms-hero');
+  expect(booking.cta_location).toBe('rooms-hero');
   expect(booking.utm_source).toBe('google');
   expect(booking.utm_campaign).toBe('fort_offer');
   expect(booking).not.toHaveProperty('email');
@@ -179,7 +193,7 @@ test('restaurant fallback call and WhatsApp intents route safely to both approve
 });
 
 
-test('homepage hero, room discovery and closing booking CTAs report attributable booking intent without query PII', async ({ page }, testInfo) => {
+test('homepage hero and closing booking CTAs report attributable booking intent without query PII', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop-1280', 'Homepage booking attribution runs once on desktop-1280');
   await page.route('https://www.googletagmanager.com/**', route => route.abort());
   await preventTrackedNavigation(page);
@@ -206,18 +220,6 @@ test('homepage hero, room discovery and closing booking CTAs report attributable
   expect(hero.utm_campaign).toBe('homepage_direct');
   expect(hero).not.toHaveProperty('email');
   expect(hero).not.toHaveProperty('topic');
-
-  await page.evaluate(() => { if (Array.isArray(window.dataLayer)) window.dataLayer.length = 0; });
-  const roomsBooking = page.locator('#rooms-preview a.home-room-section-booking');
-  await expect(roomsBooking).toBeVisible();
-  await roomsBooking.click();
-  events = await readTrackedEvents(page);
-  const rooms = expectRoutedOnce(events, 'booking_outbound_click', '/', 'home');
-  expect(rooms.cta_id).toBe('booking-home-rooms');
-  expect(rooms.cta_location).toBe('home-rooms-section');
-  expect(rooms.utm_campaign).toBe('homepage_direct');
-  expect(rooms).not.toHaveProperty('email');
-  expect(rooms).not.toHaveProperty('topic');
 
   await page.evaluate(() => { if (Array.isArray(window.dataLayer)) window.dataLayer.length = 0; });
   const finalBooking = page.locator('.final-cta a[data-cta-id="booking-home-final"]');

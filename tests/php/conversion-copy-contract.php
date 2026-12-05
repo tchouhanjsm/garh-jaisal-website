@@ -3,7 +3,7 @@
 $root = dirname(__DIR__, 2);
 $errors = [];
 $required = [
-    'index.php' => ['Wake up inside Jaisalmer Fort.', 'Heritage stay · Inside Jaisalmer Fort', 'individually styled heritage room', 'home-hero-facts', 'Explore the rooms', 'conversion-journey', 'home-planning-panel', 'id="arrival-guide"', 'conversion-faq', 'Check rooms &amp; rates', 'guided-jaisalmer-tour.php', 'desert-safari.php', 'home-city-discovery', 'The Golden City has more stories to tell.', 'car-tours.php', 'home-planning-confidence', 'Know what to expect before you book.', 'home-room-section-booking', 'booking-home-rooms', 'booking-home-final', 'tracking_id'],
+    'index.php' => ['Wake up inside Jaisalmer Fort.', 'Heritage stay · Inside Jaisalmer Fort', 'home-hero-facts', 'Explore the rooms', 'id="arrival-guide"', 'Check rooms &amp; rates', 'guided-jaisalmer-tour.php', 'sunset-camel-safari.php', 'booking-home-final'],
     'about.php' => ['The story of Garh Jaisal Haveli.', 'Good hospitality begins before you arrive.', 'conversion-promise'],
     'desert-safari.php' => ['Find the Jaisalmer desert safari that fits your trip.', 'desert-options', 'conversion-checklist', 'Confirm my safari details'],
     'guided-jaisalmer-tour.php' => ['See Jaisalmer with a guide, at your pace.', 'guided-options', 'Plan my guided tour'],
@@ -40,21 +40,12 @@ if (!is_string($homeSource)) {
     if (substr_count($homeSource, 'id="arrival-guide"') !== 1) {
         $errors[] = 'Homepage must expose one canonical arrival-guide anchor; duplicate arrival sections are not allowed';
     }
-    if (strpos($homeSource, '<section class="section arrival" id="arrival-guide"') === false
-        || strpos($homeSource, 'Arriving at the fort is part of the experience.') === false) {
-        $errors[] = 'Homepage must retain the detailed, addressable arrival guide section';
-    }
-    if (strpos($homeSource, 'home-planning-panel') === false) {
-        $errors[] = 'Homepage must provide the consolidated editorial planning panel';
-    }
-
     $homeSectionOrder = [
         'class="hero"',
-        'id="city-discovery"',
-        'id="start-planning"',
+        'id="rooms-preview"',
+        'id="rooftop-dining"',
+        'id="desert-experiences"',
         'id="arrival-guide"',
-        'id="planning-confidence"',
-        'class="section conversion-faq"',
     ];
     $previousPosition = -1;
     foreach ($homeSectionOrder as $sectionMarker) {

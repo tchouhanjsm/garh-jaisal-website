@@ -15,6 +15,7 @@ test('Directions avoids unconfirmed check-in, reception and arrival promises', a
   await expect(arrival.getByRole('link', { name: 'WhatsApp', exact: true })).toBeVisible();
 
   const arrivalFaq = page.locator('.arrival-faq');
+  await expect(arrivalFaq).toContainText('Check-in from 1:00 pm. Check-out by 11:00 am.');
   await expect(arrivalFaq).toContainText('Can I check in early or leave luggage before check-in?');
   await expect(arrivalFaq).toContainText('What if I arrive outside reception hours?');
   await expect(arrivalFaq).toContainText('Confirm current reception hours');
@@ -90,13 +91,16 @@ test('home and stay guides do not republish unconfirmed arrival promises', async
       expect(renderedCopy, 'Home must not imply an unverified drinks offering in any section or card').not.toMatch(/quiet drink/i);
       expect(rooftopCopy, 'Home rooftop section must not promise unconfirmed breakfast service').not.toMatch(/\bbreakfast\b/i);
       expect(rooftopCopy, 'Home rooftop section must not imply an unverified drinks offering').not.toMatch(/quiet drink/i);
-      expect(rooftopCopy).toMatch(/Ask about the current dishes,\s+service hours and table availability\s+before you make the evening's plan\./);
+      await expect(rooftop.getByRole('link', { name: 'View the rooftop menu' })).toHaveAttribute('href', 'restaurant.php#menu');
     }
 
-    expect(
-      await main.locator('a[href="contact.php?topic=arrival"]').count(),
-      entry.label + ' offers a contextual arrival enquiry'
-    ).toBeGreaterThan(0);
+    if (entry.path === '/') {
+      await expect(main.locator('#arrival-guide').getByRole('link', { name: 'View directions' }))
+        .toHaveAttribute('href', 'direction.php');
+    } else {
+      expect(await main.locator('a[href="contact.php?topic=arrival"]').count(),
+        entry.label + ' offers a contextual arrival enquiry').toBeGreaterThan(0);
+    }
     expect(
       await main.locator('a[href="direction.php"]').count(),
       entry.label + ' retains a link to the full arrival guide'

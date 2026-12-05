@@ -10,7 +10,7 @@ $footerBookingUrl = (string) ($siteConfig['booking_url'] ?? '');
 $footerNavData = require __DIR__ . '/nav-data.php';
 $footerNav = $footerNavData['footer'];
 ?>
-<footer class="site-footer">
+<footer class="site-footer"<?= !empty($isJapanese) ? ' lang="en"' : '' ?>>
   <div class="footer-fort-art" aria-hidden="true"></div>
   <div class="site-shell footer-grid">
     <div>
@@ -60,4 +60,20 @@ $footerNav = $footerNavData['footer'];
   </div>
 </footer>
 
-<?php require __DIR__ . '/ui/trip-tray.php'; ?>
+<?php if (($currentFile ?? '') === 'catalogue.php'): ?>
+  <?php require __DIR__ . '/ui/trip-tray.php'; ?>
+<?php endif; ?>
+
+
+<?php if (($activePage ?? '') !== 'contact'): ?>
+  <dialog class="quick-enquiry-dialog" id="quick-enquiry-dialog" aria-labelledby="quick-enquiry-title">
+    <div class="quick-enquiry-heading">
+      <h2 id="quick-enquiry-title">Send a quick enquiry</h2>
+      <form method="dialog">
+        <button class="quick-enquiry-close" type="submit" aria-label="Close enquiry" autofocus>×</button>
+      </form>
+    </div>
+    <iframe title="Quick enquiry form" data-src="contact.php?view=quick"></iframe>
+  </dialog>
+  <script src="<?= $htmlEscape($versionedAssetUrl('js/quick-enquiry.js')) ?>" defer></script>
+<?php endif; ?>

@@ -37,7 +37,7 @@ test('Fort at Dusk tokens, CTA contrast and responsive navigation remain usable'
   const width = page.viewportSize().width;
   const navToggle = page.locator('.nav-toggle');
   const nav = page.locator('#main-nav');
-  if (width <= 1366) {
+  if (width <= 1080) {
     await expect(navToggle).toBeVisible();
     const toggleBox = await navToggle.boundingBox();
     expect(toggleBox).not.toBeNull();
@@ -46,10 +46,9 @@ test('Fort at Dusk tokens, CTA contrast and responsive navigation remain usable'
 
     await navToggle.click();
     await expect(nav).toBeVisible();
-    const firstItem = page.locator('#main-nav [data-nav-item]').first();
-    await firstItem.locator('.nav-sub-toggle').click();
-    await expect(firstItem.locator('.nav-sub-toggle')).toHaveAttribute('aria-expanded', 'true');
-    await expect(firstItem.locator('.nav-sub')).toBeVisible();
+    await expect(nav.getByRole('link', { name: 'Rooms', exact: true })).toHaveAttribute('href', 'room.php');
+    await expect(nav.getByRole('link', { name: 'Journal', exact: true })).toHaveAttribute('href', 'blog.php');
+    await expect(nav.locator('.nav-sub-toggle')).toHaveCount(0);
   } else {
     await expect(navToggle).toBeHidden();
     await expect(nav).toBeVisible();

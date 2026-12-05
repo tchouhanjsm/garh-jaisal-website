@@ -70,7 +70,7 @@ $page = [
             '@id' => $canonical . '#breadcrumb',
             'itemListElement' => [
                 ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => $siteUrl . '/'],
-                ['@type' => 'ListItem', 'position' => 2, 'name' => 'Packages', 'item' => $siteUrl . '/pack.php'],
+                ['@type' => 'ListItem', 'position' => 2, 'name' => 'Experiences', 'item' => $siteUrl . '/pack.php'],
                 ['@type' => 'ListItem', 'position' => 3, 'name' => 'Desert Safari', 'item' => $canonical],
             ],
         ],
@@ -86,7 +86,7 @@ require __DIR__ . '/include/page-head.php';
     <?php require __DIR__ . '/include/ui/experience-hub-media.php'; ?>
     <div class="site-shell experience-hero-content">
       <nav class="experience-breadcrumbs" aria-label="Breadcrumb">
-        <a href="/">Home</a><span aria-hidden="true">/</span><a href="pack.php">Packages</a><span aria-hidden="true">/</span><span aria-current="page">Desert Safari</span>
+        <a href="/">Home</a><span aria-hidden="true">/</span><a href="pack.php">Experiences</a><span aria-hidden="true">/</span><span aria-current="page">Desert Safari</span>
       </nav>
       <p class="eyebrow">Desert safari</p>
       <h1>Find the Jaisalmer desert safari that fits your trip.</h1>
@@ -128,14 +128,6 @@ require __DIR__ . '/include/page-head.php';
                 <span class="experience-card-detail-cta"><?= !empty($item['enquiry_only']) ? 'Explore enquiry options →' : 'More details →' ?></span>
               </div>
             </a>
-            <div class="experience-card-plan-action">
-              <?php
-              $tripItem = ['id' => $slug, 'title' => $item['h1'], 'url' => $slug . '.php'];
-              $tripButtonClass = 'button button-secondary';
-              require __DIR__ . '/include/ui/trip-add-button.php';
-              unset($tripItem, $tripButtonClass);
-              ?>
-            </div>
           </article>
         <?php endforeach; ?>
       </div>
@@ -179,7 +171,7 @@ require __DIR__ . '/include/page-head.php';
         <article><strong>One evening</strong><p>Choose a sunset camel safari or cultural safari and return to Jaisalmer the same evening.</p></article>
         <article><strong>One night, open sky</strong><p>Choose Sleep Under the Stars for an overnight desert experience without tent accommodation.</p></article>
         <article><strong>One night, tent</strong><p>Choose the Swiss Tent Safari when you prefer tent accommodation and a cultural evening.</p></article>
-        <article><strong>Need help choosing?</strong><p>Ask us to compare the currently available desert options and confirm the current price, route, pickup arrangement and timing for your travel date.</p><a class="text-link" href="contact.php">Ask about desert options →</a><a class="text-link" href="catalogue.php">Build your trip shortlist →</a></article>
+        <article><strong>Need help choosing?</strong><p>Ask us to compare the currently available desert options and confirm the current price, route, pickup arrangement and timing for your travel date.</p><a class="text-link" href="contact.php">Ask about desert options →</a></article>
       </div>
     </div>
   </section>
@@ -235,6 +227,6 @@ require __DIR__ . '/include/ui/planning-path.php';
 ?>
 </main>
 <?php include __DIR__ . '/include/footer-v2.php'; ?>
-<script src="js/garh-v2.js"></script>
+<script src="<?= $htmlEscape($versionedAssetUrl('js/garh-v2.js')) ?>"></script>
 </body>
 </html>

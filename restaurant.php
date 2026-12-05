@@ -126,9 +126,9 @@ require __DIR__ . '/include/page-head.php';
         <p>Settle in above the sandstone rooftops at Garh Jaisal's Kitchen. <?= $menuOwnerConfirmed ? 'Browse the menu and ask us' : 'Ask us' ?> about dietary options and table availability.</p>
         <div class="actions">
           <a class="button button-primary" href="#reserve" data-cta-id="enquiry-restaurant-table" data-cta-location="restaurant-hero">Enquire about a table</a>
-          <a class="button button-light" href="<?= e($waLink) ?>" target="_blank" rel="noopener" data-cta-id="whatsapp-restaurant-hero" data-cta-location="restaurant-hero">WhatsApp</a>
+          <a class="button button-light" href="#menu"><?= $menuOwnerConfirmed ? 'View the menu' : 'Ask about the menu' ?></a>
         </div>
-        <p class="restaurant-rooftop-link"><a href="#menu"><?= $menuOwnerConfirmed ? 'View the menu' : 'Ask about the menu' ?></a> · <a href="roof.php">Explore rooftop dining</a></p>
+        <p class="restaurant-rooftop-link"><a href="roof.php">Explore rooftop dining</a> · <a href="<?= e($waLink) ?>" target="_blank" rel="noopener" data-cta-id="whatsapp-restaurant-hero" data-cta-location="restaurant-hero">WhatsApp</a></p>
       </div>
 
       <div class="restaurant-hero-media">
@@ -143,10 +143,14 @@ require __DIR__ . '/include/page-head.php';
 
     <div class="site-shell restaurant-hours" aria-label="Dining information">
       <div><span>Dinner hours · Last seating <?= e($lastSeatingLabel) ?></span><strong><?= e($dinnerHoursLabel) ?></strong></div>
-      <div><span>Menu</span><strong>Ask about current dishes and prices</strong></div>
+      <div><span>Menu</span><strong><a href="#menu"><?= $menuOwnerConfirmed ? 'View dishes and prices' : 'Ask about the menu' ?></a></strong></div>
       <div><span>Table availability</span><strong>Confirm for your preferred date and time</strong></div>
     </div>
   </section>
+
+<?php require __DIR__ . '/include/ui/dining-menu.php'; ?>
+
+<?php require __DIR__ . '/include/ui/dining-reservation.php'; ?>
 
   <?php
   $guestDecisionContext = 'dining';
@@ -186,30 +190,9 @@ require __DIR__ . '/include/page-head.php';
         <h2 id="restaurant-instagram-title">More moments from the rooftop.</h2>
         <p>See new restaurant photos and reels on the Garh Jaisal Haveli Instagram profile.</p>
         <a class="button button-primary" href="<?= e($instagramUrl) ?>" target="_blank" rel="noopener">Follow @garhjaisal <span aria-hidden="true">↗</span></a>
-        <p class="restaurant-instagram-note">A lightweight profile link keeps this page quick to load. Individual posts and reels can be featured when their direct URLs are approved.</p>
       </aside>
     </div>
   </section>
-
-  <section class="section restaurant-trip-planner" aria-labelledby="restaurant-trip-planner-title">
-    <div class="site-shell restaurant-trip-planner-inner">
-      <div class="restaurant-trip-planner-copy">
-        <p class="eyebrow">Plan your visit</p>
-        <h2 id="restaurant-trip-planner-title">Keep rooftop dining on your trip shortlist.</h2>
-        <p>Add the rooftop experience to your Trip while you compare rooms and explore Jaisalmer. A saved Trip item is a planning note, not a table request.</p>
-      </div>
-      <div class="restaurant-trip-planner-actions">
-        <?php
-        $tripItem = ['id' => 'rooftop-dining', 'title' => 'Rooftop dining', 'url' => 'roof.php', 'group' => 'dining'];
-        $tripButtonClass = 'button button-primary';
-        require __DIR__ . '/include/ui/trip-add-button.php';
-        ?>
-        <a class="text-link" href="catalogue.php">Explore more ways to plan your stay →</a>
-      </div>
-    </div>
-  </section>
-
-<?php require __DIR__ . '/include/ui/dining-menu.php'; ?>
 
   <section class="section restaurant-info-section">
     <div class="site-shell restaurant-info-grid">
@@ -220,7 +203,7 @@ require __DIR__ . '/include/page-head.php';
       <div class="restaurant-info-list">
         <article><h3>Location</h3><p>Fort Kotari Para, inside Jaisalmer Fort.</p></article>
         <article><h3>Dietary requests</h3><p>Ask the hotel about current vegetarian, vegan, Jain and allergy options.</p></article>
-        <article><h3>Walk-ins</h3><p>Availability can vary. Contact the hotel ahead of time, especially for larger groups.</p></article>
+        <article><h3>Visiting for dinner</h3><p>Contact us before coming to check table availability and restaurant access.</p></article>
         <p class="restaurant-contact-help">Questions about current menu options or dietary requests? <a class="text-link" href="contact.php?topic=dining">Send a dining enquiry →</a></p>
       </div>
     </div>
@@ -262,8 +245,6 @@ require __DIR__ . '/include/page-head.php';
       </div>
     </div>
   </section>
-
-<?php require __DIR__ . '/include/ui/dining-reservation.php'; ?>
 
   <section class="section site-faq restaurant-faq" aria-labelledby="restaurant-faq-title">
     <div class="site-shell">

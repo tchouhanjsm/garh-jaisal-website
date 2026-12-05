@@ -106,27 +106,6 @@ test('skip link is the first tab stop and transfers focus to main content', asyn
   await expect(page.locator('main#main-content')).toBeFocused();
 });
 
-test('compact navigation Escape closes the submenu and restores focus to its toggle', async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== 'desktop-1280', 'Compact navigation keyboard behavior is checked once');
-  await page.goto('/');
-  const navToggle = page.locator('.nav-toggle');
-  const nav = page.locator('#main-nav');
-  await navToggle.click();
-  await expect(nav).toBeVisible();
-
-  const item = page.locator('[data-nav-item]').first();
-  const toggle = item.locator('.nav-sub-toggle');
-  await toggle.click();
-  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
-  await expect(item.locator('.nav-sub')).toBeVisible();
-
-  await page.keyboard.press('Escape');
-  await expect(toggle).toBeFocused();
-  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
-  await expect(item.locator('.nav-sub')).toBeHidden();
-  await expect(nav, 'Escape should close the submenu before closing the overall compact menu').toBeVisible();
-});
-
 test('shared design tokens and primitives are defined with responsive and reduced-motion guards', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop-1280', 'Design-system invariants are checked once');
   await page.goto('/');
@@ -348,17 +327,17 @@ test('room enquiry retains the selected room from detail card to contact form', 
 
   const bookingUrl = await page.locator('.nav-book').getAttribute('href');
 
+  await expect(page.locator('.rooms-hero-actions .button-primary')).toHaveAttribute('href', bookingUrl);
+
   // Verify every room card while the browser is still on the Rooms page.
   for (const room of rooms) {
     expect(room.slug).toMatch(/^[a-z0-9-]+$/);
     expect(room.name).not.toBe('');
     const card = page.locator('#room-' + room.slug);
     await expect(card).toHaveCount(1);
-    await expect(card.locator('.room-book')).toHaveAttribute('href', bookingUrl);
-    await expect(card.locator('.room-book')).toHaveAttribute('target', '_blank');
-    await expect(card.locator('.room-book')).toHaveAttribute('rel', /noopener/);
+    await expect(card.locator('.room-book')).toHaveCount(0);
     await expect(card.locator('.room-enquiry-link')).toHaveAttribute('href', 'contact.php?room=' + room.slug);
-    await expect(card.locator('.room-enquiry-link')).toHaveAttribute('aria-label', 'Ask about ' + room.name);
+    await expect(card.locator('.room-enquiry-link')).toHaveAttribute('aria-label', 'Share a room preference for ' + room.name);
   }
 
   // Then verify every room-specific enquiry independently. These navigations

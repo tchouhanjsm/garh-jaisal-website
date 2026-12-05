@@ -1,4 +1,8 @@
-<?php $heritageRoomTerms = (require dirname(__DIR__) . '/guest-booking-facts.php')['heritage_room']; ?>
+<?php
+$bookingFacts = require dirname(__DIR__) . '/guest-booking-facts.php';
+$heritageRoomTerms = $bookingFacts['heritage_room'];
+$stayHours = $bookingFacts['stay_hours'];
+?>
 <section>
   <h2>RATES</h2>
   <p>Rates relative to the reservation are indicated during the reservation process. GST will be applied to the rates according to the India hotel tax regulations. Rates are only valid for the period indicated. All rates are displayed and charged in the local currency INR. The Hotel reserves the right to amend these rates without prior notice. In case of any changes in number of rooms/days of stay, Hotel reserves the right to amend the rates given above. Price lists for additional items, such as food or beverage are on display at relevant locations within the Hotel and are available on request. All outstanding charges must be paid for in full on check-out from the Hotel. We reserve the right to refuse reservation at any time for any reason.</p>
@@ -18,7 +22,7 @@
   <h2>CHECK-IN AND CHECK-OUT REQUIREMENTS</h2>
   <p>In the interests of security and to prevent fraud, we do not allow guests into our premises without prior reservations. At the time of check-in, the guests are required as per government instructions to confirm their identity by providing their booking reference; their passport/Aadhar identity card/ Drivers Licence (with address). The information above may be requested for each member of your party over the age of 4 and we reserve the right to refuse entry to persons who cannot provide the information set out above.</p>
   <p>Please note as per government instructions PAN card is no more a valid ID proof</p>
-  <p>Guests may check-in at any time from 13:00 noon on the scheduled day of arrival.  All rooms that have been secured by payment prepaid at the time of booking will he held until 10 pm on the scheduled day of arrival unless otherwise agreed directly. We kindly ask all guests to vacate their rooms by 11:00 in the morning when departing.</p>
+  <p>Guests may check-in at any time from <?= htmlspecialchars($stayHours['check_in'], ENT_QUOTES, 'UTF-8') ?> on the scheduled day of arrival.  All rooms that have been secured by payment prepaid at the time of booking will be held until 10 pm on the scheduled day of arrival unless otherwise agreed directly. We kindly ask all guests to vacate their rooms by <?= htmlspecialchars($stayHours['check_out'], ENT_QUOTES, 'UTF-8') ?> when departing.</p>
 </section>
 <section>
   <h2>Heritage Rooms</h2>
