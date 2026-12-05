@@ -21,6 +21,7 @@ const ROUTES_ADDED_AFTER_FROZEN_HEAD_BASELINE = [
   '/booking-policy.php',
   '/best-time-to-visit-jaisalmer.php',
   '/how-to-reach-jaisalmer.php',
+  '/how-to-reach-jaisalmer-ja.php',
   '/jaisalmer-desert-safari-packing-list.php',
   '/jaisalmer-havelis-guide.php',
   '/jaisalmer-food-guide.php',

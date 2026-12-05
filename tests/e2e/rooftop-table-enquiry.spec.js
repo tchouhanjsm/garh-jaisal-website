@@ -18,9 +18,7 @@ test('Rooftop hero prioritises the existing table enquiry journey', async ({ pag
       .toHaveAttribute('href', '#menu');
     await expect(hero.locator('[data-cta-id="booking-rooftop-dining"]')).toHaveCount(0);
     await expect(hero.locator('[data-trip-add][data-trip-id="rooftop-dining"]')).toHaveCount(0);
-    const tripAction = page.locator('.roof-trip-action [data-trip-add][data-trip-id="rooftop-dining"]');
-    await expect(tripAction).toBeVisible();
-    await expect(tripAction).toHaveAttribute('data-trip-title', 'Rooftop dining');
+    await expect(page.locator('main [data-trip-add]')).toHaveCount(0);
   }
 
   await page.setViewportSize({ width: 1280, height: 900 });

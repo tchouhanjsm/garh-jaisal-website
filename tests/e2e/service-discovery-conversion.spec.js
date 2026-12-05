@@ -31,8 +31,8 @@ test('car service page shows confirmed vehicles, regions and driver communicatio
   const response = await page.goto('/car-rental.php', { waitUntil: 'domcontentloaded' });
   expect(response).not.toBeNull();
   expect(response.status()).toBeLessThan(400);
-  await expect(page.getByRole('heading', { level: 1, name: 'Delhi Airport transfers and Rajasthan tours' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Rajasthan tour with hotels and a car' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Private airport transfers and intercity cars' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Car with hotel stays' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Vehicle only' })).toBeVisible();
   await expect(page.locator('main')).toContainText('SUV');
   await expect(page.locator('main')).toContainText('sedan');

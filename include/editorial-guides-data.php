@@ -1865,5 +1865,11 @@ foreach ($studioFiles as $studioFile) {
     if (array_key_exists($slug, $editorialGuides)) throw new RuntimeException('Duplicate editorial slug in Content Studio registry: ' . $slug);
     $editorialGuides[$slug] = $record;
 }
-return $editorialGuides;
+// Locale editions use the same public renderer but are maintained with its
+// language links until Content Studio can safely validate multilingual records.
+$translations = json_decode((string) file_get_contents(__DIR__ . '/editorial-translations.json'), true);
+if (!is_array($translations) || array_intersect_key($editorialGuides, $translations)) {
+    throw new RuntimeException('Invalid or conflicting Journal translation records.');
+}
+return $editorialGuides + $translations;
 
