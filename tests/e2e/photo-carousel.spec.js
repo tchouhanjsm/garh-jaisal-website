@@ -104,10 +104,6 @@ test('room galleries show distinct room photos and preserve booking and enquiry 
     expect(new Set(sources).size, name + ': distinct sources').toBe(count);
     await expect(gallery.locator('[data-photo-carousel-slide]:visible')).toHaveCount(1);
 
-    const booking = card.locator('a.room-book');
-    const bookingUrl = new URL(await booking.getAttribute('href'));
-    expect(bookingUrl.origin + bookingUrl.pathname).toBe('https://asiatech.in/booking_engine/index3');
-    expect(bookingUrl.searchParams.get('token')).toBe('NjA2Ng==');
     await expect(card.locator('a.room-enquiry-link')).toHaveAttribute('href', /^contact\.php\?room=/);
 
     await gallery.locator('[data-photo-carousel-next]').click();

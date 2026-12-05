@@ -212,7 +212,6 @@ test('staging release gate: route inventory, SEO, images, responsive layout and 
         if (route === '/') {
           const homeBookingCases = [
             ['a[data-cta-id="booking-home-hero"]', 'booking-home-hero', 'home-hero'],
-            ['#rooms-preview a[data-cta-id="booking-home-rooms"]', 'booking-home-rooms', 'home-rooms-section'],
             ['.final-cta a[data-cta-id="booking-home-final"]', 'booking-home-final', 'home-final-cta'],
           ];
           for (const [selector, ctaId, location] of homeBookingCases) {

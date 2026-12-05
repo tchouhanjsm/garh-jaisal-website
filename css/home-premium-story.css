@@ -186,3 +186,14 @@ main.thar-sunset-story--home .home-room-section-booking {
     white-space: normal;
   }
 }
+
+main.thar-sunset-story--home .home-experience-pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+main.thar-sunset-story--home .home-journey-links {
+  margin-top: 1.3rem;
+  flex-wrap: wrap;
+}
+@media (max-width: 760px) {
+  main.thar-sunset-story--home .home-experience-pair { grid-template-columns: 1fr; }
+}

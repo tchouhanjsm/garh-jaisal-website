@@ -1,5 +1,6 @@
 <?php
 $activePage = 'directions';
+$stayHours = (require __DIR__ . '/include/guest-booking-facts.php')['stay_hours'];
 $siteConfig = require __DIR__ . '/include/site-config.php';
 $bookingUrl = $siteConfig['booking_url'];
 $hotelPhone = $siteConfig['hotel_phone'];
@@ -176,6 +177,7 @@ require __DIR__ . '/include/page-head.php';
 
       <section class="arrival-card arrival-faq planning-path" aria-labelledby="arrival-faq-title">
         <h2 id="arrival-faq-title">Before you arrive</h2>
+        <p><strong>Check-in from <?= htmlspecialchars($stayHours['check_in'], ENT_QUOTES, 'UTF-8') ?>. Check-out by <?= htmlspecialchars($stayHours['check_out'], ENT_QUOTES, 'UTF-8') ?>.</strong> Please <a href="contact.php?topic=arrival#contact-form">share your arrival time</a> if you expect to arrive late or need luggage help.</p>
         <?php
         $faq = [
             'items' => [
@@ -183,7 +185,7 @@ require __DIR__ . '/include/page-head.php';
                 ['question' => 'What if I arrive outside reception hours?', 'answer' => 'Confirm current reception hours. If your train or flight is delayed, share your updated arrival time by phone or WhatsApp.'],
                 ['question' => 'Is there a restaurant on site?', 'answer' => [
                     ['text' => 'The '],
-                    ['link' => ['label' => 'rooftop restaurant', 'href' => 'roof.php']],
+                    ['link' => ['label' => 'rooftop restaurant', 'href' => 'restaurant.php']],
                     ['text' => ' is at the hotel. Confirm current service times, breakfast availability, and menu options.'],
                 ]],
             ],
@@ -221,7 +223,7 @@ require __DIR__ . '/include/page-head.php';
 </main>
 
 <?php include __DIR__ . '/include/footer-v2.php'; ?>
-<script src="js/garh-v2.js"></script>
+<script src="<?= $htmlEscape($versionedAssetUrl('js/garh-v2.js')) ?>"></script>
 <script src="js/arrival-guide.js"></script>
 <script src="<?= htmlspecialchars($versionedAssetUrl('js/map-preview.js'), ENT_QUOTES, 'UTF-8') ?>" defer></script>
 </body>

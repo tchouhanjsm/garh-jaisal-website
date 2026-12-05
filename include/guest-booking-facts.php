@@ -5,6 +5,10 @@ return [
         'max_guests' => 2,
         'refund_notice_days' => 30,
     ],
+    'stay_hours' => [
+        'check_in' => '1:00 pm',
+        'check_out' => '11:00 am',
+    ],
     'dinner' => [
         'opens' => '17:00',
         'closes' => '22:30',

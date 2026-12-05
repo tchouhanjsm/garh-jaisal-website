@@ -123,7 +123,7 @@ if ($sitemap === '') {
 
     foreach ($public as $file) {
         $name = basename($file);
-        if ($name !== 'index.php' && !in_array($name, $sitemapPaths, true)) {
+        if (!in_array($name, ['index.php', 'site-search.php'], true) && !in_array($name, $sitemapPaths, true)) {
             $addUnique($warnings, $name . ': public page not listed in sitemap.xml');
         }
     }

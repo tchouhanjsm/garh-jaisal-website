@@ -66,8 +66,6 @@ $assert(($catalogueDining['trip_group'] ?? '') === 'dining', 'Catalogue rooftop 
 $generatorSource = file_get_contents(dirname(__DIR__, 2) . '/scripts/generate-sitemap.php');
 $assert(is_string($generatorSource) && strpos($generatorSource, "'include/catalogue-data.php'") !== false, 'Catalogue lastmod tracks catalogue-specific source data.');
 $rootForDining = dirname(__DIR__, 2);
-$assert(strpos((string) file_get_contents($rootForDining . '/restaurant.php'), "'id' => 'rooftop-dining'") !== false, 'Restaurant menu page offers the canonical Trip dining selection.');
-$assert(strpos((string) file_get_contents($rootForDining . '/roof.php'), "'id' => 'rooftop-dining'") !== false, 'Rooftop page offers the canonical Trip dining selection.');
 $tripRetryUrl = gj_contact_context_return_url($tripContext, 'invalid');
 parse_str((string) parse_url($tripRetryUrl, PHP_URL_QUERY), $tripRetryQuery);
 $assert(($tripRetryQuery['trip'] ?? []) === ['heritage-room-stay', 'sunset-camel-safari', 'room-sweet-purple-room', 'fort-walk'], 'Trip error retry preserves the selected option IDs in order.');

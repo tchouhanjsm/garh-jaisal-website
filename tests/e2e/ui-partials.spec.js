@@ -1,15 +1,14 @@
 const { test, expect } = require('@playwright/test');
 
-const BASE_URL = 'http://127.0.0.1:8080';
 
 const CTA_CASES = [
   {
     route: '/',
     section: '.final-cta',
-    heading: 'Your Jaisalmer story starts inside the Fort.',
+    heading: 'Arriving inside the Fort.',
     links: [
-      { label: 'Book your stay', opensNewTab: true },
-      { label: 'Contact us', href: 'contact.php' },
+      { label: 'Check dates & rates', opensNewTab: true, matchesNavBooking: true },
+      { label: 'View directions', href: 'direction.php' },
     ],
   },
   {
@@ -60,7 +59,7 @@ test('shared CTA partials preserve existing copy, classes and destinations', asy
   test.skip(testInfo.project.name !== 'desktop-1280', 'CTA assertions run once on desktop-1280');
 
   const context = await browser.newContext({
-    baseURL: BASE_URL,
+    baseURL: testInfo.project.use.baseURL,
     viewport: { width: 1280, height: 800 },
   });
   await context.route('https://www.googletagmanager.com/**', route => route.abort());
@@ -106,7 +105,7 @@ test('shared FAQ partial preserves arrival links and experience FAQ structure', 
   test.skip(testInfo.project.name !== 'desktop-1280', 'FAQ assertions run once on desktop-1280');
 
   const context = await browser.newContext({
-    baseURL: BASE_URL,
+    baseURL: testInfo.project.use.baseURL,
     viewport: { width: 1280, height: 800 },
   });
   await context.route('https://www.googletagmanager.com/**', route => route.abort());
@@ -118,7 +117,7 @@ test('shared FAQ partial preserves arrival links and experience FAQ structure', 
     expect(response.status()).toBeLessThan(400);
     await expect(page.locator('.arrival-faq .faq-list details')).toHaveCount(3);
     await expect(page.locator('.arrival-faq .faq-list')).toContainText('Can I check in early or leave luggage before check-in?');
-    await expect(page.locator('.arrival-faq .faq-list a[href="roof.php"]')).toHaveText('rooftop restaurant');
+    await expect(page.locator('.arrival-faq .faq-list a[href="restaurant.php"]')).toHaveText('rooftop restaurant');
     await expect(page.locator('.arrival-faq a[href="contact.php?topic=arrival"]')).toHaveCount(1);
 
     response = await page.goto('/sunset-camel-safari.php', { waitUntil: 'domcontentloaded', timeout: 20_000 });

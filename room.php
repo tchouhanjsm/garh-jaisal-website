@@ -15,37 +15,6 @@ $floorCount = count($roomsByFloor);
 $roomFloorNames = array_map('strtolower', array_keys($roomsByFloor));
 $roomFloorSummary = $roomFloorNames ? ucfirst(implode(' and ', $roomFloorNames)) : 'See individual room details';
 
-$normalizeRoomFloor = static function ($label) {
-    return trim(preg_replace('/[^a-z0-9]+/i', '-', strtolower((string) $label)), '-');
-};
-
-$roomFeatureCounts = [];
-foreach ($rooms as $room) {
-    $seenFeatures = [];
-    foreach (($room['features'] ?? []) as $feature) {
-        $featureLabel = trim((string) $feature);
-        if ($featureLabel === '') {
-            continue;
-        }
-        $featureKey = strtolower($featureLabel);
-        if (isset($seenFeatures[$featureKey])) {
-            continue;
-        }
-        $seenFeatures[$featureKey] = true;
-        if (!isset($roomFeatureCounts[$featureKey])) {
-            $roomFeatureCounts[$featureKey] = [
-                'key' => $featureKey,
-                'label' => $featureLabel,
-                'count' => 0,
-            ];
-        }
-        $roomFeatureCounts[$featureKey]['count']++;
-    }
-}
-$roomFeatureOptions = array_values($roomFeatureCounts);
-usort($roomFeatureOptions, static function ($left, $right) {
-    return strcasecmp($left['label'], $right['label']);
-});
 ?>
 <!doctype html>
 <html lang="en">
@@ -76,15 +45,15 @@ $roomHeroPreload = gj_image_responsive_preload_descriptor($roomHeroImage['src'],
 
 $page = [
     'title' => 'Rooms at Garh Jaisal Haveli | Jaisalmer Fort',
-    'description' => 'Compare heritage rooms at Garh Jaisal Haveli inside Jaisalmer Fort. Review each room\'s features and check availability for your dates.',
+    'description' => 'Explore the seven Heritage Room interiors at Garh Jaisal Haveli inside Jaisalmer Fort. Review each room\'s features and check availability for your dates.',
     'path' => '/room.php',
     'preload' => is_array($roomHeroPreload) ? [$roomHeroPreload] : [],
     'og_title' => 'Rooms at Garh Jaisal Haveli | Jaisalmer Fort',
-    'og_description' => 'Compare heritage rooms at Garh Jaisal Haveli inside Jaisalmer Fort. Review each room\'s features and check availability for your dates.',
+    'og_description' => 'Explore the seven Heritage Room interiors at Garh Jaisal Haveli inside Jaisalmer Fort. Review each room\'s features and check availability for your dates.',
     'og_image' => '/' . ltrim($roomHeroImage['src'], '/'),
     'og_image_alt' => $roomHeroImage['alt'],
     'twitter_title' => 'Rooms at Garh Jaisal Haveli | Jaisalmer Fort',
-    'twitter_description' => 'Compare heritage rooms at Garh Jaisal Haveli inside Jaisalmer Fort. Review each room\'s features and check availability for your dates.',
+    'twitter_description' => 'Explore the seven Heritage Room interiors at Garh Jaisal Haveli inside Jaisalmer Fort. Review each room\'s features and check availability for your dates.',
     'twitter_image' => '/' . ltrim($roomHeroImage['src'], '/'),
     'css' => ['css/thar-sunset-story.css'],
     'schema' => [
@@ -149,7 +118,7 @@ require __DIR__ . '/include/page-head.php';
                 ['label' => 'Booking category', 'value' => 'Heritage Room'],
                 ['label' => 'Floor layout', 'value' => $roomFloorSummary],
                 ['label' => 'Room facilities', 'value' => 'Vary by room'],
-                ['label' => 'Rates and availability', 'value' => 'Check current rates for your dates'],
+                ['label' => 'Bed and occupancy', 'value' => $heritageRoom['bed'] . ' · Up to ' . $heritageRoom['max_guests'] . ' guests'],
             ],
         ];
         require __DIR__ . '/include/ui/at-a-glance.php';
@@ -163,99 +132,14 @@ require __DIR__ . '/include/page-head.php';
        INTRO
        ===================================================== -->
 
-  <section class="section rooms-intro" data-story-reveal>
-    <div class="site-shell rooms-intro-grid">
-
-      <div>
-        <p class="eyebrow">Your stay</p>
-
-        <h2>Rooms inside the fort.</h2>
-      </div>
-
-      <div class="rooms-intro-copy">
-
-        <p>
-          Our rooms are individually styled with traditional colours,
-          carved details and views across Jaisalmer.
-        </p>
-
-        <p>
-          Rooms are located on the ground and first floors of the haveli.
-          Facilities vary by room.
-        </p>
-
-      </div>
-
-    </div>
-  </section>
-
   <section id="room-directory" class="rooms-directory" aria-labelledby="room-directory-title">
     <div class="site-shell rooms-directory-head">
       <div>
         <p class="eyebrow">Explore the rooms</p>
-        <h2 id="room-directory-title">Choose the room that feels right.</h2>
+        <h2 id="room-directory-title">Seven individually styled interiors.</h2>
+        <p>Book a Heritage Room and let us know if you have a preferred interior. We’ll confirm what can be arranged for your dates.</p>
       </div>
     </div>
-
-    <section class="site-shell room-finder" data-room-finder hidden aria-labelledby="room-finder-title">
-      <div class="room-finder-top">
-        <div class="room-finder-intro">
-          <p class="eyebrow">Make a shortlist</p>
-          <h3 id="room-finder-title">Find a room by its details.</h3>
-          <p>Find a room by name, floor or feature.</p>
-        </div>
-        <label class="room-finder-search">
-          <span>Search rooms and features</span>
-          <input type="search" data-room-search placeholder="Try “BlueSky” or “window seat”" autocomplete="off">
-        </label>
-      </div>
-
-      <div class="room-finder-controls">
-        <label class="room-finder-floor">
-          <span>Floor</span>
-          <select data-room-floor-filter>
-            <option value="all">All floors</option>
-            <?php foreach ($roomsByFloor as $floorKicker => $floorRooms): ?>
-              <option value="<?= htmlspecialchars($normalizeRoomFloor($floorKicker), ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars(ucwords($floorKicker), ENT_QUOTES, 'UTF-8') ?></option>
-            <?php endforeach; ?>
-          </select>
-        </label>
-
-        <fieldset class="room-feature-filter">
-          <legend>Filter by listed feature</legend>
-          <div class="room-feature-filter-options">
-            <button class="room-filter-chip" type="button" data-room-filter-feature="all" aria-pressed="true">Any feature</button>
-            <?php foreach ($roomFeatureOptions as $roomFeature): ?>
-              <button class="room-filter-chip" type="button" data-room-filter-feature="<?= htmlspecialchars($roomFeature['key'], ENT_QUOTES, 'UTF-8') ?>" aria-pressed="false">
-                <span><?= htmlspecialchars($roomFeature['label'], ENT_QUOTES, 'UTF-8') ?></span>
-                <small><?= (int) $roomFeature['count'] ?> <?= $roomFeature['count'] === 1 ? 'room' : 'rooms' ?></small>
-              </button>
-            <?php endforeach; ?>
-          </div>
-        </fieldset>
-
-        <button class="room-finder-reset" type="button" data-room-reset>Clear filters</button>
-      </div>
-
-      <p class="room-finder-status" data-room-result-status role="status" aria-live="polite"><?= $roomCount ?> rooms to explore.</p>
-      <section class="room-comparison-shortlist" data-room-comparison-shortlist hidden aria-labelledby="room-shortlist-heading">
-        <div class="room-comparison-shortlist-copy">
-          <p class="eyebrow">Your room shortlist</p>
-          <h4 id="room-shortlist-heading">Selected rooms</h4>
-          <p data-room-comparison-shortlist-status role="status" aria-live="polite">Choose rooms to start your shortlist.</p>
-          <ul data-room-comparison-shortlist-items></ul>
-        </div>
-        <div class="room-comparison-shortlist-actions">
-          <button class="button button-primary room-comparison-shortlist-review" type="button" data-room-shortlist-review disabled>Compare selected rooms (0/2)</button>
-          <button class="room-finder-reset" type="button" data-room-shortlist-reveal hidden>Show selected rooms</button>
-          <button class="room-finder-reset" type="button" data-room-shortlist-clear>Clear shortlist</button>
-        </div>
-      </section>
-      <div class="room-finder-empty" data-room-empty hidden>
-        <p><strong>No rooms match those filters.</strong> Adjust the search or clear the filters to see all rooms.</p>
-        <button class="room-finder-reset" type="button" data-room-reset>Clear filters</button>
-      </div>
-    </section>
 
   <nav class="rooms-floor-nav" aria-label="Browse rooms by floor">
     <div class="site-shell rooms-floor-nav-inner">
@@ -263,7 +147,7 @@ require __DIR__ . '/include/page-head.php';
       <div class="rooms-floor-nav-links">
         <?php foreach ($roomsByFloor as $floorKicker => $floorRooms): ?>
           <?php $floorId = 'rooms-' . trim(preg_replace('/[^a-z0-9]+/i', '-', strtolower($floorKicker)), '-'); ?>
-          <a href="#<?= htmlspecialchars($floorId, ENT_QUOTES, 'UTF-8') ?>" data-room-floor-link="<?= htmlspecialchars($normalizeRoomFloor($floorKicker), ENT_QUOTES, 'UTF-8') ?>" aria-label="Browse <?= htmlspecialchars($floorKicker, ENT_QUOTES, 'UTF-8') ?>, <?= count($floorRooms) ?> rooms">
+          <a href="#<?= htmlspecialchars($floorId, ENT_QUOTES, 'UTF-8') ?>" aria-label="Browse <?= htmlspecialchars($floorKicker, ENT_QUOTES, 'UTF-8') ?>, <?= count($floorRooms) ?> rooms">
             <span><?= htmlspecialchars(ucwords($floorKicker), ENT_QUOTES, 'UTF-8') ?></span>
             <small><?= count($floorRooms) ?> rooms</small>
           </a>
@@ -284,7 +168,7 @@ require __DIR__ . '/include/page-head.php';
     $floorIndex++;
   ?>
   <?php $floorId = 'rooms-' . trim(preg_replace('/[^a-z0-9]+/i', '-', strtolower($floorKicker)), '-'); ?>
-  <section id="<?= htmlspecialchars($floorId, ENT_QUOTES, 'UTF-8') ?>" class="<?= htmlspecialchars($floorClass, ENT_QUOTES, 'UTF-8') ?>" data-room-floor-group="<?= htmlspecialchars($normalizeRoomFloor($floorKicker), ENT_QUOTES, 'UTF-8') ?>" data-story-reveal>
+  <section id="<?= htmlspecialchars($floorId, ENT_QUOTES, 'UTF-8') ?>" class="<?= htmlspecialchars($floorClass, ENT_QUOTES, 'UTF-8') ?>" data-story-reveal>
     <div class="site-shell">
 
       <div class="room-floor-heading">
@@ -304,13 +188,7 @@ require __DIR__ . '/include/page-head.php';
               'caption' => $room['name'],
           ]], $roomPhotoDetails[$roomSlug] ?? []);
         ?>
-        <?php
-          $roomFeatureKeys = array_values(array_unique(array_map(static function ($feature) {
-              return strtolower(trim((string) $feature));
-          }, $room['features'])));
-          $roomFeatureData = '|' . implode('|', $roomFeatureKeys) . '|';
-        ?>
-        <article class="room-card" id="<?= htmlspecialchars($roomId, ENT_QUOTES, 'UTF-8') ?>" data-room-floor="<?= htmlspecialchars($normalizeRoomFloor($floorKicker), ENT_QUOTES, 'UTF-8') ?>" data-room-features="<?= htmlspecialchars($roomFeatureData, ENT_QUOTES, 'UTF-8') ?>">
+        <article class="room-card" id="<?= htmlspecialchars($roomId, ENT_QUOTES, 'UTF-8') ?>">
 
           <div class="room-card-media">
             <?php
@@ -340,39 +218,13 @@ require __DIR__ . '/include/page-head.php';
               <?php endforeach; ?>
             </ul>
 
-            <div class="room-card-compare-actions" aria-label="Room comparison">
-              <button class="room-compare-toggle" type="button" data-room-compare-toggle hidden aria-pressed="false">Add to compare</button>
-              <button class="room-compare-open" type="button" data-room-comparison-open hidden>Review comparison</button>
-            </div>
-
-            <?php
-              $tripItem = [
-                  'id' => 'room-' . $roomSlug,
-                  'title' => $room['name'],
-                  'url' => 'room.php#' . $roomId,
-                  'group' => 'stay',
-              ];
-              $tripButtonClass = 'button button-light';
-              require __DIR__ . '/include/ui/trip-add-button.php';
-            ?>
-            <a
-              class="button button-primary room-book"
-              aria-label="Check availability in the Heritage Room category"
-              href="<?= htmlspecialchars($bookingUrl, ENT_QUOTES, 'UTF-8') ?>"
-              target="_blank"
-              rel="noopener"
-              data-cta-id="booking-room-card"
-              data-cta-location="room-card"
-            >
-              Check availability
-            </a>
             <a
               class="text-link room-enquiry-link"
-              aria-label="Ask about <?= htmlspecialchars($room['name'], ENT_QUOTES, 'UTF-8') ?>"
+              aria-label="Share a room preference for <?= htmlspecialchars($room['name'], ENT_QUOTES, 'UTF-8') ?>"
               href="contact.php?room=<?= htmlspecialchars($roomSlug, ENT_QUOTES, 'UTF-8') ?>"
               data-cta-id="enquiry-room-card"
               data-cta-location="room-card"
-            >Ask about this room →</a>
+            >Share a room preference →</a>
 
           </div>
         </article>
@@ -384,39 +236,6 @@ require __DIR__ . '/include/page-head.php';
   </section>
   <?php endforeach; ?>
   </section><!-- /.rooms-directory -->
-
-  <dialog class="room-comparison-dialog" data-room-comparison-dialog aria-labelledby="room-comparison-title">
-    <div class="room-comparison-dialog-inner">
-      <header class="room-comparison-header">
-        <div>
-          <p class="eyebrow">Your shortlist</p>
-          <h2 id="room-comparison-title">Compare rooms side by side.</h2>
-        </div>
-        <button class="room-comparison-close" type="button" data-room-comparison-close aria-label="Close room comparison">Close</button>
-      </header>
-      <p class="room-comparison-status" data-room-comparison-status role="status" aria-live="polite">Choose two or three rooms from the directory to compare.</p>
-      <div class="room-comparison-tools">
-        <label class="room-comparison-difference-control" data-room-comparison-difference-control hidden>
-          <input type="checkbox" data-room-comparison-differences aria-controls="room-comparison-content">
-          <span>Show differences only</span>
-        </label>
-        <p class="room-comparison-filter-status" data-room-comparison-filter-status role="status" aria-live="polite" hidden></p>
-      </div>
-      <p class="room-comparison-scroll-hint" id="room-comparison-scroll-hint">On narrow screens, scroll the table horizontally to compare each room column.</p>
-      <div id="room-comparison-content" class="room-comparison-content" data-room-comparison-content tabindex="0" role="region" aria-label="Selected room comparison table" aria-describedby="room-comparison-scroll-hint"></div>
-      <footer class="room-comparison-footer">
-        <a class="room-comparison-enquiry" data-room-comparison-enquiry href="contact.php" hidden>Ask about selected rooms</a>
-        <button class="room-comparison-trip" type="button" data-room-comparison-trip hidden>Add room options to Trip</button>
-        <button class="room-comparison-clear" type="button" data-room-comparison-clear>Clear shortlist</button>
-        <button class="room-comparison-close-link" type="button" data-room-comparison-close>Return to rooms</button>
-      </footer>
-    </div>
-  </dialog>
-
-
-  <!-- =====================================================
-       STAY INFORMATION
-       ===================================================== -->
 
   <section class="section rooms-info" data-story-reveal>
     <div class="site-shell">
@@ -515,7 +334,7 @@ require __DIR__ . '/include/ui/planning-path.php';
 
 <?php include __DIR__ . '/include/footer-v2.php'; ?>
 
-<script src="js/garh-v2.js"></script>
+<script src="<?= $htmlEscape($versionedAssetUrl('js/garh-v2.js')) ?>"></script>
 
 </body>
 </html>

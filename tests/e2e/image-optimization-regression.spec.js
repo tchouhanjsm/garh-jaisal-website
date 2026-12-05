@@ -5,6 +5,9 @@ const { test, expect } = require('@playwright/test');
 const root = path.resolve(__dirname, '../..');
 const manifest = require('../../scripts/image-optimization-manifest.json');
 const responsiveManifest = require('../../scripts/responsive-image-assets-manifest.json');
+// Preserve the derivative contract for the former homepage place-story image,
+// which remains in the media inventory after its homepage slot was removed.
+const retiredSitemapSources = new Set(['img/5.webp']);
 const sourceSet = new Set(manifest.sources);
 const sources = manifest.sources.map(source => {
   const relative = path.posix.relative('img', source);
@@ -59,7 +62,7 @@ test('approved WebP derivatives preserve dimensions, map to the same source phot
   const bySource = new Map(report.candidates.map(item => [item.source, item]));
   const routes = getSitemapRoutes();
   const context = await browser.newContext({
-    baseURL: 'http://127.0.0.1:8080',
+    baseURL: testInfo.project.use.baseURL,
     viewport: { width: 1280, height: 800 },
     deviceScaleFactor: 1,
   });
@@ -130,7 +133,7 @@ test('approved WebP derivatives preserve dimensions, map to the same source phot
         const sourceWidths = responsiveManifest.source_target_widths?.[candidate.source] || [];
         const responsiveWidths = [...new Set([...(responsiveManifest.target_widths || []), ...sourceWidths])].sort((a, b) => a - b);
         const responsiveCandidates = responsiveWidths.map(width => responsivePrefix + '-' + width + '.webp');
-        const srcsetPaths = image.srcset.split(',').map(item => localPath(item.trim().split(/\s+/)[0], 'http://127.0.0.1:8080'));
+        const srcsetPaths = image.srcset.split(',').map(item => localPath(item.trim().split(/\s+/)[0], testInfo.project.use.baseURL));
         const nativeSourceSelected = image.current === candidate.source && srcsetPaths.includes(image.current);
         const responsiveSelected = (responsiveCandidates.includes(image.current) || nativeSourceSelected) && srcsetPaths.includes(image.current);
         const legacySelected = image.current === candidate.derivative && srcsetPaths.includes(candidate.derivative);
@@ -164,7 +167,7 @@ test('approved WebP derivatives preserve dimensions, map to the same source phot
   }
 
   for (const candidate of report.candidates) {
-    if (candidate.matchedUsages === 0) {
+    if (candidate.matchedUsages === 0 && !retiredSitemapSources.has(candidate.source)) {
       report.findings.push({ source: candidate.source, issue: 'candidate-not-found-on-sitemap-routes' });
     }
     if (candidate.derivativeExists) {

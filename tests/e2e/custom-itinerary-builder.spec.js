@@ -72,7 +72,7 @@ test('Rajasthan enquiry prepares a route and quote request from the Tours hub', 
   const origin = new URL(baseURL).origin;
   await page.route(url => url.origin !== origin, route => route.abort());
   await page.goto('/pack.php', { waitUntil: 'domcontentloaded' });
-  await page.getByRole('link', { name: 'Enquire about a Rajasthan tour', exact: true }).click();
+  await page.getByRole('link', { name: 'Request a Rajasthan itinerary', exact: true }).click();
   await expect(page).toHaveURL(/\/custom-itinerary\.php\?mode=rajasthan$/);
   await expect(page.getByRole('heading', { level: 1, name: 'Enquire about a Rajasthan tour.' })).toBeVisible();
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex,follow');

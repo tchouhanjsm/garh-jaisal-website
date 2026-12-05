@@ -21,7 +21,7 @@ test.describe('Contact layout and anti-spam regressions', () => {
     expect(honeypotBox.height).toBeLessThanOrEqual(1);
 
     const whatsapp = page.locator('.contact-whatsapp-button');
-    const configuredWhatsAppLink = page.locator('.nav-mega-foot a').filter({ hasText: /WhatsApp/i }).first();
+    const configuredWhatsAppLink = page.locator('a[data-cta-id="whatsapp-footer"]').first();
     await expect(whatsapp).toHaveCount(1);
     await expect(whatsapp).toHaveAttribute('href', await configuredWhatsAppLink.getAttribute('href'));
     await expect(whatsapp).toHaveAttribute('target', '_blank');
@@ -74,4 +74,136 @@ test.describe('Contact layout and anti-spam regressions', () => {
       expect(layout.form.top, 'Mobile stacks the form below contact information').toBeGreaterThan(layout.facts.bottom);
     }
   });
+});
+
+test('quick enquiry opens on the current page and preserves a draft after a CAPTCHA error', async ({ page }, testInfo) => {
+  test.skip(!['mobile-320', 'desktop-1280'].includes(testInfo.project.name), 'Check the contact dock on narrow mobile and desktop.');
+  await page.route('https://www.google.com/recaptcha/**', route => route.abort());
+  await page.route(/\/js\/quick-enquiry\.js(?:\?|$)/, async route => {
+    if (route.request().frame() !== page.mainFrame()) {
+      // A delayed iframe script previously left the form interactive before Escape worked.
+      await new Promise(resolve => setTimeout(resolve, 900));
+    }
+    await route.continue();
+  });
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  const trigger = page.getByRole('link', { name: 'Enquire', exact: true });
+  const dialog = page.getByRole('dialog', { name: 'Send a quick enquiry' });
+  await expect(page.locator('#quick-enquiry-dialog iframe')).not.toHaveAttribute('src', /./);
+  await trigger.click();
+  await expect(dialog).toBeVisible();
+  await expect(page).toHaveURL(/\/$/);
+
+  const frame = page.frameLocator('iframe[title="Quick enquiry form"]');
+  const topics = frame.getByLabel('What can we help with?');
+  await expect(topics.locator('option')).toHaveText(['Choose a topic', 'Room', 'Desert tour', 'Transport service', 'Pickup']);
+  await frame.getByLabel('Name', { exact: true }).fill('Synthetic guest');
+  await frame.getByLabel('Email', { exact: true }).fill('guest@example.invalid');
+  await topics.selectOption('pickup');
+  await frame.getByLabel('Message', { exact: true }).fill('Synthetic pickup enquiry');
+  await frame.getByRole('checkbox').check();
+  await frame.getByRole('button', { name: 'Send enquiry' }).click();
+  await expect(frame.getByRole('alert')).toContainText('The security check did not pass');
+  await expect(topics).toHaveValue('pickup');
+  await expect(frame.getByLabel('Message', { exact: true })).toHaveValue('Synthetic pickup enquiry');
+  await frame.getByLabel('Message', { exact: true }).press('Escape');
+  await expect(dialog).toBeHidden();
+  await expect(trigger).toBeFocused();
+});
+
+test('full contact retries preserve a session-bound enquiry draft once', async ({ page, browser }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop-1280', 'The retry storage path is shared across viewport sizes.');
+  await page.route('https://www.google.com/recaptcha/**', route => route.abort());
+  await page.goto('/contact.php?topic=arrival', { waitUntil: 'domcontentloaded' });
+
+  const form = page.locator('#contact-form');
+  const message = 'Our train arrives at 8 pm. <Please confirm the route & meeting point.>';
+  const response = await page.request.post('/mail.php', {
+    maxRedirects: 0,
+    form: {
+      csrf_token: await form.locator('[name="csrf_token"]').inputValue(),
+      enquiry_context_token: await form.locator('[name="enquiry_context_token"]').inputValue(),
+      name: 'Synthetic Guest',
+      email: 'guest@example.invalid',
+      phone: '+1 202 555 0127',
+      message,
+      consent: '1',
+    },
+  });
+
+  expect(response.status()).toBe(302);
+  const retry = new URL(response.headers().location, page.url());
+  expect(retry.search).toMatch(/^\?topic=arrival&error=captcha&retry=[a-f0-9]{32}$/);
+  expect(retry.hash).toBe('#contact-error');
+
+  const otherSession = await browser.newContext({ baseURL: new URL(page.url()).origin });
+  try {
+    await otherSession.route('https://www.google.com/recaptcha/**', route => route.abort());
+    const other = await otherSession.newPage();
+    await other.goto(retry.href, { waitUntil: 'domcontentloaded' });
+    await expect(other.locator('#name')).toHaveValue('');
+  } finally {
+    await otherSession.close();
+  }
+
+  await page.goto(retry.href.replace('topic=arrival', 'topic=dining'), { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('#name')).toHaveValue('');
+
+  const result = await page.goto(retry.href, { waitUntil: 'domcontentloaded' });
+  expect(result.headers()['cache-control']).toContain('no-store');
+  await expect(page.locator('meta[name=referrer]')).toHaveAttribute('content', 'no-referrer');
+  await expect(page.locator('#contact-error')).toBeFocused();
+  await expect(page.locator('#name')).toHaveValue('Synthetic Guest');
+  await expect(page.locator('#email')).toHaveValue('guest@example.invalid');
+  await expect(page.locator('#phone')).toHaveValue('+1 202 555 0127');
+  await expect(page.locator('#message')).toHaveValue(message);
+  await expect(page.locator('#consent')).toBeChecked();
+
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await expect(page.locator('#name')).toHaveValue('');
+  await expect(page.locator('#message')).not.toHaveValue(message);
+});
+
+test('quick retry drafts require the matching session and token, and honeypot submissions retain no draft', async ({ page, browser }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop-1280', 'Quick retry storage is shared across viewport sizes.');
+  await page.route('https://www.google.com/recaptcha/**', route => route.abort());
+  await page.goto('/contact.php?view=quick', { waitUntil: 'domcontentloaded' });
+  const fields = {
+    csrf_token: await page.locator('[name="csrf_token"]').inputValue(),
+    form_variant: 'quick',
+    name: 'Synthetic Guest',
+    email: 'guest@example.invalid',
+    quick_topic: 'pickup',
+    message: 'Synthetic arrival details',
+    consent: '1',
+  };
+  const response = await page.request.post('/mail.php', { form: fields, maxRedirects: 0 });
+  expect(response.status()).toBe(302);
+  const retry = new URL(response.headers().location, page.url());
+  expect(retry.search).toMatch(/^\?view=quick&error=captcha&retry=[a-f0-9]{32}$/);
+  await page.goto('/contact.php?view=quick&error=captcha', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('#quick-name')).toHaveValue('');
+
+  const other = await browser.newContext();
+  try {
+    await other.route('https://www.google.com/recaptcha/**', route => route.abort());
+    const otherPage = await other.newPage();
+    await otherPage.goto(retry.href, { waitUntil: 'domcontentloaded' });
+    await expect(otherPage.locator('#quick-name')).toHaveValue('');
+  } finally {
+    await other.close();
+  }
+  const restored = await page.goto(retry.href, { waitUntil: 'domcontentloaded' });
+  expect(restored.headers()['cache-control']).toContain('no-store');
+  expect(restored.headers()['referrer-policy']).toBe('no-referrer');
+  await expect(page.locator('#quick-name')).toHaveValue(fields.name);
+  await expect(page.locator('#quick-message')).toHaveValue(fields.message);
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await expect(page.locator('#quick-name')).toHaveValue('');
+
+  const spam = await page.request.post('/mail.php', { form: { ...fields, website: 'spam' }, maxRedirects: 0 });
+  expect(spam.headers().location).toBe('contact.php?view=quick&error=send');
+  await page.goto(new URL(spam.headers().location, page.url()).href, { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('#quick-name')).toHaveValue('');
+  await expect(page.locator('#quick-message')).toHaveValue('');
 });

@@ -98,5 +98,5 @@ test('shared floating contact actions are exposed as labelled navigation landmar
   await expect(desktopDock).toBeHidden();
   await expect(mobileDock.getByRole('link', { name: 'Call', exact: true })).toHaveAttribute('href', /^tel:/);
   await expect(mobileDock.getByRole('link', { name: 'WhatsApp', exact: true })).toHaveAttribute('href', /^https:/);
-  await expect(mobileDock.getByRole('link', { name: 'Book Now', exact: true })).toHaveAttribute('href', /^https:/);
+  await expect(mobileDock.getByRole('link', { name: 'Book a room', exact: true })).toHaveAttribute('href', /^https:/);
 });

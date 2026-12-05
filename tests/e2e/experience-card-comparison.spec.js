@@ -5,7 +5,7 @@ const hubRoutes = [
   { route: '/guided-jaisalmer-tour.php', expectedCards: 2 },
 ];
 
-test('tour discovery cards show registry-backed comparison facts and preserve planning actions', async ({ page }, testInfo) => {
+test('tour discovery cards show registry-backed comparison facts and lead to tour details', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop-1280', 'Tour comparison card contracts run once on desktop-1280.');
 
   for (const item of hubRoutes) {
@@ -22,10 +22,10 @@ test('tour discovery cards show registry-backed comparison facts and preserve pl
       await expect(heroActions.locator('a.button-primary')).toHaveAttribute('href', 'contact.php?topic=visit-planning');
       await expect(heroActions.locator('a[href="#guided-options"]')).toHaveText('Compare tour options');
       await expect(heroActions.getByRole('link', { name: 'Build your trip shortlist' })).toHaveCount(0);
-      await expect(page.locator('.guided-tour-planning-actions a[href="catalogue.php"]'))
-        .toHaveAttribute('href', 'catalogue.php');
-      await expect(page.locator('.guided-tour-planning-actions a[href="catalogue.php"]'))
-        .toHaveText('Build your trip shortlist');
+      await expect(page.locator('.guided-tour-planning-actions a[href="pack.php"]'))
+        .toHaveAttribute('href', 'pack.php');
+      await expect(page.locator('.guided-tour-planning-actions a[href="pack.php"]'))
+        .toHaveText('See all experiences');
     }
 
     if (item.route === '/guided-jaisalmer-tour.php') {
@@ -46,7 +46,11 @@ test('tour discovery cards show registry-backed comparison facts and preserve pl
     }
 
     if (item.route === '/guided-jaisalmer-tour.php') {
-      await expect(cards.first().locator('.trip-add-button')).toBeVisible();
+      const details = cards.first().getByRole('link');
+      const destination = await details.getAttribute('href');
+      await details.click();
+      await expect(page).toHaveURL(new URL(destination, response.url()).href);
+      await expect(page.locator('main a[data-cta-id^="enquiry-"]').first()).toBeVisible();
     }
   }
 });

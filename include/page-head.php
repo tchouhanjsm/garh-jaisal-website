@@ -63,6 +63,7 @@ $isProductionOrigin = is_array($siteUrlParts)
 // request may opt into indexing. Proxy-supplied host headers do not override this.
 $requestHost = strtolower((string) ($_SERVER['HTTP_HOST'] ?? ''));
 $isProductionRequest = in_array($requestHost, ['www.hotelgarhjaisal.com', 'www.hotelgarhjaisal.com:443'], true);
+$omitReferrer = !empty($page['omit_referrer']);
 $robots = $isProductionOrigin && $isProductionRequest
     ? ($page['robots'] ?? 'index,follow')
     : 'noindex,follow';
@@ -153,7 +154,7 @@ if ($schemaJson === false) {
     throw new RuntimeException('Unable to encode the page JSON-LD: ' . json_last_error_msg());
 }
 
-$analyticsIds = $siteConfig['analytics_ids'] ?? [];
+$analyticsIds = ($page['analytics'] ?? true) ? ($siteConfig['analytics_ids'] ?? []) : [];
 if (!is_array($analyticsIds)) {
     $analyticsIds = [];
 }
@@ -170,7 +171,13 @@ $analyticsIds = array_values(array_unique(array_filter(
   <title><?= $htmlEscape($pageTitle) ?></title>
   <meta name="description" content="<?= $htmlEscape($pageDescription) ?>">
   <meta name="robots" content="<?= $htmlEscape($robots) ?>">
+<?php if ($omitReferrer): ?>
+  <meta name="referrer" content="no-referrer">
+<?php endif; ?>
   <link rel="canonical" href="<?= $htmlEscape($canonical) ?>">
+<?php foreach (($page['language_alternates'] ?? []) as $language => $alternate): ?>
+  <link rel="alternate" hreflang="<?= $htmlEscape($language) ?>" href="<?= $htmlEscape($alternate) ?>">
+<?php endforeach; ?>
 
   <meta property="og:type" content="<?= $htmlEscape($ogType) ?>">
   <meta property="og:title" content="<?= $htmlEscape($ogTitle) ?>">
@@ -205,6 +212,7 @@ $analyticsIds = array_values(array_unique(array_filter(
   <link rel="stylesheet" href="<?= $htmlEscape($versionedAssetUrl('css/tokens.css')) ?>">
   <link rel="stylesheet" href="<?= $htmlEscape($versionedAssetUrl('css/conversion-system.css')) ?>">
   <link rel="stylesheet" href="<?= $htmlEscape($versionedAssetUrl('css/fort-at-dusk.css')) ?>">
+  <link rel="stylesheet" href="<?= $htmlEscape($versionedAssetUrl('css/quick-enquiry.css')) ?>">
   <!-- User motion preferences override page-specific animation and transition rules. -->
   <link rel="stylesheet" href="<?= $htmlEscape($versionedAssetUrl('css/accessibility.css')) ?>">
 <?php foreach ($preloads as $preload): ?>
@@ -221,10 +229,28 @@ $analyticsIds = array_values(array_unique(array_filter(
       destinations: <?php echo json_encode($analyticsIds, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP); ?>,
       bookingUrl: <?php echo json_encode((string) ($siteConfig['booking_url'] ?? ''), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP); ?>
     };
-    gtag('js', new Date());
-<?php foreach ($analyticsIds as $analyticsId): ?>
-    gtag('config', <?= json_encode($analyticsId, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) ?>);
-<?php endforeach; ?>
+    (() => {
+      const campaignFields = {
+        utm_source: 'campaign_source',
+        utm_medium: 'campaign_medium',
+        utm_campaign: 'campaign_name',
+        utm_content: 'campaign_content'
+      };
+      const query = new URLSearchParams(window.location.search);
+      const settings = {
+        page_location: <?= json_encode($canonical, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,
+        page_referrer: document.referrer ? new URL(document.referrer).origin : ''
+      };
+      for (const [queryKey, campaignKey] of Object.entries(campaignFields)) {
+        const value = query.get(queryKey);
+        if (value && /^[A-Za-z0-9._-]{1,80}$/.test(value)) settings[campaignKey] = value;
+      }
+
+      gtag('js', new Date());
+      for (const id of window.gjAnalyticsConfig.destinations) {
+        gtag('config', id, settings);
+      }
+    })();
   </script>
 <?php endif; ?>
   <script type="application/ld+json"><?= $schemaJson ?></script>

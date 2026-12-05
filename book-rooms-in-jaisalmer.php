@@ -130,7 +130,7 @@ require __DIR__ . '/include/page-head.php';
         <p>Camel safaris, a night under the stars, and Swiss tent stays are arranged from the hotel. October to March is the busy season. Ask the hotel for the current price before you commit. <a href="pack.php">Desert experiences</a>.</p>
         <p class="eyebrow" id="book">Book</p>
         <h2>Reserve the room, then plan the rest.</h2>
-        <p>Book the room through the hotel’s booking page, or write from the <a href="contact.php">contact form</a>. Desert trips and rooftop dinners are arranged with the hotel after the room is held.</p>
+        <p>Check the Heritage Room rate for your dates and complete your reservation through the hotel’s booking page. <a href="contact.php?topic=stay">Ask the hotel about your stay</a> if you need help before booking. You can also enquire separately about <a href="pack.php">desert trips</a> or <a href="restaurant.php">rooftop dinner</a>.</p>
         <div class="actions">
           <a class="button button-primary" href="<?= htmlspecialchars($bookingUrl, ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener">Book your stay</a>
           <a class="button button-light" href="room.php">See the rooms</a>
@@ -153,6 +153,6 @@ require __DIR__ . '/include/ui/planning-path.php';
 ?>
 </main>
 <?php include __DIR__ . '/include/footer-v2.php'; ?>
-<script src="js/garh-v2.js"></script>
+<script src="<?= $htmlEscape($versionedAssetUrl('js/garh-v2.js')) ?>"></script>
 </body>
 </html>

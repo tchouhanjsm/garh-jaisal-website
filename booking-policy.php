@@ -22,6 +22,6 @@ $page = [
 <?php include __DIR__ . '/include/header-v2.php'; ?>
 <?php require __DIR__ . '/include/ui/policy-page.php'; ?>
 <?php include __DIR__ . '/include/footer-v2.php'; ?>
-<script src="js/garh-v2.js"></script>
+<script src="<?= $htmlEscape($versionedAssetUrl('js/garh-v2.js')) ?>"></script>
 </body>
 </html>

@@ -46,14 +46,7 @@ test('Trip tray combines a selected room and experience, then prepares travel co
   await expect(page.locator('[data-trip-toggle]')).toBeVisible();
   await expect(page.locator('[data-trip-count]')).toHaveText('1');
 
-  await page.goto('/room.php', { waitUntil: 'domcontentloaded' });
-  const selectedRoom = page.locator('.room-card').first();
-  const roomName = (await selectedRoom.locator('h3').innerText()).trim();
-  await selectedRoom.locator('[data-trip-add]').click();
-  await expect(page.locator('[data-trip-count]')).toHaveText('1');
-
-  await page.goto('/swiss-tent-safari.php', { waitUntil: 'domcontentloaded' });
-  await page.locator('[data-trip-add][data-trip-id="swiss-tent-safari"]').first().click();
+  await page.locator('[data-product-id="swiss-tent-safari"] [data-trip-add]').first().click();
   await expect(page.locator('[data-trip-count]')).toHaveText('2');
   await page.locator('[data-trip-toggle]').click();
   await expect(page.locator('[data-trip-panel]')).toBeVisible();
@@ -63,17 +56,18 @@ test('Trip tray combines a selected room and experience, then prepares travel co
   await expect(page.locator('[data-trip-toggle]')).toBeFocused();
   await page.locator('[data-trip-toggle]').click();
   await expect(page.locator('[data-trip-panel]')).toBeVisible();
-  await expect(page.locator('[data-trip-items]')).toContainText(roomName);
+  await expect(page.locator('[data-trip-items]')).toContainText('Heritage room stay');
   await expect(page.locator('[data-trip-items]')).toContainText('Overnight Safari in a Swiss Tent');
-  await expect(page.locator('[data-trip-items]')).not.toContainText('Heritage room stay');
 
   await page.locator('[data-trip-start-date]').fill('2026-11-10');
   await page.locator('[data-trip-end-date]').fill('2026-11-14');
   await page.locator('[data-trip-travellers]').fill('3');
 
-  const messageHref = await page.locator('[data-trip-send]').getAttribute('href');
+  await page.evaluate(() => { window.open = url => { window.testWhatsAppDraft = url; }; });
+  await page.locator('[data-trip-send]').click();
+  const messageHref = await page.evaluate(() => window.testWhatsAppDraft);
   const message = new URL(messageHref).searchParams.get('text');
-  expect(message).toContain(roomName);
+  expect(message).toContain('Heritage room stay');
   expect(message).toContain('Overnight Safari in a Swiss Tent');
   expect(message).toContain('Travel dates: 2026-11-10 to 2026-11-14.');
   expect(message).toContain('Number of travellers: 3.');
@@ -82,7 +76,7 @@ test('Trip tray combines a selected room and experience, then prepares travel co
 
   const stored = await page.evaluate(() => sessionStorage.getItem('gj-trip-items-v1'));
   expect(stored).toContain('swiss-tent-safari');
-  expect(stored).toContain(roomName);
+  expect(stored).toContain('heritage-room-stay');
   expect(stored).not.toContain('2026-11-10');
   expect(stored).not.toContain('2026-11-14');
   expect(stored).not.toContain('"travellers"');
@@ -112,7 +106,9 @@ test('Trip tray travel details validate date order and remain optional, tab-only
   await expect(startDate).toHaveValue('');
   await expect(endDate).toHaveValue('');
   await expect(travellers).toHaveValue('');
-  let draft = new URL(await send.getAttribute('href')).searchParams.get('text');
+  await page.evaluate(() => { window.open = url => { window.testWhatsAppDraft = url; }; });
+  await send.click();
+  let draft = new URL(await page.evaluate(() => window.testWhatsAppDraft)).searchParams.get('text');
   expect(draft).toContain('Travel dates: to be confirmed.');
   expect(draft).toContain('Number of travellers: to be confirmed.');
 
@@ -122,12 +118,9 @@ test('Trip tray travel details validate date order and remain optional, tab-only
   await expect(error).toBeVisible();
   await expect(error).toContainText('Travel end date must be on or after the start date.');
 
-  let popupOpened = false;
-  const observePage = () => { popupOpened = true; };
-  page.context().on('page', observePage);
+  await page.evaluate(() => { window.testWhatsAppDraft = null; });
   await send.click();
-  page.context().off('page', observePage);
-  expect(popupOpened, 'Invalid travel dates must not open a WhatsApp draft').toBe(false);
+  expect(await page.evaluate(() => window.testWhatsAppDraft), 'Invalid travel dates must not open a draft').toBeNull();
   await expect(endDate).toBeFocused();
 
   await endDate.fill('2026-11-18');
@@ -136,16 +129,14 @@ test('Trip tray travel details validate date order and remain optional, tab-only
   await expect(travellers).toHaveAttribute('aria-invalid', 'true');
   await expect(error).toContainText('Enter a whole number of travellers greater than zero');
 
-  popupOpened = false;
-  page.context().on('page', observePage);
   await send.click();
-  page.context().off('page', observePage);
-  expect(popupOpened, 'Invalid traveller count must not open a WhatsApp draft').toBe(false);
+  expect(await page.evaluate(() => window.testWhatsAppDraft), 'Invalid traveller count must not open a draft').toBeNull();
   await expect(travellers).toBeFocused();
 
   await travellers.fill('2');
   await expect(error).toBeHidden();
-  draft = new URL(await send.getAttribute('href')).searchParams.get('text');
+  await send.click();
+  draft = new URL(await page.evaluate(() => window.testWhatsAppDraft)).searchParams.get('text');
   expect(draft).toContain('Travel dates: 2026-11-14 to 2026-11-18.');
   expect(draft).toContain('Number of travellers: 2.');
 
@@ -165,38 +156,11 @@ test('Trip tray travel details validate date order and remain optional, tab-only
   await expect(page.locator('[data-trip-toggle]')).toBeHidden();
 });
 
-test('experience discovery hubs let guests shortlist verified options without turning ideas into offers', async ({ page }, testInfo) => {
-  test.skip(!['desktop-1280', 'mobile-390'].includes(testInfo.project.name), 'Discovery journey checked at desktop and mobile widths.');
-  for (const route of ['/desert-safari.php', '/car-tours.php']) {
-    const response = await page.goto(route, { waitUntil: 'domcontentloaded' });
-    expect(response).not.toBeNull();
-    expect(response.status()).toBeLessThan(400);
-    const canonical = await page.locator('head link[rel="canonical"]').getAttribute('href');
-    expect(canonical).toBe('https://www.hotelgarhjaisal.com' + route);
-    await expect(page.locator('main')).toContainText('Build your trip shortlist');
+test('experience hubs link to tour details without an extra shortlist step', async ({ page }) => {
+  for (const [route, details] of [['/desert-safari.php', 'sunset-camel-safari.php'], ['/car-tours.php', 'guided-jaisalmer-tour.php']]) {
+    await page.goto(route, { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('main a[href="' + details + '"]').first()).toBeVisible();
+    await expect(page.locator('[data-trip-add], [data-trip-tray]')).toHaveCount(0);
     await expect(page.locator('main')).not.toContainText('Book instantly');
-    await expect(page.locator('main')).not.toContainText('Confirmed availability');
-    await expect(page.locator('main')).not.toContainText('₹');
   }
-
-  await page.goto('/desert-safari.php', { waitUntil: 'domcontentloaded' });
-  const desertCards = page.locator('.experience-card');
-  await expect(desertCards).toHaveCount(5);
-  await expect(desertCards.filter({ has: page.locator('a[href="explore-the-desert.php"]') })).toContainText('Explore enquiry options');
-  await expect(desertCards.locator('[data-trip-add]')).toHaveCount(5);
-  await page.locator('.experience-card [data-trip-add]').first().click();
-  await expect(page.locator('[data-trip-count]')).toHaveText('1');
-
-  await page.goto('/car-tours.php', { waitUntil: 'domcontentloaded' });
-  const firstThreeOffers = page.locator('.experience-card').filter({ has: page.locator('[data-trip-add]') });
-  await expect(firstThreeOffers).toHaveCount(3);
-  await expect(page.locator('.tour-idea-card [data-trip-add]')).toHaveCount(0);
-  await page.locator('.experience-card [data-trip-add]').nth(1).click();
-  await expect(page.locator('[data-trip-count]')).toHaveText('2');
-  await page.locator('[data-trip-toggle]').click();
-  await expect(page.locator('[data-trip-items]')).toContainText('A Walk inside Jaisalmer Fort');
-  await expect(page.locator('[data-trip-items]')).toContainText('Sunset Camel Safari in Jaisalmer');
-  const stored = await page.evaluate(() => sessionStorage.getItem('gj-trip-items-v1'));
-  expect(stored).toContain('fort-walk');
-  expect(stored).not.toMatch(/email|mobile|phone|contactName/i);
 });
