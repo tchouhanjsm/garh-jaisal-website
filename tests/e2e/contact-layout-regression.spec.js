@@ -163,3 +163,47 @@ test('full contact retries preserve a session-bound enquiry draft once', async (
   await expect(page.locator('#name')).toHaveValue('');
   await expect(page.locator('#message')).not.toHaveValue(message);
 });
+
+test('quick retry drafts require the matching session and token, and honeypot submissions retain no draft', async ({ page, browser }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop-1280', 'Quick retry storage is shared across viewport sizes.');
+  await page.route('https://www.google.com/recaptcha/**', route => route.abort());
+  await page.goto('/contact.php?view=quick', { waitUntil: 'domcontentloaded' });
+  const fields = {
+    csrf_token: await page.locator('[name="csrf_token"]').inputValue(),
+    form_variant: 'quick',
+    name: 'Synthetic Guest',
+    email: 'guest@example.invalid',
+    quick_topic: 'pickup',
+    message: 'Synthetic arrival details',
+    consent: '1',
+  };
+  const response = await page.request.post('/mail.php', { form: fields, maxRedirects: 0 });
+  expect(response.status()).toBe(302);
+  const retry = new URL(response.headers().location, page.url());
+  expect(retry.search).toMatch(/^\?view=quick&error=captcha&retry=[a-f0-9]{32}$/);
+  await page.goto('/contact.php?view=quick&error=captcha', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('#quick-name')).toHaveValue('');
+
+  const other = await browser.newContext();
+  try {
+    await other.route('https://www.google.com/recaptcha/**', route => route.abort());
+    const otherPage = await other.newPage();
+    await otherPage.goto(retry.href, { waitUntil: 'domcontentloaded' });
+    await expect(otherPage.locator('#quick-name')).toHaveValue('');
+  } finally {
+    await other.close();
+  }
+  const restored = await page.goto(retry.href, { waitUntil: 'domcontentloaded' });
+  expect(restored.headers()['cache-control']).toContain('no-store');
+  expect(restored.headers()['referrer-policy']).toBe('no-referrer');
+  await expect(page.locator('#quick-name')).toHaveValue(fields.name);
+  await expect(page.locator('#quick-message')).toHaveValue(fields.message);
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await expect(page.locator('#quick-name')).toHaveValue('');
+
+  const spam = await page.request.post('/mail.php', { form: { ...fields, website: 'spam' }, maxRedirects: 0 });
+  expect(spam.headers().location).toBe('contact.php?view=quick&error=send');
+  await page.goto(new URL(spam.headers().location, page.url()).href, { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('#quick-name')).toHaveValue('');
+  await expect(page.locator('#quick-message')).toHaveValue('');
+});

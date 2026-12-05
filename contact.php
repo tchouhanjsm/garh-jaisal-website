@@ -25,8 +25,21 @@ $errorMessages = [
 $errorMessage = $errorMessages[$errorKey] ?? '';
 
 if (($_GET['view'] ?? '') === 'quick') {
-    $quickDraft = $errorMessage !== '' ? ($_SESSION['quick_enquiry_draft'] ?? []) : [];
-    unset($_SESSION['quick_enquiry_draft']);
+    header('Cache-Control: private, no-store');
+    header('Referrer-Policy: no-referrer');
+    $quickDraft = [];
+    $candidate = $_SESSION['quick_enquiry_draft'] ?? null;
+    $quickRetryToken = $_GET['retry'] ?? '';
+    if (!is_array($candidate) || ($candidate['expires_at'] ?? 0) < time()) {
+        unset($_SESSION['quick_enquiry_draft']);
+    } elseif ($errorMessage !== ''
+        && ($candidate['error'] ?? '') === $errorKey
+        && is_string($quickRetryToken)
+        && preg_match('/^[a-f0-9]{32}$/D', $quickRetryToken)
+        && hash_equals((string) ($candidate['token'] ?? ''), $quickRetryToken)) {
+        $quickDraft = $candidate;
+        unset($_SESSION['quick_enquiry_draft']);
+    }
     require __DIR__ . '/include/ui/quick-enquiry-form.php';
     exit;
 }

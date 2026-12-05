@@ -77,13 +77,20 @@ $returnUrl = static function (string $error, bool $keepDraft = true) use (
         ];
         return $location . '&retry=' . $contactContextToken . '#contact-error';
     }
+    if (!$keepDraft) {
+        return 'contact.php?view=quick&error=' . $error;
+    }
+    $retryToken = bin2hex(random_bytes(16));
     $_SESSION['quick_enquiry_draft'] = [
+        'token' => $retryToken,
+        'expires_at' => time() + 600,
+        'error' => $error,
         'name' => substr($_POST['name'] ?? '', 0, 320),
         'email' => substr($_POST['email'] ?? '', 0, 120),
         'message' => substr($_POST['message'] ?? '', 0, 8000),
         'topic' => substr($quickTopic, 0, 70),
     ];
-    return 'contact.php?view=quick&error=' . $error;
+    return 'contact.php?view=quick&error=' . $error . '&retry=' . $retryToken;
 };
 
 $honeypot = trim((string) ($_POST['website'] ?? ''));
