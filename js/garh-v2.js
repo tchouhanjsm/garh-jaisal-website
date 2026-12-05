@@ -774,6 +774,10 @@ document.addEventListener('DOMContentLoaded', () => {
       setPanelOpen(false, true);
     });
 
+    document.querySelector('[data-header-search]')?.addEventListener('focusin', () => {
+      if (!panel.hidden) setPanelOpen(false, false);
+    });
+
     const updateContactHandoff = () => {
       if (!contactLink) return;
       const query = new URLSearchParams();
@@ -1049,6 +1053,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   button.addEventListener('click', () => setMenu(!nav.classList.contains('is-open')));
+  document.querySelector('[data-header-search]')?.addEventListener('focusin', () => setMenu(false));
   nav.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', () => setMenu(false));
   });
@@ -1133,4 +1138,135 @@ document.addEventListener('DOMContentLoaded', () => {
     updateJournalResults();
   }
 
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+  const form = document.querySelector('[data-header-search]');
+  if (!form || typeof window.fetch !== 'function' || typeof window.AbortController !== 'function') return;
+  const input = form.querySelector('input[type=search]');
+  const panel = form.querySelector('.header-search-panel');
+  const status = form.querySelector('[data-search-status]');
+  const results = form.querySelector('[data-search-results]');
+  const popular = form.querySelector('[data-search-popular]');
+  const fallback = form.querySelector('[data-search-fallback]');
+  const endpoint = new URL(form.action);
+  endpoint.searchParams.set('format', 'json');
+  let timer;
+  let request;
+  let revision = 0;
+  let composing = false;
+
+  const resetPending = () => {
+    clearTimeout(timer);
+    if (request) request.abort();
+    revision += 1;
+  };
+  const close = () => {
+    resetPending();
+    panel.hidden = true;
+  };
+  const requestResults = (delay = 160) => {
+    resetPending();
+    results.replaceChildren();
+    results.hidden = true;
+    fallback.hidden = true;
+    const query = input.value.trim();
+    panel.hidden = false;
+    popular.hidden = !!query;
+    status.textContent = query ? 'Searching…' : 'Popular destinations';
+    if (!query) return;
+    const current = revision;
+
+    timer = setTimeout(async () => {
+      request = new AbortController();
+      try {
+        const response = await window.fetch(endpoint, {
+          method: 'POST',
+          body: new URLSearchParams({ q: query }),
+          referrerPolicy: 'no-referrer',
+          signal: request.signal,
+        });
+        if (!response.ok) throw new Error('Search unavailable');
+        const data = await response.json();
+        if (current !== revision) return;
+        let count = 0;
+        for (const result of data.results.slice(0, 6)) {
+          if (!/^[a-z0-9-]+\.php(?:#[a-z0-9-]+)?$/i.test(result.href)) continue;
+          const item = document.createElement('li');
+          const link = document.createElement('a');
+          const title = document.createElement('span');
+          const description = document.createElement('small');
+          const language = result.language === 'ja' ? 'ja' : 'en';
+          link.href = result.href;
+          link.lang = language;
+          link.hreflang = language;
+          title.textContent = result.title;
+          description.textContent = result.description;
+          link.append(title, description);
+          item.append(link);
+          results.append(item);
+          count += 1;
+        }
+        results.hidden = !count;
+        popular.hidden = !!count;
+        status.textContent = count ? count + (count === 1 ? ' result' : ' results') : 'No matches. Try a shorter search or browse these pages.';
+      } catch (error) {
+        if (current !== revision || error.name === 'AbortError') return;
+        popular.hidden = false;
+        fallback.hidden = false;
+        status.textContent = 'Quick search is unavailable. Try the full search or browse these pages.';
+      }
+    }, delay);
+  };
+  input.addEventListener('focus', () => {
+    if (panel.hidden && !composing) requestResults();
+  });
+  input.addEventListener('click', () => {
+    if (panel.hidden && !composing) requestResults();
+  });
+  input.addEventListener('compositionstart', () => {
+    composing = true;
+    resetPending();
+    panel.hidden = true;
+  });
+  input.addEventListener('compositionend', () => {
+    composing = false;
+    requestResults();
+  });
+  input.addEventListener('input', event => {
+    if (!composing && !event.isComposing) requestResults();
+  });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    if (!composing) requestResults(0);
+  });
+  fallback.addEventListener('click', () => HTMLFormElement.prototype.submit.call(form));
+  form.addEventListener('keydown', event => {
+    if (event.isComposing || composing || event.keyCode === 229) return;
+    if (event.key === 'Escape' && !panel.hidden) {
+      event.preventDefault();
+      event.stopPropagation();
+      input.focus();
+      close();
+      return;
+    }
+    if (panel.hidden || !['ArrowDown', 'ArrowUp'].includes(event.key)) return;
+    const links = [...panel.querySelectorAll('a')].filter(link => !link.closest('[hidden]'));
+    if (!links.length) return;
+    const index = links.indexOf(document.activeElement);
+    if (document.activeElement !== input && index === -1) return;
+    event.preventDefault();
+    if (event.key === 'ArrowUp' && index === 0) input.focus();
+    else if (event.key === 'ArrowUp' && index === -1) links[links.length - 1].focus();
+    else links[Math.min(links.length - 1, Math.max(0, index + (event.key === 'ArrowDown' ? 1 : -1)))].focus();
+  });
+  form.addEventListener('focusout', event => {
+    if (!form.contains(event.relatedTarget)) close();
+  });
+  document.addEventListener('pointerdown', event => {
+    if (!form.contains(event.target)) close();
+  });
+  panel.addEventListener('click', event => {
+    if (event.target.closest('a')) close();
+  });
 });
