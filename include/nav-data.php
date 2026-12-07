@@ -17,7 +17,6 @@ return [
     'utilities' => [
         ['label' => 'Getting Here', 'url' => 'direction.php', 'active' => ['directions']],
         ['label' => 'Contact', 'url' => 'contact.php', 'active' => ['contact']],
-        ['label' => 'Search', 'url' => 'site-search.php', 'active' => ['search']],
     ],
 
     'footer' => [
@@ -35,7 +34,6 @@ return [
                 ['label' => 'Tours & experiences', 'url' => 'pack.php'],
                 ['label' => 'Delhi Airport & Rajasthan transfers', 'url' => 'car-rental.php'],
                 ['label' => 'Travel Journal', 'url' => 'blog.php'],
-                ['label' => 'Search the site', 'url' => 'site-search.php'],
                 ['label' => 'Photo gallery', 'url' => 'gallery.php'],
             ],
         ],
