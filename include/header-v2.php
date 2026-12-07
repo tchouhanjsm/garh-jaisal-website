@@ -57,6 +57,26 @@ $e = static function ($value) {
         </div>
 <?php endforeach; ?>
       </nav>
+      <form class="header-search" action="site-search.php" method="get" role="search" aria-label="Search the hotel website" data-header-search>
+        <div class="header-search-field">
+          <label class="sr-only" for="header-search-query">Search the site</label>
+          <input id="header-search-query" type="search" name="q" placeholder="Search" maxlength="100" autocomplete="off" aria-controls="header-search-panel" required>
+          <button class="header-search-submit" type="submit" aria-label="Submit site search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
+          </button>
+        </div>
+        <div class="header-search-panel" id="header-search-panel" hidden>
+          <p class="header-search-status" data-search-status role="status"></p>
+          <ul class="header-search-results" aria-label="Search results" data-search-results hidden></ul>
+          <ul class="header-search-results" aria-label="Popular destinations" data-search-popular>
+            <li><a href="room.php">Rooms</a></li>
+            <li><a href="restaurant.php#menu">Rooftop menu</a></li>
+            <li><a href="pack.php">Experiences</a></li>
+            <li><a href="direction.php">Getting here</a></li>
+          </ul>
+          <button type="button" data-search-fallback hidden>Open full search</button>
+        </div>
+      </form>
       <a
         class="nav-book"
         href="<?= $e($bookingUrl) ?>"
