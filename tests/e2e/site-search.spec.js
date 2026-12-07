@@ -16,7 +16,7 @@ test('site search returns practical links and works without JavaScript', async (
     await expect(page).toHaveURL(/site-search\.php\?q=airport\+pickup$/);
     await expect(page.locator('.site-search-results li').first()).toContainText('Private transfers');
     const input = page.locator('#site-query');
-    for (const [term, expected] of [['breakfast', 'Rooftop menu'], ['parking', 'Getting Here'], ['refund', 'Booking terms and cancellations'], ['red room', 'Red Maharani Room'], ['blue sky', 'BlueSky Room'], ['camel', 'Sunset camel safari']]) {
+    for (const [term, expected] of [['breakfast', 'Rooftop menu'], ['uneven cobbles', 'Getting Here'], ['parking', 'Getting Here'], ['refund', 'Booking terms and cancellations'], ['red room', 'Red Maharani Room'], ['blue sky', 'BlueSky Room'], ['camel', 'Sunset camel safari']]) {
       await input.fill(term);
       await page.getByRole('button', { name: 'Search', exact: true }).click();
       await expect(page.locator('.site-search-results').getByRole('link', { name: expected, exact: true })).toBeVisible();
@@ -124,6 +124,12 @@ test('inline endpoint isolates queries from the URL and returns uncached, non-in
   expect(response.headers()['cache-control']).toBe('no-store');
   expect(response.headers()['x-robots-tag']).toContain('noindex');
   expect((await response.json()).results[0].href).toBe('car-rental.php');
+
+  for (const q of ['uphill', 'uneven cobbles', 'stairs']) {
+    const arrival = await request.post(endpoint, { form: { q } });
+    expect(arrival.ok()).toBeTruthy();
+    expect((await arrival.json()).results[0].href).toBe('direction.php');
+  }
 
   await page.goto('/');
   await page.route('**/site-search.php?format=json', async route => {
