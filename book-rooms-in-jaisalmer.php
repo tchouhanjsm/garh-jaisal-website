@@ -80,7 +80,7 @@ require __DIR__ . '/include/page-head.php';
           <p class="eyebrow">A simple booking path</p>
           <h2 id="booking-path-title">Compare rooms, check your dates, then plan the rest.</h2>
         </div>
-        <p>Room rates and availability are shown in the booking system. Tours, dining and arrival requests should be confirmed with the hotel for your travel dates.</p>
+        <p>See <a href="room.php#room-rates">seasonal room rates</a> and use the booking system to check availability. Tours, dining and arrival requests should be confirmed with the hotel for your travel dates.</p>
       </div>
       <ol class="booking-path-steps">
         <li>
@@ -120,7 +120,7 @@ require __DIR__ . '/include/page-head.php';
         <p>Vehicles cannot enter the fort lanes, so guests continue on foot after Fort Parking. Contact the hotel before travel to confirm current reception hours and ask whether luggage or late-arrival assistance can be arranged; wait for confirmation before relying on it. See the <a href="direction.php">arrival guide</a> or <a href="contact.php?topic=arrival">send an arrival enquiry</a>.</p>
         <p class="eyebrow" id="stay">Stay</p>
         <h2>Rooms inside the haveli.</h2>
-        <p>The rooms are Sweet Purple, Rising Sun, Scarlet, Opium, Red Maharani, Green, and BlueSky. Each is different. Sweet Purple has a carved bed and a second bed. Green has a window seat. Rates stay on the booking engine, not on this page. <a href="room.php">See the rooms</a>.</p>
+        <p>All seven interiors are booked under one Heritage Room category at the same rate. <a href="room.php">See the rooms and extra-bed tags</a>, or <a href="room.php#room-rates">view the seasonal rates</a>.</p>
         <p class="eyebrow" id="eat">Eat</p>
         <h2>Meals on the roof.</h2>
         <p>Garh Jaisal’s Kitchen is the rooftop restaurant. <a href="roof.php#menu">See the rooftop menu</a> and ask the kitchen to confirm vegan, Jain or allergy options. For candlelight dinners, confirm arrangements and availability with the hotel.</p>
