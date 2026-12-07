@@ -4,6 +4,21 @@ return [
         'bed' => 'King-size bed',
         'max_guests' => 2,
         'refund_notice_days' => 30,
+        'rate_periods' => [
+            [
+                'label' => 'Regular season',
+                'dates' => '1 October 2026 – 31 March 2027',
+                'with_breakfast' => 5500,
+                'room_only' => 4700,
+            ],
+            [
+                'label' => 'New Year',
+                'dates' => '21 December 2026 – 4 January 2027',
+                'with_breakfast' => 6500,
+                'room_only' => 5700,
+            ],
+        ],
+        'extra_bed_rates' => ['with_breakfast' => 1800, 'room_only' => 1500],
     ],
     'stay_hours' => [
         'check_in' => '1:00 pm',

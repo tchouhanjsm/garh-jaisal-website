@@ -6,7 +6,7 @@
 return [
     'sweet-purple-room' => [
         ['src' => 'img/purple1.jpg', 'alt' => 'Carved bed and magenta window curtains in the Sweet Purple Room', 'caption' => 'A side view of the room'],
-        ['src' => 'img/purple-room.jpg', 'alt' => 'The Sweet Purple Room’s carved bed and second bed', 'caption' => 'Both beds'],
+        ['src' => 'img/purple-room.jpg', 'alt' => 'Carved wood and patterned bedding in the Sweet Purple Room', 'caption' => 'Alternate room view'],
         ['src' => 'img/purplet.jpg', 'alt' => 'Sandstone bathroom and shower area in the Sweet Purple Room', 'caption' => 'Bathroom'],
     ],
     'rising-sun-room' => [

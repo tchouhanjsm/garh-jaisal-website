@@ -1,0 +1,76 @@
+.room-rates {
+  scroll-margin-top: 7rem;
+}
+
+.room-rate-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-block: 1.5rem 1rem;
+}
+
+.room-rate-card,
+.room-rate-extra {
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+}
+
+.room-rate-card h3,
+.room-rate-extra h3 {
+  margin: 0 0 .35rem;
+}
+
+.room-rate-lines {
+  margin: 1rem 0 0;
+}
+
+.room-rate-lines > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: .75rem;
+  padding-block: .65rem;
+  border-block-start: 1px solid var(--line);
+}
+
+.room-rate-lines dd {
+  margin: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.room-rate-extra {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-block: 1.5rem;
+}
+
+.room-rate-extra .room-rate-lines,
+.room-rate-extra p {
+  margin: 0;
+}
+
+.room-rate-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .85rem 1.25rem;
+}
+
+.room-card .room-extra-bed {
+  width: fit-content;
+  max-width: 100%;
+  margin-block: 0 .75rem;
+  padding: .25rem .65rem;
+  border: 1px solid var(--gold-ink);
+  font-weight: 700;
+}
+
+@media (max-width: 680px) {
+  .room-rate-grid,
+  .room-rate-extra {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
