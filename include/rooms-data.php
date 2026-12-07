@@ -3,13 +3,13 @@
 $rooms = [
     [
         'name' => 'Sweet Purple Room',
+        'extra_bed_on_request' => true,
         'kicker' => 'Ground floor',
         'image' => 'img/v2/purple-room.jpg',
         'alt' => 'Sweet Purple Room at Garh Jaisal Haveli, with a carved bed and magenta curtains',
-        'description' => 'A colourful heritage room with a city view, a carved bed and a second bed.',
+        'description' => 'A colourful heritage room with a city view and a carved bed.',
         'features' => [
             'Carved bed',
-            'Second bed',
             'Air conditioning',
             'Ceiling fan',
             'Private bathroom',
@@ -18,6 +18,7 @@ $rooms = [
     ],
     [
         'name' => 'Rising Sun Room',
+        'extra_bed_on_request' => true,
         'kicker' => 'Ground floor',
         'image' => 'img/sun2.jpg',
         'alt' => 'Rising Sun Room at Garh Jaisal Haveli',
@@ -48,6 +49,7 @@ $rooms = [
     ],
     [
         'name' => 'Opium Room',
+        'extra_bed_on_request' => true,
         'kicker' => 'First floor',
         'image' => 'img/opium-room.jpg',
         'alt' => 'Opium Room at Garh Jaisal Haveli',
@@ -76,6 +78,7 @@ $rooms = [
     ],
     [
         'name' => 'Green Room',
+        'extra_bed_on_request' => true,
         'kicker' => 'First floor',
         'image' => 'img/v2/green-room.jpg',
         'alt' => 'Green Room at Garh Jaisal Haveli, with a window seat and green bedding',

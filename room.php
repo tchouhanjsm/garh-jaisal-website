@@ -33,9 +33,9 @@ $breadcrumbs = [
 $breadcrumbSchema = gj_schema_breadcrumb_list($schemaSiteUrl, '/room.php', $breadcrumbs);
 $faqItems = [
     ['question' => "Where is Garh Jaisal Haveli?", 'answer' => "Garh Jaisal Haveli is inside Jaisalmer Fort. Vehicles cannot enter the fort lanes, so plan for a final walk from Fort Parking."],
-    ['question' => "How do I check current room rates and availability?", 'answer' => "Use Check availability to see current rates and availability for your dates."],
+    ['question' => "How do I check current room rates and availability?", 'answer' => "Review the published seasonal rates on this page and use Check availability for your travel dates."],
     ['question' => "Are all rooms on the same floor?", 'answer' => "No. The rooms are located on the ground and first floors of the haveli."],
-    ['question' => "What bed and occupancy do Heritage Rooms offer?", 'answer' => "Each Heritage Room has one king-size bed and accommodates up to {$heritageRoom['max_guests']} guests in total."],
+    ['question' => "What bed and occupancy do Heritage Rooms offer?", 'answer' => "The standard setup is one king-size bed for up to {$heritageRoom['max_guests']} guests. Contact us to confirm arrangements for an extra bed in a tagged room."],
     ['question' => "Where can I find arrival instructions?", 'answer' => "The Directions page explains how to reach the fort and the final walk to the haveli."],
 ];
 require_once __DIR__ . '/include/image-metadata.php';
@@ -55,7 +55,7 @@ $page = [
     'twitter_title' => 'Rooms at Garh Jaisal Haveli | Jaisalmer Fort',
     'twitter_description' => 'Explore the seven Heritage Room interiors at Garh Jaisal Haveli inside Jaisalmer Fort. Review each room\'s features and check availability for your dates.',
     'twitter_image' => '/' . ltrim($roomHeroImage['src'], '/'),
-    'css' => ['css/thar-sunset-story.css'],
+    'css' => ['css/thar-sunset-story.css', 'css/room-rates.css'],
     'schema' => [
         [
             '@type' => 'WebPage',
@@ -95,11 +95,11 @@ require __DIR__ . '/include/page-head.php';
         <p class="eyebrow">Stay inside Jaisalmer Fort</p>
         <h1 id="rooms-page-title">Find your room inside Jaisalmer Fort.</h1>
         <p class="rooms-hero-lede">
-          Each Heritage Room has a king-size bed and sleeps up to <?= (int) $heritageRoom['max_guests'] ?> guests.
+          In the standard setup, each Heritage Room has a king-size bed and sleeps up to <?= (int) $heritageRoom['max_guests'] ?> guests.
         </p>
         <div class="rooms-hero-actions">
           <a class="button button-primary" href="<?= htmlspecialchars($bookingUrl, ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener" data-cta-id="booking-rooms-hero" data-cta-location="rooms-hero">Check availability</a>
-          <a class="button button-light" href="#room-directory">Explore the rooms</a>
+          <a class="button button-light" href="#room-rates">View room rates</a>
         </div>
         <p class="rooms-hero-note">Inside Jaisalmer Fort · Ground and first-floor rooms</p>
         <p class="rooms-hero-guide">
@@ -131,6 +131,57 @@ require __DIR__ . '/include/page-head.php';
   <!-- =====================================================
        INTRO
        ===================================================== -->
+
+  <section class="section room-rates" id="room-rates" aria-labelledby="room-rates-title">
+    <div class="site-shell">
+      <div class="section-head">
+        <div>
+          <h2 id="room-rates-title">Heritage Room rates</h2>
+          <p>One rate for all seven interiors. Prices are in INR per room, per night, including taxes.</p>
+        </div>
+        <a class="text-link" href="#room-directory">Explore the rooms <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="room-rate-grid">
+        <?php foreach ($heritageRoom['rate_periods'] as $period): ?>
+          <div class="room-rate-card">
+            <h3><?= htmlspecialchars($period['label'], ENT_QUOTES, 'UTF-8') ?></h3>
+            <p><?= htmlspecialchars($period['dates'], ENT_QUOTES, 'UTF-8') ?></p>
+            <dl class="room-rate-lines">
+              <div>
+                <dt>With breakfast (CPAI)</dt>
+                <dd>₹<?= number_format($period['with_breakfast']) ?></dd>
+              </div>
+              <div>
+                <dt>Room only (EPAI)</dt>
+                <dd>₹<?= number_format($period['room_only']) ?></dd>
+              </div>
+            </dl>
+          </div>
+        <?php endforeach; ?>
+      </div>
+      <p>New Year rates replace regular rates from 21 December 2026 through 4 January 2027, inclusive.</p>
+      <div class="room-rate-extra">
+        <div>
+          <h3>Extra-bed charges (CPAI)</h3>
+          <p>Per bed, per night. Look for the <strong>Extra bed on request</strong> tag and ask us to confirm availability. The room limit is <?= (int) $heritageRoom['max_guests'] ?> guests.</p>
+        </div>
+        <dl class="room-rate-lines">
+          <div>
+            <dt>With a CPAI room booking</dt>
+            <dd>₹<?= number_format($heritageRoom['extra_bed_rates']['with_breakfast']) ?></dd>
+          </div>
+          <div>
+            <dt>With an EPAI room booking</dt>
+            <dd>₹<?= number_format($heritageRoom['extra_bed_rates']['room_only']) ?></dd>
+          </div>
+        </dl>
+      </div>
+      <div class="room-rate-actions">
+        <a class="button button-primary" href="<?= htmlspecialchars($bookingUrl, ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener" data-cta-id="booking-rooms-rates" data-cta-location="rooms-rate-section">Check availability</a>
+        <a class="text-link" href="contact.php?topic=stay">Ask about an extra bed <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
 
   <section id="room-directory" class="rooms-directory" aria-labelledby="room-directory-title">
     <div class="site-shell rooms-directory-head">
@@ -217,6 +268,9 @@ require __DIR__ . '/include/page-head.php';
               <li><?= htmlspecialchars($feature, ENT_QUOTES, 'UTF-8') ?></li>
               <?php endforeach; ?>
             </ul>
+            <?php if (!empty($room['extra_bed_on_request'])): ?>
+              <p class="room-extra-bed">Extra bed on request</p>
+            <?php endif; ?>
 
             <a
               class="text-link room-enquiry-link"

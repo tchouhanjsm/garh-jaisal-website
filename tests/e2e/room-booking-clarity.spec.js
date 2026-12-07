@@ -15,6 +15,23 @@ test('one Heritage Room booking path and seven optional preferences remain acces
     expect(new Set(names).size).toBe(7);
     await expect(cards.locator('.room-book, [data-room-compare-toggle]')).toHaveCount(0);
     await expect(page.locator('[data-room-finder]')).toHaveCount(0);
+    await expect(page.getByRole('link', { name: 'View room rates' })).toHaveAttribute('href', '#room-rates');
+    const rates = page.getByRole('region', { name: 'Heritage Room rates' });
+    await expect(rates).toContainText('including taxes');
+    const periods = rates.locator('.room-rate-card');
+    await expect(periods).toHaveCount(2);
+    for (const [i, details] of [
+      [0, ['1 October 2026 – 31 March 2027', '₹5,500', '₹4,700']],
+      [1, ['21 December 2026 – 4 January 2027', '₹6,500', '₹5,700']],
+    ]) {
+      for (const detail of details) await expect(periods.nth(i)).toContainText(detail);
+    }
+    const extra = rates.locator('.room-rate-extra');
+    await expect(extra).toContainText('₹1,800');
+    await expect(extra).toContainText('₹1,500');
+    await expect(rates.getByRole('link', { name: 'Check availability' })).toHaveAttribute('href', await hero.getAttribute('href'));
+    const taggedRooms = await cards.filter({ hasText: 'Extra bed on request' }).locator('h3').allTextContents();
+    expect(taggedRooms.sort()).toEqual(['Green Room', 'Opium Room', 'Rising Sun Room', 'Sweet Purple Room']);
     for (const card of await cards.all()) {
       const id = await card.getAttribute('id');
       await expect(card.locator('.room-enquiry-link')).toHaveText(/room preference/i);
