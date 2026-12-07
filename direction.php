@@ -17,7 +17,7 @@ $arrivalDriverNote = implode("\n", [
     'Garh Jaisal Haveli',
     $arrivalAddress,
     'Cars cannot enter Jaisalmer Fort. Please use Fort Parking as the drop-off point.',
-    'From Fort Parking, the final walk is approximately 300 metres (5–6 minutes) through narrow fort lanes with uneven cobbles and short stair sections.',
+    'From Fort Parking, the final walk is approximately 300 metres (5–6 minutes). It is a steep uphill walk on uneven cobbles, with no stairs on this approach.',
     'Hotel pin for the final walk: ' . $hotelMapsUrl,
 ]);
 ?>
@@ -74,7 +74,7 @@ require __DIR__ . '/include/page-head.php';
         <dl class="arrival-facts" aria-label="Arrival at a glance">
           <div><dt>Drop-off</dt><dd>Fort Parking</dd></div>
           <div><dt>Walk</dt><dd>300 metres<br>About 5–6 min</dd></div>
-          <div><dt>Terrain</dt><dd>Cobbles and steps</dd></div>
+          <div><dt>Terrain</dt><dd>Steep uphill walk on uneven cobbles</dd></div>
         </dl>
         <a class="button button-primary arrival-quick-map" href="<?= htmlspecialchars($hotelMapsUrl, ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener">Open hotel pin in Google Maps <span aria-hidden="true">↗</span></a>
       </div>
@@ -101,7 +101,7 @@ require __DIR__ . '/include/page-head.php';
     <div class="arrival-layout">
       <section class="arrival-card arrival-overview" aria-labelledby="arrival-overview-title">
         <h2 id="arrival-overview-title">Walk from Fort Parking</h2>
-        <ol class="arrival-route-steps" aria-label="Steps from Fort Parking to the hotel">
+        <ol class="arrival-route-steps" aria-label="Walking directions from Fort Parking to the hotel">
           <li>
             <span class="arrival-route-number" aria-hidden="true">1</span>
             <div><h3>Get dropped at Fort Parking</h3><p>Ask your driver to stop here. Cars cannot enter Jaisalmer Fort.</p></div>
@@ -122,8 +122,8 @@ require __DIR__ . '/include/page-head.php';
         </figure>
 
         <div class="arrival-access">
-          <h3 id="walking-access-title">Cobblestones and stairs</h3>
-          <p>The walk includes narrow lanes, uneven cobbles and two short stair sections. <a href="contact.php?topic=arrival" data-cta-id="enquiry-arrival-confirm" data-cta-location="arrival-access">Ask about mobility or luggage help</a> before travelling.</p>
+          <h3 id="walking-access-title">Walking surface and slope</h3>
+          <p>From Fort Parking, the final approach is a steep uphill walk on uneven cobbles. There are no stairs on this approach. <a href="contact.php?topic=arrival" data-cta-id="enquiry-arrival-confirm" data-cta-location="arrival-access">Ask about mobility or luggage help</a> before travelling.</p>
         </div>
 
         <div class="arrival-driver-card" aria-labelledby="arrival-driver-title">
