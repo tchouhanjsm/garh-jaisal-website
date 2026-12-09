@@ -9,8 +9,9 @@ if (($tourFacts['Camel ride'] ?? '') === 'Yes') {
     $tourIncluded[] = 'camel ride';
 }
 foreach (['Meals', 'Evening'] as $tourIncludedLabel) {
-    if (isset($tourFacts[$tourIncludedLabel])) {
-        $tourIncluded[] = strtolower($tourFacts[$tourIncludedLabel]);
+    $tourIncludedValue = $tourFacts[$tourIncludedLabel] ?? '';
+    if (is_string($tourIncludedValue) && trim($tourIncludedValue) !== '') {
+        $tourIncluded[] = lcfirst(trim($tourIncludedValue));
     }
 }
 if ($tourIncluded) {

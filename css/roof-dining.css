@@ -39,6 +39,9 @@
 .restaurant-hero {
   padding-block: clamp(1.5rem, 4vw, 3.5rem);
 }
+.roof-reading-hero {
+  background: linear-gradient(132deg, var(--night-2) 0%, var(--night) 72%);
+}
 .restaurant-hero .restaurant-hero-grid {
   padding-top: 0;
   gap: clamp(1.25rem, 4vw, 3.5rem);
