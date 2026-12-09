@@ -20,6 +20,9 @@ $journeyIdeas = [
     'temples-royal' => 'Lodurva, Amar Sagar and Bada Bagh: ask about a feasible private car route and visitor access.',
     'nature' => 'Ask about Akal Wood Fossil Park OR a Desert National Park nature excursion, separately as appropriate.',
 ];
+foreach (require __DIR__ . '/include/tour-enquiry-ideas.php' as $slug => $idea) {
+    $journeyIdeas[$slug] = $idea['title'] . ': ' . $idea['prompt'];
+}
 $rajasthanIdeas = ['western-rajasthan' => 'Rajasthan Heritage Journey: Jaisalmer, Jodhpur and Bikaner, or suggest another multi-city route.'];
 $ideaKey = is_string($_GET['idea'] ?? null) ? $_GET['idea'] : '';
 $selectedIdea = ($isRajasthan ? $rajasthanIdeas : $journeyIdeas)[$ideaKey] ?? '';

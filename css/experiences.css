@@ -1301,3 +1301,20 @@ main.thar-sunset-story--experience > .experience-hero-caption {
   .sample-route-days > li { gap: .25rem; }
   .sample-route-head .button { justify-self: start; }
 }
+
+.tour-comparison-links {
+  display: grid;
+  gap: .35rem;
+}
+
+.tour-enquiry-options summary {
+  cursor: pointer;
+  padding-block: .35rem;
+}
+
+.tour-enquiry-options ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: .4rem 1.5rem;
+  padding-inline-start: 1.15rem;
+}

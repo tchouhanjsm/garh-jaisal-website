@@ -35,6 +35,7 @@ $experienceHubMedia = [
     'caption' => $desertSafariHeroCaption,
 ];
 $desertDeparture = (require __DIR__ . '/include/guest-booking-facts.php')['desert_departures'];
+$desertEnquiryIdeas = require __DIR__ . '/include/tour-enquiry-ideas.php';
 $faqItems = [
     ['question' => "Which desert options are listed here?", 'answer' => "Compare the sunset camel safari, cultural evening, Sleep Under the Stars and Swiss Tent Safari. For a different pace or a camel-free outing, ask about a custom desert day."],
     ['question' => "What time do desert safaris depart?", 'answer' => "Scheduled safaris depart at {$desertDeparture}. Confirm your pickup point and timing for your travel date."],
@@ -114,6 +115,16 @@ require __DIR__ . '/include/page-head.php';
             require __DIR__ . '/include/ui/tour-comparison-card.php';
         endforeach; ?>
       </div>
+      <details id="custom-desert-ideas" class="tour-confirmation tour-enquiry-options" open>
+        <summary><strong>Private and longer desert journeys</strong></summary>
+        <p>Choose a starting point for your enquiry. We’ll confirm the route, pickup, timing, inclusions and quote for your dates.</p>
+        <ul>
+          <?php foreach ($desertEnquiryIdeas as $slug => $idea): ?>
+            <li><a href="custom-itinerary.php?idea=<?= rawurlencode($slug) ?>"><?= htmlspecialchars($idea['title'], ENT_QUOTES, 'UTF-8') ?></a></li>
+          <?php endforeach; ?>
+        </ul>
+        <p>Ask before photographing people or entering private spaces. If you prefer a camel-free route, include that in your enquiry.</p>
+      </details>
       <aside class="tour-confirmation conversion-checklist" aria-labelledby="desert-checklist-title">
         <h3 id="desert-checklist-title">Before you book</h3>
         <p>Share your date and preferred safari so we can confirm the price, pickup, departure and return times, route and exact inclusions.</p>

@@ -117,7 +117,10 @@ require __DIR__ . '/include/page-head.php';
       <section class="tour-comparison-group" id="desert-options" aria-labelledby="desert-options-title">
         <div class="section-head">
           <h2 id="desert-options-title">Desert safaris</h2>
-          <a class="text-link" href="desert-safari.php">Desert timings and pickup details →</a>
+          <div class="tour-comparison-links">
+            <a class="text-link" href="desert-safari.php">Desert timings and pickup details →</a>
+            <a class="text-link" href="desert-safari.php#custom-desert-ideas">Private and longer safaris →</a>
+          </div>
         </div>
         <div class="experience-card-grid">
           <?php foreach ($desertItems as $tourCardSlug):
