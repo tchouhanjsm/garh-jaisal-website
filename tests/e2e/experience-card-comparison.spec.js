@@ -58,7 +58,7 @@ test('tour discovery cards show registry-backed comparison facts and lead to tou
 test('tour comparison hubs remain free of horizontal overflow at the supported widths', async ({ page }, testInfo) => {
   test.skip(!['mobile-320', 'mobile-390', 'desktop-1280', 'desktop-1440'].includes(testInfo.project.name), 'Supported viewport coverage.');
 
-  for (const route of ['/desert-safari.php', '/guided-jaisalmer-tour.php']) {
+  for (const route of ['/pack.php', '/desert-safari.php', '/guided-jaisalmer-tour.php']) {
     const response = await page.goto(route, { waitUntil: 'domcontentloaded' });
     expect(response).not.toBeNull();
     expect(response.status()).toBeLessThan(400);
