@@ -17,14 +17,14 @@ const PAGE_ARCHETYPES = [
   { route: '/catalogue.php', hero: 'main .catalogue-hero', media: 'main .product-card-media' },
   { route: '/desert-safari.php', hero: 'main .experience-hero', media: 'main .experience-card-media' },
   { route: '/restaurant.php', hero: 'main .restaurant-hero' },
-  { route: '/roof.php', hero: 'main .page-hero' },
+  { route: '/roof.php', hero: 'main .restaurant-hero' },
   { route: '/gallery.php', hero: 'main .gallery-hero' },
   { route: '/blog.php', hero: 'main .article-hero', media: 'main .blog-card-image' },
   { route: '/direction.php', hero: 'main .page-hero' },
   { route: '/contact.php', hero: 'main .contact-hero' },
   { route: '/jaisalmer-fort-guide.php', hero: 'main .article-hero' },
 ];
-const PHOTO_HERO_ROUTES = new Set(['/', '/room.php', '/pack.php', '/catalogue.php', '/desert-safari.php', '/roof.php']);
+const PHOTO_HERO_ROUTES = new Set(['/', '/room.php', '/pack.php', '/catalogue.php', '/desert-safari.php']);
 const VISUAL_REVIEW_ROUTES = new Set(['/', '/room.php', '/pack.php', '/catalogue.php', '/restaurant.php', '/roof.php', '/gallery.php']);
 const VISUAL_REVIEW_WIDTHS = new Set([320, 768, 1440]);
 const VISUAL_REVIEW_DIR = path.join('artifacts', 'screenshots', 'responsive-spotchecks');
@@ -251,7 +251,7 @@ test('rooftop dining prioritises its hero and defers editorial rooftop photograp
   expect(response, 'Rooftop dining page must return an HTTP response').not.toBeNull();
   expect(response.status(), 'Rooftop dining page must be available').toBeLessThan(400);
 
-  const heroImage = page.locator('main .page-hero-media img');
+  const heroImage = page.locator('main .restaurant-hero-media img');
   await expect(heroImage).toHaveAttribute('fetchpriority', 'high');
   await expect(heroImage).toHaveAttribute('loading', 'eager');
 

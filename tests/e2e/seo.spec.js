@@ -92,12 +92,12 @@ test('Packages hub presents four clear, responsive experience categories', async
   expect(response.status()).toBeLessThan(400);
 
   await expect(page.locator('#experience-categories')).toBeVisible();
-  const categories = page.locator('#experience-categories .package-category-card');
+  const categories = page.getByRole('navigation', { name: 'Tour categories' }).getByRole('link');
   await expect(categories).toHaveCount(4);
-  await expect(categories.nth(0)).toContainText('Explore the Thar Desert');
-  await expect(categories.nth(0).locator('a')).toHaveAttribute('href', 'desert-safari.php');
-  await expect(categories.nth(1)).toContainText('Discover Jaisalmer');
-  await expect(categories.nth(1).locator('a')).toHaveAttribute('href', 'car-tours.php');
+  await expect(categories.nth(0)).toHaveAttribute('href', '#desert-options');
+  await expect(categories.nth(1)).toHaveAttribute('href', '#city-options');
+  await expect(categories.nth(2)).toHaveAttribute('href', 'rajasthan-tours.php');
+  await expect(categories.nth(3)).toHaveAttribute('href', 'car-rental.php');
 
   const heroLink = page.locator('.package-hero-content a[href="#experience-categories"]');
   await expect(heroLink).toContainText('Compare tours');
@@ -118,7 +118,7 @@ test('Packages hub keeps a concise category-first discovery sequence', async ({ 
   await expect(page.locator('#plan-by-time')).toBeVisible();
   await expect(page.locator('.packages-cta')).toBeVisible();
 
-  const sequence = await page.locator('main > section').evaluateAll(sections =>
+  const sequence = await page.locator('main section').evaluateAll(sections =>
     sections.map(section => section.id || section.classList[0])
   );
   const positions = ['experience-categories', 'desert-options', 'city-options', 'plan-by-time']
@@ -126,18 +126,15 @@ test('Packages hub keeps a concise category-first discovery sequence', async ({ 
   expect(positions.every(position => position >= 0)).toBeTruthy();
   expect(positions).toEqual([...positions].sort((a, b) => a - b));
 
-  const quickCompare = page.locator('.experience-quick-compare');
-  await expect(quickCompare.getByRole('listitem')).toHaveCount(5);
-  await expect(quickCompare.locator('a[href="sunset-camel-safari.php"]')).toBeVisible();
-  await expect(quickCompare).toContainText('Back in Jaisalmer the same evening.');
-  await expect(quickCompare).toContainText('Swiss Deluxe Tent');
-
-  const categoryLinks = page.locator('#experience-categories .package-category-link');
-  await expect(categoryLinks).toHaveCount(4);
-  await expect(categoryLinks.nth(0)).toHaveAttribute('href', 'desert-safari.php');
-  await expect(categoryLinks.nth(1)).toHaveAttribute('href', 'car-tours.php');
-  await expect(page.locator('#desert-options .experience-card').first()).toBeVisible();
-  await expect(page.locator('#city-options .experience-card').first()).toBeVisible();
+  const compare = page.locator('#experience-categories');
+  const sunset = compare.locator('.experience-card a[href="sunset-camel-safari.php"]');
+  await expect(sunset).toHaveCount(1);
+  await expect(sunset.locator('dl')).toContainText('Afternoon to evening');
+  await expect(sunset.locator('dl')).toContainText('Jaisalmer the same evening');
+  await expect(sunset.locator('dl')).toContainText('Jeep transport, camel ride');
+  await expect(compare.locator('.experience-card a[href="swiss-tent-safari.php"] dl')).toContainText('Following day');
+  await expect(compare.locator('#desert-options a[href="desert-safari.php"]')).toBeVisible();
+  await expect(compare.locator('#city-options a[href="car-tours.php"]')).toBeVisible();
 });
 
 test('home page provides five guest sections and direct links to the key journeys', async ({ page }, testInfo) => {

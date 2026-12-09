@@ -71,6 +71,7 @@ $escapeGuide = static function ($value) {
 };
 $isJapanese = ($guide['language'] ?? '') === 'ja';
 $guideLanguage = $isJapanese ? 'ja' : 'en';
+$guideQuickAnswer = trim((string) ($guide['quick_answer'] ?? ''));
 $sourceSlug = $guide['translation_of'] ?? $guide['slug'];
 $languageAlternates = [];
 if (($guide['status'] ?? 'live') === 'live') {
@@ -191,7 +192,14 @@ require __DIR__ . '/page-head.php';
         <span><?= $escapeGuide($guide['meta_note'] ?? 'Prepared from official travel guidance and current hotel information') ?></span>
       </div>
       <h1><?= $escapeGuide($guide['h1']) ?></h1>
-      <p class="lede"><?= $escapeGuide($guide['lede']) ?></p>
+      <?php if ($guideQuickAnswer !== ''): ?>
+        <div class="article-quick-answer">
+          <strong><?= $isJapanese ? '要点' : 'Quick answer' ?></strong>
+          <p><?= $escapeGuide($guideQuickAnswer) ?></p>
+        </div>
+      <?php else: ?>
+        <p class="lede"><?= $escapeGuide($guide['lede']) ?></p>
+      <?php endif; ?>
       <?php if ($languageAlternates): $otherLanguage = $isJapanese ? 'en' : 'ja'; ?>
         <p><a href="<?= $escapeGuide(basename($languageAlternates[$otherLanguage])) ?>" lang="<?= $otherLanguage ?>" hreflang="<?= $otherLanguage ?>"><?= $isJapanese ? 'Read in English' : '日本語で読む' ?></a></p>
       <?php endif; ?>
@@ -201,12 +209,16 @@ require __DIR__ . '/page-head.php';
   <section class="section" data-story-reveal>
     <div class="site-shell article-layout">
       <nav class="article-toc" aria-label="<?= $isJapanese ? '目次' : 'On this page' ?>">
+        <strong class="article-toc-title"><?= $isJapanese ? '目次' : 'On this page' ?></strong>
         <?php foreach ($guide['toc'] as $item): ?>
           <a href="#<?= $escapeGuide($item['id']) ?>"><?= $escapeGuide($item['label']) ?></a>
         <?php endforeach; ?>
         <a href="#official-sources"> <?= $isJapanese ? '出典と参考情報' : 'Sources and further reading' ?> </a>
       </nav>
       <article class="article-content">
+        <?php if ($guideQuickAnswer !== ''): ?>
+          <p class="article-introduction"><?= $escapeGuide($guide['lede']) ?></p>
+        <?php endif; ?>
         <figure class="article-image">
           <img
             src="<?= $escapeGuide($guide['hero_image']) ?>"

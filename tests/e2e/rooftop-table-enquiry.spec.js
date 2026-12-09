@@ -9,12 +9,12 @@ test('Rooftop hero prioritises the existing table enquiry journey', async ({ pag
     expect(response, 'Rooftop page must return an HTTP response').not.toBeNull();
     expect(response.status()).toBeLessThan(400);
 
-    const hero = page.locator('main.roof-page .page-hero-inner');
-    const enquiry = hero.getByRole('link', { name: 'Enquire about a table', exact: true });
+    const hero = page.locator('main.roof-page .restaurant-hero-copy');
+    const enquiry = hero.getByRole('link', { name: 'Book a table', exact: true });
     await expect(enquiry).toHaveAttribute('href', '#reserve');
     await expect(enquiry).toHaveAttribute('data-cta-id', 'enquiry-rooftop-table');
     await expect(enquiry).toHaveAttribute('data-cta-location', 'rooftop-dining-hero');
-    await expect(hero.getByRole('link', { name: /^(?:View|Ask about) the menu$/ }))
+    await expect(hero.getByRole('link', { name: /^(?:View menu|Ask about the menu)$/ }))
       .toHaveAttribute('href', '#menu');
     await expect(hero.locator('[data-cta-id="booking-rooftop-dining"]')).toHaveCount(0);
     await expect(hero.locator('[data-trip-add][data-trip-id="rooftop-dining"]')).toHaveCount(0);
@@ -23,7 +23,7 @@ test('Rooftop hero prioritises the existing table enquiry journey', async ({ pag
 
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/roof.php', { waitUntil: 'domcontentloaded' });
-  await page.getByRole('link', { name: 'Enquire about a table', exact: true }).click();
+  await page.getByRole('link', { name: 'Book a table', exact: true }).click();
   await expect(page).toHaveURL(/\/roof\.php#reserve$/);
   await expect(page.locator('#reserve h2')).toHaveText('Request a table.');
   await expect(page.locator('#reserve .restaurant-policy'))

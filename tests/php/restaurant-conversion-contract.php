@@ -15,14 +15,14 @@ $restaurant = $read('restaurant.php');
 $roof = $read('roof.php');
 $reservation = $read('include/ui/dining-reservation.php');
 $restaurantCss = $read('css/restaurant.css');
-$roofCss = $read('css/roof.css');
+$roofCss = $read('css/restaurant.css') . $read('css/roof-dining.css');
 
 $restaurantHeroStart = strpos($restaurant, '<section class="restaurant-hero"');
 $restaurantIntroStart = strpos($restaurant, '<section class="section restaurant-intro"');
 $restaurantHero = $restaurantHeroStart !== false && $restaurantIntroStart > $restaurantHeroStart
     ? substr($restaurant, $restaurantHeroStart, $restaurantIntroStart - $restaurantHeroStart)
     : '';
-$roofHeroStart = strpos($roof, '<section class="page-hero page-hero--photo">');
+$roofHeroStart = strpos($roof, '<section class="restaurant-hero roof-reading-hero">');
 $roofNextSection = $roofHeroStart === false ? false : strpos($roof, '<section class="section"', $roofHeroStart + 1);
 $roofHero = $roofHeroStart !== false && $roofNextSection !== false
     ? substr($roof, $roofHeroStart, $roofNextSection - $roofHeroStart)
