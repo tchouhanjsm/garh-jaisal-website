@@ -306,7 +306,7 @@ test('Car & City discovery paths remain connected without retiring legacy URLs',
     },
     {
       route: '/desert-safari.php',
-      links: [['camping', '/camping.php']],
+      links: [['Overnight desert stays', '/camping.php']],
     },
   ];
 

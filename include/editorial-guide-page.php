@@ -224,7 +224,7 @@ require __DIR__ . '/page-head.php';
             src="<?= $escapeGuide($guide['hero_image']) ?>"
             <?= function_exists('gj_image_dimension_attributes') ? gj_image_dimension_attributes($guide['hero_image'], '(max-width: 768px) 100vw, 60vw') : '' ?>
             alt="<?= $escapeGuide($guide['hero_alt']) ?>"
-            fetchpriority="high"
+            <?= $guideQuickAnswer !== '' ? 'loading="lazy"' : 'fetchpriority="high"' ?>
             decoding="async"
             aria-describedby="article-hero-caption">
           <figcaption id="article-hero-caption" class="article-caption"><?= $escapeGuide($guideHeroCaption) ?></figcaption>

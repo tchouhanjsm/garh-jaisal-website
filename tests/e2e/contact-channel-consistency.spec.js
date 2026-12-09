@@ -19,6 +19,9 @@ test('Contact, Directions and Rooftop retain the existing public contact channel
     expect(response, contract.route + ': HTTP response').not.toBeNull();
     expect(response.status(), contract.route + ': page remains available').toBeLessThan(400);
     const main = page.locator('main');
+    if (contract.route === '/roof.php') {
+      await main.getByRole('tab', { name: 'Book a Table' }).click();
+    }
     for (const key of contract.phones) {
       const channel = channels[key];
       const links = main.locator('a[href="' + channel.href + '"]');
