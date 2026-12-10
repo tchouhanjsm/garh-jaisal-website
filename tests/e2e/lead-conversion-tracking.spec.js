@@ -57,7 +57,7 @@ test('rooftop table CTA emits a privacy-safe table enquiry intent with stable at
   expect(response, 'Rooftop dining page should return a response').not.toBeNull();
   expect(response.status(), 'Rooftop dining page should load').toBeLessThan(400);
 
-  const cta = page.locator('.page-hero-inner').getByRole('link', { name: 'Enquire about a table', exact: true });
+  const cta = page.locator('.restaurant-hero-copy').getByRole('link', { name: 'Book a table', exact: true });
   await expect(cta).toHaveAttribute('href', '#reserve');
   await expect(cta).toHaveAttribute('data-cta-id', 'enquiry-rooftop-table');
   await expect(cta).toHaveAttribute('data-cta-location', 'rooftop-dining-hero');
@@ -75,7 +75,7 @@ test('rooftop table CTA emits a privacy-safe table enquiry intent with stable at
     page_context: 'dining',
     cta_id: 'enquiry-rooftop-table',
     cta_location: 'rooftop-dining-hero',
-    cta_label: 'Enquire about a table',
+    cta_label: 'Book a table',
   });
   expect(eventCall[2]).not.toHaveProperty('name');
   expect(eventCall[2]).not.toHaveProperty('email');
@@ -92,7 +92,7 @@ test('restaurant hero table enquiry emits a privacy-safe intent with stable attr
   const response = await page.goto('/restaurant.php', { waitUntil: 'domcontentloaded' });
   expect(response, 'Restaurant page should return a response').not.toBeNull();
   expect(response.status(), 'Restaurant page should load').toBeLessThan(400);
-  const cta = page.locator('.restaurant-hero').getByRole('link', { name: 'Enquire about a table', exact: true });
+  const cta = page.locator('.restaurant-hero').getByRole('link', { name: 'Book a table', exact: true });
   await expect(cta).toHaveAttribute('href', '#reserve');
   await expect(cta).toHaveAttribute('data-cta-id', 'enquiry-restaurant-table');
   await expect(cta).toHaveAttribute('data-cta-location', 'restaurant-hero');
@@ -110,7 +110,7 @@ test('restaurant hero table enquiry emits a privacy-safe intent with stable attr
     page_context: 'dining',
     cta_id: 'enquiry-restaurant-table',
     cta_location: 'restaurant-hero',
-    cta_label: 'Enquire about a table',
+    cta_label: 'Book a table',
   });
   expect(eventCall[2]).not.toHaveProperty('name');
   expect(eventCall[2]).not.toHaveProperty('email');

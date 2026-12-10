@@ -58,7 +58,7 @@ test('tour discovery cards show registry-backed comparison facts and lead to tou
 test('tour comparison hubs remain free of horizontal overflow at the supported widths', async ({ page }, testInfo) => {
   test.skip(!['mobile-320', 'mobile-390', 'desktop-1280', 'desktop-1440'].includes(testInfo.project.name), 'Supported viewport coverage.');
 
-  for (const route of ['/desert-safari.php', '/guided-jaisalmer-tour.php']) {
+  for (const route of ['/pack.php', '/desert-safari.php', '/guided-jaisalmer-tour.php']) {
     const response = await page.goto(route, { waitUntil: 'domcontentloaded' });
     expect(response).not.toBeNull();
     expect(response.status()).toBeLessThan(400);
@@ -68,5 +68,15 @@ test('tour comparison hubs remain free of horizontal overflow at the supported w
     }));
     expect(metrics.document, route + ': no horizontal overflow at ' + testInfo.project.name)
       .toBeLessThanOrEqual(metrics.viewport + 1);
+
+    const photos = await page.locator('.tour-comparison-card img:visible, .experience-photo-gallery img:visible')
+      .evaluateAll(images => images.map(image => {
+        const { width, height } = image.getBoundingClientRect();
+        return { source: image.getAttribute('src'), ratio: width / height };
+      }));
+    expect(photos.length, route + ': tour cards or gallery photos').toBeGreaterThan(0);
+    for (const photo of photos) {
+      expect(photo.ratio, route + ': landscape crop for ' + photo.source).toBeGreaterThanOrEqual(1.5);
+    }
   }
 });

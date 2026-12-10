@@ -165,6 +165,7 @@ test('restaurant fallback call and WhatsApp intents route safely to both approve
   await page.goto('/restaurant.php?utm_source=google&utm_medium=cpc&utm_campaign=restaurant_cta&utm_content=dining&email=private%40example.com&topic=private', {
     waitUntil: 'domcontentloaded'
   });
+  await page.getByRole('tab', { name: 'Book a Table' }).click();
   const reservation = page.locator('.restaurant-reserve');
   await expect(reservation.locator('form.restaurant-form')).toBeVisible();
 

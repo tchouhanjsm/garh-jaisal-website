@@ -231,7 +231,7 @@ test('contact page presents direct booking and arrival paths beside the enquiry 
 test('rooftop menu CTA opens the in-page menu section', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop-1280', 'Rooftop-to-menu journey is checked once');
   await page.goto('/roof.php');
-  const menuLink = page.getByRole('link', { name: /^(?:View|Ask about) the menu$/ });
+  const menuLink = page.locator('.restaurant-hero-copy').getByRole('link', { name: /^(?:View menu|Ask about the menu)$/ });
   await expect(menuLink).toHaveAttribute('href', '#menu');
   await menuLink.click();
   await expect(page).toHaveURL(/\/roof\.php#menu$/);

@@ -38,7 +38,7 @@ test.describe('Editorial publication and reader journey', () => {
     const response = await page.goto('/blog.php', { waitUntil: 'domcontentloaded' });
     expect(response).not.toBeNull();
     expect(response.status()).toBe(200);
-    await expect(page.locator('main h1')).toHaveText('Travel guides for Jaisalmer’s Fort, food and desert.');
+    await expect(page.locator('main h1')).toHaveText('Plan your time in Jaisalmer.');
     const topicNav = page.getByRole('navigation', { name: 'Browse guide topics' });
     await expect(topicNav).toBeVisible();
     for (const [label, anchor] of topics) {
@@ -80,6 +80,7 @@ test.describe('Editorial publication and reader journey', () => {
       expect(response, route + ' has an HTTP response').not.toBeNull();
       expect(response.status(), route + ' is a public route').toBe(200);
       await expect(page.locator('main h1')).toHaveCount(1);
+      await expect(page.locator('main h1 + .article-quick-answer')).toContainText('Quick answer');
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://www.hotelgarhjaisal.com' + route);
       await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /\S+/);
       await expect(page.locator('meta[property="og:type"]')).toHaveAttribute('content', 'article');
@@ -133,6 +134,7 @@ test.describe('Editorial publication and reader journey', () => {
       const response = await page.goto(route, { waitUntil: 'domcontentloaded' });
       expect(response.status()).toBe(200);
       await expect(page.locator('html')).toHaveAttribute('lang', language);
+      await expect(page.locator('main h1 + .article-quick-answer')).toContainText(language === 'ja' ? '要点' : 'Quick answer');
       await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute('href', origin + route);
       for (const [locale, edition] of Object.entries(editions)) {
         await expect(page.locator(`head link[rel="alternate"][hreflang="${locale}"]`)).toHaveAttribute('href', origin + edition);

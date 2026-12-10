@@ -21,7 +21,7 @@ $canonical = $siteUrl . '/roof.php';
 <?php
 require_once __DIR__ . '/include/schema.php';
 require_once __DIR__ . '/include/image-metadata.php';
-$roofHeroPreload = gj_image_responsive_preload_descriptor('img/roofslide.webp', '100vw');
+$roofHeroPreload = gj_image_responsive_preload_descriptor('img/roofslide.webp', '(max-width: 760px) 100vw, 45vw');
 $faqItems = [
     ['question' => "Where is rooftop dining?", 'answer' => "Garh Jaisal’s Kitchen is the rooftop restaurant at Garh Jaisal Haveli, inside Jaisalmer Fort."],
     ['question' => "Can I check the menu before visiting?", 'answer' => $menuOwnerConfirmed
@@ -71,26 +71,20 @@ require __DIR__ . '/include/page-head.php';
 <?php include __DIR__ . '/include/header-v2.php'; ?>
 
 <main class="roof-page thar-sunset-story thar-sunset-story--dining" id="main-content" tabindex="-1">
-  <section class="page-hero page-hero--photo">
-    <div class="page-hero-media" aria-hidden="true">
-      <img src="img/roofslide.webp" <?= gj_image_dimension_attributes('img/roofslide.webp', '100vw') ?> alt="" aria-hidden="true" fetchpriority="high" loading="eager" decoding="async">
-    </div>
-    <div class="site-shell page-hero-inner">
-      <p class="eyebrow">Rooftop dining</p>
-      <h1>Rooftop dining at Garh Jaisal's Kitchen.</h1>
-      <p>
-        Candlelight dinners on the terrace, with views across the havelis,
-        the royal palace and lake as the light changes over the fort.
-      </p>
-      <p>Dinner <?= e($dinnerHoursLabel) ?> · Last seating <?= e($lastSeatingLabel) ?></p>
-      <div class="actions">
-        <a
-          class="button button-primary"
-          href="#reserve"
-          data-cta-id="enquiry-rooftop-table"
-          data-cta-location="rooftop-dining-hero"
-        >Enquire about a table</a>
-        <a class="button button-light" href="#menu"><?= $menuOwnerConfirmed ? 'View the menu' : 'Ask about the menu' ?></a>
+  <section class="restaurant-hero roof-reading-hero">
+    <div class="site-shell restaurant-hero-grid">
+      <div class="restaurant-hero-copy">
+        <p class="eyebrow">Rooftop dining · Jaisalmer Fort</p>
+        <h1>Garh Jaisal’s Kitchen</h1>
+        <p>Candlelight dinners overlooking the sandstone rooftops, palace and lake.</p>
+        <p class="restaurant-hours">Dinner <?= e($dinnerHoursLabel) ?> · Last seating <?= e($lastSeatingLabel) ?></p>
+        <div class="actions">
+          <a class="button button-primary" href="#menu"><?= $menuOwnerConfirmed ? 'View menu' : 'Ask about the menu' ?></a>
+          <a class="button button-light" href="#reserve" data-cta-id="enquiry-rooftop-table" data-cta-location="rooftop-dining-hero">Book a table</a>
+        </div>
+      </div>
+      <div class="restaurant-hero-media">
+        <img src="img/roofslide.webp" <?= gj_image_dimension_attributes('img/roofslide.webp', '(max-width: 760px) 100vw, 45vw') ?> alt="Candlelit rooftop terrace above Jaisalmer at dusk" fetchpriority="high" loading="eager" decoding="async">
       </div>
     </div>
   </section>
@@ -107,15 +101,8 @@ require __DIR__ . '/include/page-head.php';
   <section class="section" data-story-reveal>
     <div class="site-shell">
       <div class="section-head">
-        <div>
-          <p class="eyebrow">Garh Jaisal's Kitchen</p>
-          <h2>Meals on the rooftop.</h2>
-        </div>
-        <p>
-          The restaurant is at the hotel: Fort Kotari Para, inside Jaisalmer Fort,
-          Jaisalmer, Rajasthan 345001.
-          <a href="#menu">See menu information</a>.
-        </p>
+        <h2>On the rooftop</h2>
+        <p>Find us at Garh Jaisal Haveli, Fort Kotari Para, inside Jaisalmer Fort.</p>
       </div>
 
       <figure class="roof-banner">
@@ -130,21 +117,7 @@ require __DIR__ . '/include/page-head.php';
       </figure>
 
       <div class="roof-copy">
-        <p>
-          Garh Jaisal's Kitchen serves meals on the rooftop. The setting is
-          meant for a candlelight dinner, with the city spread out around you:
-          havelis, the royal palace and the lake. Contact the hotel to confirm
-          current dining service times before visiting.
-        </p>
-        <p>
-          Ask the hotel to confirm current dishes, prices and dietary options before you visit.
-          <a href="#menu"><?= $menuOwnerConfirmed ? 'See the menu' : 'Ask about the menu' ?></a>.
-        </p>
-        <p>
-          <a class="text-link" href="contact.php?topic=dining">Contact the hotel</a>
-          or call <a href="tel:<?= htmlspecialchars($hotelPhone, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($hotelPhoneDisplay, ENT_QUOTES, 'UTF-8') ?></a>.
-          For how to reach the fort, see <a href="direction.php">directions</a>.
-        </p>
+        <p><a class="text-link" href="direction.php">Get directions</a> or <a href="contact.php?topic=dining">Contact the hotel</a>.</p>
       </div>
 
       <div class="cards">
@@ -158,11 +131,6 @@ require __DIR__ . '/include/page-head.php';
               decoding="async"
             >
           </div>
-          <div class="card-body">
-            <p class="card-kicker">The terrace</p>
-            <h3>Candlelight on the roof</h3>
-            <p>A table on the terrace, with the fort lit behind it at sunset.</p>
-          </div>
         </article>
 
         <article class="card">
@@ -175,11 +143,6 @@ require __DIR__ . '/include/page-head.php';
               decoding="async"
             >
           </div>
-          <div class="card-body">
-            <p class="card-kicker">City views</p>
-            <h3>Havelis, palace and lake</h3>
-            <p>The rooftop looks across the havelis, the royal palace and the lake.</p>
-          </div>
         </article>
 
         <article class="card">
@@ -191,11 +154,6 @@ require __DIR__ . '/include/page-head.php';
               loading="lazy"
               decoding="async"
             >
-          </div>
-          <div class="card-body">
-            <p class="card-kicker">Views from the roof</p>
-            <h3>Light over the fort</h3>
-            <p>See the light change across the fort and city. Contact the hotel to confirm current dining service times before visiting.</p>
           </div>
         </article>
       </div>

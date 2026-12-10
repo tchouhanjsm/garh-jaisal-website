@@ -35,3 +35,36 @@
   font: inherit;
 }
 .roof-dining .restaurant-field select[aria-invalid="true"] { border-color: var(--alert); }
+
+.restaurant-hero {
+  padding-block: clamp(1.5rem, 4vw, 3.5rem);
+}
+.roof-reading-hero {
+  background: linear-gradient(132deg, var(--night-2) 0%, var(--night) 72%);
+}
+.restaurant-hero .restaurant-hero-grid {
+  padding-top: 0;
+  gap: clamp(1.25rem, 4vw, 3.5rem);
+}
+.restaurant-hero .restaurant-hero-copy h1 {
+  margin-bottom: .65rem;
+}
+.restaurant-hero .restaurant-hours {
+  display: block;
+  margin: .6rem 0 1rem;
+  padding: 0;
+  border: 0;
+  font-weight: 700;
+}
+.restaurant-hero .restaurant-hero-media {
+  border-bottom: 1px solid var(--line-on-dark);
+}
+.restaurant-hero .restaurant-hero-media img {
+  display: block;
+  aspect-ratio: 16 / 10;
+}
+@media (max-width: 760px) {
+  .restaurant-hero .restaurant-hero-media img {
+    aspect-ratio: 2 / 1;
+  }
+}

@@ -10,13 +10,16 @@ $editorialTopicTaxonomy = require __DIR__ . '/include/editorial-topic-taxonomy.p
 $archiveGuides = array_filter($editorialGuides, static function ($guide) {
     return is_array($guide) && ($guide['status'] ?? 'live') === 'live';
 });
-// Preserve the Fort-guide lead-card order. Its image sits below the initial viewport on tested mobile and desktop sizes.
+// Keep the Fort guide first so the archive has a single featured entry.
 $featuredGuide = $archiveGuides['jaisalmer-fort-guide'] ?? null;
 if (is_array($featuredGuide)) {
     unset($archiveGuides['jaisalmer-fort-guide']);
     $archiveGuides = ['jaisalmer-fort-guide' => $featuredGuide] + $archiveGuides;
 }
 $journalTopicAnchors = [];
+$featuredImage = $featuredGuide['archive_image'] ?? 'img/v2/rooftop-dusk.jpg';
+$featuredImageAlt = $featuredGuide['archive_image_alt'] ?? 'Jaisalmer Fort and sandstone rooftops at dusk, seen from the haveli terrace';
+$featuredImageSizes = '(max-width: 900px) 100vw, 60vw';
 foreach ($archiveGuides as $archiveSlug => $archiveGuide) {
     if (!is_array($archiveGuide)) continue;
     $archiveTopic = (string) ($archiveGuide['topic'] ?? 'trip-planning');
@@ -31,23 +34,26 @@ foreach ($archiveGuides as $archiveSlug => $archiveGuide) {
 <html lang="en">
 <?php
 require_once __DIR__ . '/include/schema.php';
+require_once __DIR__ . '/include/image-metadata.php';
 $breadcrumbs = [
     ['label' => 'Home', 'href' => '/'],
     ['label' => 'Blog'],
 ];
 $breadcrumbSchema = gj_schema_breadcrumb_list($siteUrl, '/blog.php', $breadcrumbs);
+$featuredPreload = $featuredGuide ? gj_image_responsive_preload_descriptor($featuredImage, $featuredImageSizes) : null;
 $page = [
     'title' => $pageTitle,
     'description' => $pageDescription,
     'path' => '/blog.php',
+    'preload' => $featuredPreload ? [$featuredPreload] : [],
     'og_type' => 'website',
     'og_title' => $pageTitle,
     'og_description' => $pageDescription,
-    'og_image' => '/img/j7.jpg',
-    'og_image_alt' => 'Jaisalmer Fort rising above a public courtyard',
+    'og_image' => '/' . ltrim($featuredImage, '/'),
+    'og_image_alt' => $featuredImageAlt,
     'twitter_title' => $pageTitle,
     'twitter_description' => $pageDescription,
-    'twitter_image' => '/img/j7.jpg',
+    'twitter_image' => '/' . ltrim($featuredImage, '/'),
     'css' => ['css/article.css', 'css/thar-sunset-story.css'],
     'schema' => [
         [
@@ -67,29 +73,24 @@ require __DIR__ . '/include/page-head.php';
 ?>
 <body>
 <?php include __DIR__ . '/include/header-v2.php'; ?>
-<main class="article-page thar-sunset-story thar-sunset-story--journal" id="main-content" tabindex="-1">
+<main class="article-page thar-sunset-story thar-sunset-story--journal journal-archive" id="main-content" tabindex="-1">
   <section class="article-hero">
-    <div class="site-shell article-hero-inner journal-hero-grid">
-      <div>
-        <?php require __DIR__ . '/include/ui/breadcrumb.php'; ?>
-        <p class="eyebrow">Blog</p>
-        <h1>Travel guides for Jaisalmer’s Fort, food and desert.</h1>
-        <p class="lede">Plan your arrival, explore the living Fort and its carved havelis, and choose how to spend time in the Thar Desert.</p>
-      </div>
-      <figure class="journal-hero-photo">
-        <img src="img/jcity.jpg" <?= gj_image_dimension_attributes('img/jcity.jpg', '(max-width: 760px) 100vw, 45vw') ?> alt="Sandstone rooftops seen from Jaisalmer Fort" decoding="async">
-      </figure>
+    <div class="site-shell article-hero-inner">
+      <?php require __DIR__ . '/include/ui/breadcrumb.php'; ?>
+      <p class="eyebrow">The Garh Jaisal Journal</p>
+      <h1>Plan your time in Jaisalmer.</h1>
+      <p class="lede">Start with arrival, explore the living Fort or choose a night in the desert.</p>
     </div>
   </section>
-  <section class="section" data-story-reveal>
+  <section class="section journal-browse" aria-labelledby="journal-browse-title">
     <div class="site-shell">
-      <div class="section-head"><div><h2>Plan your time in Jaisalmer</h2></div></div>
-      <nav class="journal-start-links" aria-label="Start planning your visit">
-        <a href="how-to-reach-jaisalmer.php">Getting to Jaisalmer</a>
-        <a href="jaisalmer-fort-guide.php">Inside Jaisalmer Fort</a>
-        <a href="jaisalmer-havelis-guide.php">Haveli architecture</a>
-        <a href="desert-safari-guide.php">Choosing a desert safari</a>
-        <a href="jaisalmer-beyond-the-fort-guide.php">Beyond the Fort</a>
+      <h2 id="journal-browse-title" class="sr-only">Browse travel guides</h2>
+      <nav class="journal-topic-index" aria-label="Browse guide topics">
+        <?php foreach ($editorialTopicTaxonomy as $topicSlug => $topicLabel): ?>
+          <?php if (isset($journalTopicAnchors[$topicSlug])): ?>
+            <a href="#<?= htmlspecialchars($topicSlug, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($topicLabel, ENT_QUOTES, 'UTF-8') ?></a>
+          <?php endif; ?>
+        <?php endforeach; ?>
       </nav>
       <form class="journal-search" role="search" aria-label="Search Jaisalmer travel guides" data-journal-search-form hidden>
         <div class="journal-search-fields">
@@ -116,13 +117,6 @@ require __DIR__ . '/include/page-head.php';
         <h3>No guides match those filters.</h3>
         <p>Try a broader search or choose a different topic.</p>
       </div>
-      <nav class="journal-topic-index" aria-label="Browse guide topics">
-        <?php foreach ($editorialTopicTaxonomy as $topicSlug => $topicLabel): ?>
-          <?php if (isset($journalTopicAnchors[$topicSlug])): ?>
-            <a href="#<?= htmlspecialchars($topicSlug, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($topicLabel, ENT_QUOTES, 'UTF-8') ?></a>
-          <?php endif; ?>
-        <?php endforeach; ?>
-      </nav>
       <div class="blog-grid" aria-label="Jaisalmer travel guides" data-journal-grid>
         <?php
         $defaultArchiveTitles = [
@@ -140,7 +134,7 @@ require __DIR__ . '/include/page-head.php';
             'jaisalmer-markets-and-crafts-guide' => 'Jaisalmer Markets and Crafts',
         ];
         $defaultArchiveImages = [
-            'jaisalmer-fort-guide' => 'img/j7.jpg',
+            'jaisalmer-fort-guide' => $featuredImage,
             'desert-safari-guide' => 'img/desert3.jpg',
             'jaisalmer-2-day-itinerary' => 'img/1.webp',
             'jaisalmer-3-day-itinerary' => 'img/s4.jpg',
@@ -154,7 +148,7 @@ require __DIR__ . '/include/page-head.php';
             'jaisalmer-markets-and-crafts-guide' => 'img/j9.jpg',
         ];
         $defaultArchiveImageAlts = [
-            'jaisalmer-fort-guide' => 'Jaisalmer Fort and a public courtyard from street level',
+            'jaisalmer-fort-guide' => $featuredImageAlt,
             'desert-safari-guide' => 'Camel riders travelling over dunes near Jaisalmer',
             'jaisalmer-2-day-itinerary' => 'Panoramic view across Jaisalmer’s sandstone city',
             'jaisalmer-3-day-itinerary' => 'Jaisalmer’s old city illuminated after dark',
@@ -186,8 +180,8 @@ require __DIR__ . '/include/page-head.php';
           <article class="blog-card<?= $isFeatured ? ' blog-card--featured' : '' ?>"<?= $topicAnchor !== '' ? ' id="' . htmlspecialchars($topicAnchor, ENT_QUOTES, 'UTF-8') . '"' : '' ?><?= $cardIsJapanese ? ' lang="ja"' : '' ?> data-journal-card data-journal-topic="<?= htmlspecialchars($cardTopic, ENT_QUOTES, 'UTF-8') ?>">
             <a href="<?= htmlspecialchars($slug . '.php', ENT_QUOTES, 'UTF-8') ?>">
               <?php if ($cardImage !== ''): ?>
-                <?php $cardImageSizes = $isFeatured ? '(max-width: 900px) 100vw, 60vw' : '(max-width: 760px) 100vw, (max-width: 900px) 50vw, 33vw'; ?>
-                <div class="blog-card-image"><img src="<?= htmlspecialchars($cardImage, ENT_QUOTES, 'UTF-8') ?>" <?= gj_image_dimension_attributes($cardImage, $cardImageSizes) ?> alt="<?= htmlspecialchars($cardImageAlt, ENT_QUOTES, 'UTF-8') ?>" loading="lazy" decoding="async"></div>
+                <?php $cardImageSizes = $isFeatured ? $featuredImageSizes : '(max-width: 760px) 100vw, (max-width: 900px) 50vw, 33vw'; ?>
+                <div class="blog-card-image"><img src="<?= htmlspecialchars($cardImage, ENT_QUOTES, 'UTF-8') ?>" <?= gj_image_dimension_attributes($cardImage, $cardImageSizes) ?> alt="<?= htmlspecialchars($cardImageAlt, ENT_QUOTES, 'UTF-8') ?>" <?= $isFeatured ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"' ?> decoding="async"></div>
               <?php endif; ?>
               <div class="blog-card-body">
                 <p class="blog-card-meta"><?= htmlspecialchars($cardCategory, ENT_QUOTES, 'UTF-8') ?></p>

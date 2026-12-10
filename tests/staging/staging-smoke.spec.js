@@ -347,7 +347,7 @@ test('staging release gate: route inventory, SEO, images, responsive layout and 
           return {
             index: index + 1,
             policySnapshot,
-            isRooftopHero: Boolean(img.closest('.page-hero-media')),
+            isRooftopHero: Boolean(img.closest('.roof-reading-hero .restaurant-hero-media')),
             isRooftopEditorial: Boolean(img.closest('figure.roof-banner')),
             src: img.getAttribute('src') || img.src || '',
             srcset: activeSource?.getAttribute('srcset') || img.getAttribute('srcset') || '',

@@ -35,6 +35,7 @@ $experienceHubMedia = [
     'caption' => $desertSafariHeroCaption,
 ];
 $desertDeparture = (require __DIR__ . '/include/guest-booking-facts.php')['desert_departures'];
+$desertEnquiryIdeas = require __DIR__ . '/include/tour-enquiry-ideas.php';
 $faqItems = [
     ['question' => "Which desert options are listed here?", 'answer' => "Compare the sunset camel safari, cultural evening, Sleep Under the Stars and Swiss Tent Safari. For a different pace or a camel-free outing, ask about a custom desert day."],
     ['question' => "What time do desert safaris depart?", 'answer' => "Scheduled safaris depart at {$desertDeparture}. Confirm your pickup point and timing for your travel date."],
@@ -90,7 +91,7 @@ require __DIR__ . '/include/page-head.php';
       </nav>
       <p class="eyebrow">Desert safari</p>
       <h1>Find the Jaisalmer desert safari that fits your trip.</h1>
-      <p>Choose a sunset outing, an overnight stay or a custom desert day. Compare the experiences below and ask for current timings, inclusions and prices.</p>
+      <p>Watch the sun set over the dunes, or stay the night under the stars or in a Swiss tent.</p>
       <div class="actions experience-hero-actions">
         <a class="button button-primary" href="#desert-options">Compare safari options</a>
         <a class="button button-light" href="contact.php?topic=desert-safari">Check dates &amp; prices</a>
@@ -98,40 +99,37 @@ require __DIR__ . '/include/page-head.php';
     </div>
   </section>
 
-  <section class="section" id="desert-options">
+  <section class="section tour-comparison" id="desert-options" aria-labelledby="desert-options-title">
     <div class="site-shell">
       <div class="section-head">
         <div>
-          <p class="eyebrow">Choose by the kind of evening you want</p>
-          <h2>Choose your desert experience.</h2>
+          <h2 id="desert-options-title">Compare desert safaris</h2>
           <p>Scheduled departures at <?= htmlspecialchars($desertDeparture, ENT_QUOTES, 'UTF-8') ?>.</p>
         </div>
-        <p>The route and timing depend on the selected package and season. Confirm the current operating details with the hotel before booking.</p>
       </div>
-
       <div class="experience-card-grid">
-        <?php foreach ($items as $slug): $item = $experiences[$slug]; ?>
-          <article class="experience-card">
-            <a href="<?= htmlspecialchars($slug, ENT_QUOTES, 'UTF-8') ?>.php">
-              <img src="<?= htmlspecialchars($item['hero_image'], ENT_QUOTES, 'UTF-8') ?>" <?= gj_image_dimension_attributes($item['hero_image'], '(max-width: 760px) 100vw, (max-width: 900px) 50vw, 33vw') ?> alt="<?= htmlspecialchars($item['hero_alt'], ENT_QUOTES, 'UTF-8') ?>" loading="lazy" decoding="async">
-              <div>
-                <p class="experience-card-kicker"><?= htmlspecialchars($item['eyebrow'], ENT_QUOTES, 'UTF-8') ?></p>
-                <h2><?= htmlspecialchars($item['h1'], ENT_QUOTES, 'UTF-8') ?></h2>
-                <p><?= htmlspecialchars($item['summary'], ENT_QUOTES, 'UTF-8') ?></p>
-                <?php
-                $experienceCardItem = $item;
-                $experienceCardFactPriority = ['Duration', 'Overnight', 'Accommodation', 'Camel ride', 'Meals', 'Evening', 'Return', 'Focus', 'Best for', 'Guide languages'];
-                $experienceCardFactLimit = 3;
-                require __DIR__ . '/include/ui/experience-card-facts.php';
-                unset($experienceCardItem, $experienceCardFactPriority, $experienceCardFactLimit);
-                ?>
-                <span class="experience-card-detail-cta"><?= !empty($item['enquiry_only']) ? 'Explore enquiry options →' : 'More details →' ?></span>
-              </div>
-            </a>
-          </article>
-        <?php endforeach; ?>
+        <?php
+        $tourCardDetailLabel = 'More details →';
+        foreach ($items as $tourCardSlug):
+            $tourCard = $experiences[$tourCardSlug];
+            require __DIR__ . '/include/ui/tour-comparison-card.php';
+        endforeach; ?>
       </div>
-      <p class="experience-hub-note">Looking for camping? <a class="text-link" href="camping.php">See how camping works at Garh Jaisal Haveli →</a></p>
+      <details id="custom-desert-ideas" class="tour-confirmation tour-enquiry-options" open>
+        <summary><strong>Private and longer desert journeys</strong></summary>
+        <p>Choose a starting point for your enquiry. We’ll confirm the route, pickup, timing, inclusions and quote for your dates.</p>
+        <ul>
+          <?php foreach ($desertEnquiryIdeas as $slug => $idea): ?>
+            <li><a href="custom-itinerary.php?idea=<?= rawurlencode($slug) ?>"><?= htmlspecialchars($idea['title'], ENT_QUOTES, 'UTF-8') ?></a></li>
+          <?php endforeach; ?>
+        </ul>
+        <p>Ask before photographing people or entering private spaces. If you prefer a camel-free route, include that in your enquiry.</p>
+      </details>
+      <aside class="tour-confirmation conversion-checklist" aria-labelledby="desert-checklist-title">
+        <h3 id="desert-checklist-title">Before you book</h3>
+        <p>Share your date and preferred safari so we can confirm the price, pickup, departure and return times, route and exact inclusions.</p>
+        <a class="text-link" href="contact.php?topic=desert-safari">Confirm my safari details →</a>
+      </aside>
     </div>
   </section>
 
@@ -159,33 +157,6 @@ require __DIR__ . '/include/page-head.php';
     </section>
   <?php endif; ?>
 
-  <section class="section route-planner">
-    <div class="site-shell">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">Choose by time</p>
-          <h2>Which desert experience fits your stay?</h2>
-        </div>
-      </div>
-      <div class="planner-grid">
-        <article><strong>One evening</strong><p>Choose a sunset camel safari or cultural safari and return to Jaisalmer the same evening.</p></article>
-        <article><strong>One night, open sky</strong><p>Choose Sleep Under the Stars for an overnight desert experience without tent accommodation.</p></article>
-        <article><strong>One night, tent</strong><p>Choose the Swiss Tent Safari when you prefer tent accommodation and a cultural evening.</p></article>
-        <article><strong>Need help choosing?</strong><p>Ask us to compare the currently available desert options and confirm the current price, route, pickup arrangement and timing for your travel date.</p><a class="text-link" href="contact.php">Ask about desert options →</a></article>
-      </div>
-    </div>
-  </section>
-
-
-  <section class="section conversion-checklist" aria-labelledby="desert-checklist-title">
-  <div class="site-shell conversion-checklist__layout">
-    <div><p class="eyebrow">Before you confirm</p><h2 id="desert-checklist-title">Know what is included, not just what it is called.</h2>
-      <p>Desert packages can differ in important ways. Ask us to confirm these details for the exact option and date you are considering.</p>
-      <a class="button button-primary" href="contact.php?topic=desert-safari">Confirm my safari details</a>
-    </div>
-    <ul><li>Departure, return and sunset timing for your date</li><li>Transport and pickup or meeting arrangements</li><li>Approximate camel-ride duration and route</li><li>Meal, cultural programme and overnight accommodation inclusions</li><li>Total price, availability and any conditions before payment</li></ul>
-  </div>
-</section>
 <?php require __DIR__ . '/include/ui/stay-booking-note.php'; ?>
 
   <section class="section site-faq desert-faq" aria-labelledby="desert-faq-title">
@@ -208,7 +179,6 @@ require __DIR__ . '/include/page-head.php';
     <div class="site-shell experience-cta-inner">
       <p class="eyebrow">Plan from the Fort</p>
       <h2>Make the Fort your base, then head for the dunes.</h2>
-      <p>Tell us your date and preferred experience. We will confirm the current price, transport, timings and inclusions before you decide.</p>
       <div class="actions"><a class="button button-primary" href="contact.php">Contact us</a><a class="button button-secondary" href="guided-jaisalmer-tour.php">Explore guided city tours</a></div>
     </div>
   </section>

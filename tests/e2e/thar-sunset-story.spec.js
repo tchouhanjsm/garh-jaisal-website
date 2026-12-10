@@ -21,10 +21,15 @@ test('Thar Sunset storytelling layers load across high-intent guest journeys', a
     await expect(main.locator('h1'), route + ': one clear page heading').toHaveCount(1);
     await expect(page.locator('link[rel="stylesheet"][href*="thar-sunset-story.css"]'))
       .toHaveCount(1);
-    expect(
-      await main.locator('[data-story-reveal]').count(),
-      route + ': progressive enhancement has a reveal target'
-    ).toBeGreaterThan(0);
+    if (route === '/blog.php') {
+      await expect(main.getByRole('navigation', { name: 'Browse guide topics' })).toBeVisible();
+      await expect(main.locator('.blog-card--featured a')).toBeVisible();
+    } else {
+      expect(
+        await main.locator('[data-story-reveal]').count(),
+        route + ': progressive enhancement has a reveal target'
+      ).toBeGreaterThan(0);
+    }
 
     const metrics = await page.evaluate(() => ({
       viewport: window.innerWidth,
