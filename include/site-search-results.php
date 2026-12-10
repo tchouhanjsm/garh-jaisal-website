@@ -16,7 +16,7 @@ function gj_search_results(string $query, int $limit = 7): array {
         ['room.php', 'Heritage Rooms', 'Seven interiors, room photos and one Heritage Room category.', 'hotel stay accommodation room king size floor occupancy bed book rates ジャイサルメールの客室 ジャイサルメールホテル 宿泊 部屋 ヘリテージルーム'],
         ['restaurant.php#menu', 'Rooftop menu', 'See dishes, prices and dietary notes at Garh Jaisal’s Kitchen.', 'dinner breakfast vegetarian vegan restaurant food'],
         ['restaurant.php#reserve', 'Request a table', 'Check rooftop service hours and ask about a table or candlelight dinner.', 'restaurant reservation dinner last seating'],
-        ['direction.php', 'Getting Here', 'Fort Parking, the walk to the haveli and driver instructions.', 'arrival parking luggage baggage access accessible accessibility mobility directions stairs steep uphill slope uneven cobbles cobblestones'],
+        ['direction.php', 'Getting Here', 'Steep, uneven cobbles from Fort Parking, with walking directions and driver instructions.', 'arrival parking luggage baggage access accessible accessibility mobility wheelchair directions route walking stairs steps steep uphill slope uneven cobbles cobblestones'],
         ['booking-policy.php#cancellation-policy', 'Booking terms and cancellations', 'Read the payment, refund and cancellation terms for your stay.', 'refund cancellation policy deposit rules checkout'],
         ['car-rental.php', 'Private transfers', 'Airport and station pickups, intercity cars and luggage details.', 'vehicle Jaisalmer Delhi Jodhpur airport railway station pickup pickups transport train car transfer'],
         ['pack.php', 'Experiences', 'Desert safaris, guided city tours and Rajasthan journeys.', 'camel tour activities itinerary day trip ジャイサルメール ツアー 市内観光'],
