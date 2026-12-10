@@ -21,8 +21,14 @@ foreach ($required as $path => $ids) {
         $errors[] = $path . ': discovery pages should lead directly to the tour details';
     }
     if (in_array($path, ['desert-safari.php', 'guided-jaisalmer-tour.php'], true)) {
-        if (strpos($source, 'foreach ($items as $slug)') === false
-            || strpos($source, 'experience-card-detail-cta') === false
+        $loop = 'foreach ($items as $slug)';
+        $cardSource = $source;
+        if ($path === 'desert-safari.php' && strpos($source, '/include/ui/tour-comparison-card.php') !== false) {
+            $loop = 'foreach ($items as $tourCardSlug)';
+            $cardSource = (string) file_get_contents($root . '/include/ui/tour-comparison-card.php');
+        }
+        if (strpos($source, $loop) === false
+            || strpos($cardSource, 'experience-card-detail-cta') === false
             || strpos($source, 'More details →') === false) {
             $errors[] = $path . ': live experiences must be rendered from the registry with an explicit details-page CTA';
         }

@@ -27,16 +27,6 @@ $sortExperienceSlugs = static function (&$slugs) use ($visibleExperiences) {
 $sortExperienceSlugs($desertItems);
 $sortExperienceSlugs($guideItems);
 
-
-$experienceDurationLabel = static function ($duration) {
-    $labels = [
-        'half-day' => 'Half-day',
-        'full-day' => 'Full-day',
-        'overnight' => 'Overnight',
-        'flexible' => 'Flexible enquiry',
-    ];
-    return $labels[$duration] ?? ucwords(str_replace('-', ' ', (string) $duration));
-};
 ?>
 <!doctype html>
 <html lang="en">
@@ -114,113 +104,44 @@ require __DIR__ . '/include/page-head.php';
     </div>
   </section>
 
-  <section class="section experience-map-section" id="experience-categories" data-story-reveal aria-labelledby="experience-categories-title">
+  <section class="section experience-map-section tour-comparison" id="experience-categories" aria-labelledby="experience-categories-title">
     <div class="site-shell">
-      <div class="section-head">
-        <div>
-          <h2 id="experience-categories-title">Compare popular tours</h2>
+      <h2 id="experience-categories-title">Compare popular tours</h2>
+      <nav class="package-category-grid" aria-label="Tour categories">
+        <a class="package-category-link" href="#desert-options">Desert safaris</a>
+        <a class="package-category-link" href="#city-options">City and day tours</a>
+        <a class="package-category-link" href="rajasthan-tours.php">Rajasthan journeys</a>
+        <a class="package-category-link" href="car-rental.php">Private transfers</a>
+      </nav>
+
+      <section class="tour-comparison-group" id="desert-options" aria-labelledby="desert-options-title">
+        <div class="section-head">
+          <h2 id="desert-options-title">Desert safaris</h2>
+          <div class="tour-comparison-links">
+            <a class="text-link" href="desert-safari.php">Desert timings and pickup details →</a>
+            <a class="text-link" href="desert-safari.php#custom-desert-ideas">Private and longer safaris →</a>
+          </div>
         </div>
-      </div>
-
-      <ul class="experience-quick-compare">
-        <?php foreach (['sunset-camel-safari', 'sleep-under-the-stars', 'swiss-tent-safari', 'half-day-jaisalmer-tour', 'full-day-jaisalmer-tour'] as $slug): ?>
-          <?php if (!isset($visibleExperiences[$slug])) { continue; } ?>
-          <?php
-          $choice = $visibleExperiences[$slug];
-          $facts = $choice['at_a_glance'];
-          $comparisonDetail = $slug === 'sunset-camel-safari'
-              ? 'Back in Jaisalmer the same evening.'
-              : ($facts['Focus'] ?? $facts['Accommodation'] ?? $facts['Overnight'] ?? '');
-          ?>
-          <li>
-            <a href="<?= htmlspecialchars($slug, ENT_QUOTES, 'UTF-8') ?>.php"><?= htmlspecialchars($choice['menu_label'], ENT_QUOTES, 'UTF-8') ?></a>
-            <span><?= htmlspecialchars($facts['Duration'] ?? '', ENT_QUOTES, 'UTF-8') ?></span>
-            <p><?= htmlspecialchars($comparisonDetail, ENT_QUOTES, 'UTF-8') ?></p>
-          </li>
-        <?php endforeach; ?>
-      </ul>
-      <div class="package-category-grid" role="group" aria-label="Tour categories">
-        <article class="package-category-card package-category-card--desert">
-          <p class="package-category-kicker">Desert experiences</p>
-          <h3>Explore the Thar Desert</h3>
-          <p>Compare sunset camel safaris, cultural desert evenings and overnight stays under the stars or in a Swiss tent.</p>
-          <a class="package-category-link" href="desert-safari.php">Explore Desert Tours <span aria-hidden="true">→</span></a>
-        </article>
-        <article class="package-category-card package-category-card--city">
-          <p class="package-category-kicker">City experiences</p>
-          <h3>Discover Jaisalmer</h3>
-          <p>Explore guided half-day or full-day city tours, walk inside the Fort, and ask about car arrangements.</p>
-          <a class="package-category-link" href="car-tours.php">Explore Car &amp; City Tours <span aria-hidden="true">→</span></a>
-        </article>
-        <article class="package-category-card">
-          <h3>Rajasthan journeys</h3>
-          <p>Compare multi-city itineraries, driving times and ways to combine a car with hotel stays.</p>
-          <a class="package-category-link" href="rajasthan-tours.php">Compare Rajasthan itineraries <span aria-hidden="true">→</span></a>
-        </article>
-        <article class="package-category-card">
-          <h3>Private transfers</h3>
-          <p>Arrange airport or station pickup, an intercity car or a return to Delhi Airport.</p>
-          <a class="package-category-link" href="car-rental.php">See pickups and transfers <span aria-hidden="true">→</span></a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="desert-options" data-story-reveal aria-labelledby="desert-options-title">
-    <div class="site-shell">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">Desert safari</p>
-          <h2 id="desert-options-title">Explore the desert options.</h2>
+        <div class="experience-card-grid">
+          <?php foreach ($desertItems as $tourCardSlug):
+              $tourCard = $visibleExperiences[$tourCardSlug];
+              require __DIR__ . '/include/ui/tour-comparison-card.php';
+          endforeach; ?>
         </div>
-        <a class="text-link" href="desert-safari.php">View all desert options →</a>
-      </div>
+      </section>
 
-      <div class="experience-card-grid">
-        <?php foreach ($desertItems as $slug): $item = $experiences[$slug]; ?>
-          <article class="experience-card">
-            <a href="<?= htmlspecialchars($slug, ENT_QUOTES, 'UTF-8') ?>.php">
-              <img src="<?= htmlspecialchars($item['hero_image'], ENT_QUOTES, 'UTF-8') ?>" <?= gj_image_dimension_attributes($item['hero_image'], '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw') ?> alt="<?= htmlspecialchars($item['hero_alt'], ENT_QUOTES, 'UTF-8') ?>" loading="lazy" decoding="async">
-              <div>
-                <p class="experience-duration-label"><?= htmlspecialchars($experienceDurationLabel((string) ($item['duration_type'] ?? '')), ENT_QUOTES, 'UTF-8') ?></p>
-                <p class="experience-card-kicker"><?= htmlspecialchars($item['eyebrow'], ENT_QUOTES, 'UTF-8') ?></p>
-                <h3><?= htmlspecialchars($item['h1'], ENT_QUOTES, 'UTF-8') ?></h3>
-                <p><?= htmlspecialchars($item['summary'], ENT_QUOTES, 'UTF-8') ?></p>
-                <span><?= !empty($item['enquiry_only']) ? 'Explore enquiry options →' : 'View itinerary →' ?></span>
-              </div>
-            </a>
-          </article>
-        <?php endforeach; ?>
-      </div>
-    </div>
-  </section>
-
-  <section class="section route-planner" id="city-options" data-story-reveal aria-labelledby="city-options-title">
-    <div class="site-shell">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">Car &amp; City Tours</p>
-          <h2 id="city-options-title">Choose a guided walk or ask about car arrangements.</h2>
+      <section class="tour-comparison-group" id="city-options" aria-labelledby="city-options-title">
+        <div class="section-head">
+          <h2 id="city-options-title">City and regional tours</h2>
+          <a class="text-link" href="car-tours.php">More Car &amp; City Tours →</a>
         </div>
-        <a class="text-link" href="car-tours.php">View Car &amp; City Tours →</a>
-      </div>
-
-      <div class="experience-card-grid experience-card-grid--two">
-        <?php foreach ($guideItems as $slug): $item = $experiences[$slug]; ?>
-          <article class="experience-card">
-            <a href="<?= htmlspecialchars($slug, ENT_QUOTES, 'UTF-8') ?>.php">
-              <img src="<?= htmlspecialchars($item['hero_image'], ENT_QUOTES, 'UTF-8') ?>" <?= gj_image_dimension_attributes($item['hero_image'], '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw') ?> alt="<?= htmlspecialchars($item['hero_alt'], ENT_QUOTES, 'UTF-8') ?>" loading="lazy" decoding="async">
-              <div>
-                <p class="experience-duration-label"><?= htmlspecialchars($experienceDurationLabel((string) ($item['duration_type'] ?? '')), ENT_QUOTES, 'UTF-8') ?></p>
-                <p class="experience-card-kicker"><?= htmlspecialchars($item['eyebrow'], ENT_QUOTES, 'UTF-8') ?></p>
-                <h3><?= htmlspecialchars($item['h1'], ENT_QUOTES, 'UTF-8') ?></h3>
-                <p><?= htmlspecialchars($item['summary'], ENT_QUOTES, 'UTF-8') ?></p>
-                <span><?= !empty($item['enquiry_only']) ? 'Explore enquiry options →' : 'View itinerary →' ?></span>
-              </div>
-            </a>
-          </article>
-        <?php endforeach; ?>
-      </div>
+        <div class="experience-card-grid">
+          <?php foreach ($guideItems as $tourCardSlug):
+              $tourCard = $visibleExperiences[$tourCardSlug];
+              require __DIR__ . '/include/ui/tour-comparison-card.php';
+          endforeach; ?>
+        </div>
+      </section>
     </div>
   </section>
 

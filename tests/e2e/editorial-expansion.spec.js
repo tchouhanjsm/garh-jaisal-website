@@ -35,7 +35,7 @@ test.describe('Sprint 28 source-backed Journal expansion', () => {
   test('Journal surfaces every new guide as an accessible card', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'desktop-1280', 'Journal archive assertions run once.');
     await page.goto('/blog.php', { waitUntil: 'domcontentloaded' });
-    await expect(page.locator('main h1')).toHaveText('Travel guides for Jaisalmer’s Fort, food and desert.');
+    await expect(page.locator('main h1')).toHaveText('Plan your time in Jaisalmer.');
 
     const grid = page.locator('.blog-grid');
     for (const guide of guides) {

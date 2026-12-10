@@ -106,3 +106,32 @@ test('Rajasthan enquiry prepares a route and quote request from the Tours hub', 
     .toHaveAttribute('href', 'contact.php?topic=rajasthan-tours');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
 });
+
+test('desert ideas open the existing enquiry builder with the selected route request', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop-1280', 'The PHP enquiry prefills are independent of viewport.');
+  const ideas = {
+    'quiet-dunes': 'Quieter dunes',
+    'full-day-overnight': 'Full day and a desert night',
+    'two-day-camel-safari': 'Two-day camel safari',
+    'multi-day-expedition': 'Extended desert expedition',
+    'desert-village-tour': 'Desert villages and heritage',
+    'private-desert-safari': 'Private desert journey',
+  };
+  await page.goto('/pack.php', { waitUntil: 'domcontentloaded' });
+  await page.getByRole('link', { name: 'Private and longer safaris' }).click();
+  await expect(page).toHaveURL(/\/desert-safari\.php#custom-desert-ideas$/);
+  const choices = page.locator('#custom-desert-ideas');
+  await expect(choices.getByRole('link')).toHaveCount(Object.keys(ideas).length);
+  for (const [slug, title] of Object.entries(ideas)) {
+    const destination = 'custom-itinerary.php?idea=' + slug;
+    await expect(choices.getByRole('link', { name: title, exact: true })).toHaveAttribute('href', destination);
+    const builder = await page.context().newPage();
+    try {
+      const response = await builder.goto('/' + destination, { waitUntil: 'domcontentloaded' });
+      expect(response.status()).toBe(200);
+      await expect(builder.locator('#custom-places')).toHaveValue(new RegExp('^' + title + ': '));
+    } finally {
+      await builder.close();
+    }
+  }
+});

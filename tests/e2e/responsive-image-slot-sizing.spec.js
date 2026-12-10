@@ -8,7 +8,7 @@ const CARD_SIZES = '(max-width: 760px) 100vw, (max-width: 900px) 50vw, 33vw';
 const responsiveSlots = [
   { route: '/about.php', selector: '.intro-grid img[src="img/v2/courtyard.jpg"]', sizes: '(max-width: 760px) 100vw, 50vw' },
   { route: '/about.php', selector: '.wide-feature .media img[src="img/big6.jpg"]', sizes: '(max-width: 760px) 100vw, 50vw' },
-  { route: '/blog.php', selector: '.blog-card--featured img[src="img/j7.jpg"]', sizes: '(max-width: 900px) 100vw, 60vw' },
+  { route: '/blog.php', selector: '.blog-card--featured img[src="img/v2/rooftop-dusk.jpg"]', sizes: '(max-width: 900px) 100vw, 60vw' },
   { route: '/blog.php', selector: '.blog-card img[src="img/desert3.jpg"]', sizes: CARD_SIZES },
   { route: '/blog.php', selector: '.blog-card img[src="img/s4.jpg"]', sizes: CARD_SIZES },
   { route: '/blog.php', selector: '.blog-card img[src="img/big6.jpg"]', sizes: CARD_SIZES },
@@ -20,7 +20,7 @@ const responsiveSlots = [
   { route: '/', selector: '.home-rooftop img[src="img/roofslide.webp"]', sizes: '(max-width: 760px) 100vw, 50vw' },
   { route: '/gallery.php', selector: '.gallery-hero img[src="img/v2/rooftop-dusk.jpg"]', sizes: '100vw' },
   { route: '/direction.php', selector: '.arrival-entrance img[src="img/v2/facade.jpg"]', sizes: '(max-width: 520px) 128px, 200px' },
-  { route: '/jaisalmer-fort-guide.php', selector: '.article-image img[src="img/j1.jpg"]', sizes: '(max-width: 768px) 100vw, 60vw' },
+  { route: '/jaisalmer-fort-guide.php', selector: '.article-image img[src="img/v2/rooftop-dusk.jpg"]', sizes: '(max-width: 768px) 100vw, 60vw' },
   { route: '/jaisalmer-havelis-guide.php', selector: '.article-image img[src="img/j4.jpg"]', sizes: '(max-width: 768px) 100vw, 60vw' },
   { route: '/jaisalmer-beyond-the-fort-guide.php', selector: '.article-image img[src="img/j8.jpg"]', sizes: '(max-width: 768px) 100vw, 60vw' },
   { route: '/jaisalmer-markets-and-crafts-guide.php', selector: '.article-image img[src="img/j9.jpg"]', sizes: '(max-width: 768px) 100vw, 60vw' },
@@ -34,7 +34,7 @@ const responsiveSlots = [
   { route: '/guided-jaisalmer-tour.php', selector: '.experience-hero-media img[src="img/j5.jpg"]', sizes: '100vw' },
   { route: '/guided-jaisalmer-tour.php', selector: '.experience-card-grid--two img[src="img/j2.jpg"]', sizes: '(max-width: 760px) 100vw, 50vw' },
   { route: '/restaurant.php', selector: '.restaurant-hero-media img[src="img/rest2.jpg"]', sizes: '(max-width: 760px) 100vw, 45vw' },
-  { route: '/roof.php', selector: '.page-hero-media img[src="img/roofslide.webp"]', sizes: '100vw' },
+  { route: '/roof.php', selector: '.restaurant-hero-media img[src="img/roofslide.webp"]', sizes: '(max-width: 760px) 100vw, 45vw' },
   { route: '/roof.php', selector: '.roof-banner img[src="img/rest3.jpg"]', sizes: '(max-width: 1000px) 100vw, 1000px' },
 ];
 
@@ -204,9 +204,9 @@ test('wide rooftop and city-tour hero slots select source-appropriate desktop ca
   const cases = [
     {
       route: '/roof.php',
-      selector: '.page-hero-media img[src="img/roofslide.webp"]',
-      expectedPath: '/img/responsive/roofslide-1280.webp',
-      expectedWidth: 1280,
+      selector: '.restaurant-hero-media img[src="img/roofslide.webp"]',
+      expectedPath: '/img/responsive/roofslide-800.webp',
+      expectedWidth: 800,
     },
     {
       route: '/roof.php',

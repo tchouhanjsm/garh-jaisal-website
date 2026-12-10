@@ -343,6 +343,17 @@ test('representative guest routes decode their LCP image and keep below-fold pho
           await expect.poll(() => entrance.evaluate(img => img.complete && img.naturalWidth > 0), { timeout: 10_000 }).toBe(true);
           continue;
         }
+        // The Fort guide leads with a quick answer. Its article photo loads on demand.
+        if (route === '/jaisalmer-fort-guide.php') {
+          await expect(page.locator('.article-hero .article-quick-answer')).toBeVisible();
+          await expect(page.locator('.article-hero img')).toHaveCount(0);
+          const articlePhoto = page.locator('.article-image img').first();
+          await expect(articlePhoto).toHaveAttribute('loading', 'lazy');
+          await expect(articlePhoto).toHaveAttribute('alt', /\S+/);
+          await articlePhoto.scrollIntoViewIfNeeded();
+          await expect.poll(() => articlePhoto.evaluate(img => img.complete && img.naturalWidth > 0), { timeout: 10_000 }).toBe(true);
+          continue;
+        }
         const hero = page.locator('main img').first();
         await expect(hero, `${route} should render its first main image`).toHaveCount(1);
         await expect.poll(() => hero.evaluate(img => img.complete && img.naturalWidth > 0), { timeout: 10_000 }).toBe(true);

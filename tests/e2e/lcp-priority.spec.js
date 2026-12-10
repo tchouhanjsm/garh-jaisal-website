@@ -183,7 +183,7 @@ test('high-intent LCP images are preloaded before render at mobile and desktop w
   }
 });
 
-test('Journal lead-card image stays lazy and is not preloaded while below the initial viewport', async ({ browser }, testInfo) => {
+test('Journal lead-card image is visible and uses the matching responsive preload', async ({ browser }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop-1280', 'This contract creates its own desktop context');
   const context = await browser.newContext({
     baseURL: BASE_URL,
@@ -214,20 +214,21 @@ test('Journal lead-card image stays lazy and is not preloaded while below the in
         preloads: Array.from(document.querySelectorAll('link[rel="preload"][as="image"]')).map(link => ({
           href: new URL(link.href, document.baseURI).pathname,
           srcset: link.getAttribute('imagesrcset') || '',
+          sizes: link.getAttribute('imagesizes') || '',
         })),
       };
     });
 
-    expect(initial.bottom > 0 && initial.top < initial.viewportHeight, 'Journal lead-card media should remain below the initial viewport').toBe(false);
-    expect(initial.loading).toBe('lazy');
-    expect(initial.fetchPriority).toBe('auto');
-    expect(initial.srcset).toMatch(/img\/responsive\/j7-480\.webp/);
+    expect(initial.bottom > 0 && initial.top < initial.viewportHeight, 'Journal lead-card media should appear in the initial viewport').toBe(true);
+    expect(initial.loading).toBe('eager');
+    expect(initial.fetchPriority).toBe('high');
+    expect(initial.srcset).toMatch(/img\/responsive\/v2\/rooftop-dusk-480\.webp/);
     expect(initial.sizes).toBe('(max-width: 900px) 100vw, 60vw');
     expect(initial.width).toBeGreaterThan(0);
     expect(initial.height).toBeGreaterThan(0);
-    expect(initial.preloads.some(preload =>
-      /j7/.test(preload.href) || /\/img\/responsive\/j7-/.test(preload.srcset)
-    ), 'A below-fold card image must not occupy the image-preload slot').toBe(false);
+    expect(initial.preloads).toHaveLength(1);
+    expect(initial.preloads[0].srcset).toMatch(/img\/responsive\/v2\/rooftop-dusk-480\.webp/);
+    expect(initial.preloads[0].sizes).toBe(initial.sizes);
 
     await image.scrollIntoViewIfNeeded();
     await image.evaluate(img => img.decode());
@@ -236,7 +237,7 @@ test('Journal lead-card image stays lazy and is not preloaded while below the in
       naturalWidth: img.naturalWidth,
       naturalHeight: img.naturalHeight,
     }));
-    expect(loaded.path).toMatch(/^\/img\/responsive\/j7-(480|800|1200)\.webp$/);
+    expect(loaded.path).toMatch(/^\/img\/responsive\/v2\/rooftop-dusk-(480|800|1200|1280|1440|1800)\.webp$/);
     expect(loaded.naturalWidth).toBeGreaterThan(0);
     expect(loaded.naturalHeight).toBeGreaterThan(0);
   } finally {
@@ -249,7 +250,7 @@ test('high-intent page photography selects generated responsive candidates with 
   test.setTimeout(120_000);
   const cases = [
     { route: '/about.php', selector: '.wide-feature .media img', expectedStem: 'big6' },
-    { route: '/blog.php', selector: '.blog-card--featured img', expectedStem: 'j7' },
+    { route: '/blog.php', selector: '.blog-card--featured img', expectedStem: 'rooftop-dusk' },
     { route: '/gallery.php', selector: '.gallery-grid img', expectedStem: 'facade' },
     { route: '/car-tours.php', selector: '.experience-card img', expectedStem: 'j10' },
   ];

@@ -9,7 +9,7 @@ $required = [
     'guided-jaisalmer-tour.php' => ['See Jaisalmer with a guide, at your pace.', 'guided-options', 'Plan my guided tour'],
     'city-tour.php' => ['Guided walk inside Jaisalmer Fort', 'Ask about route, guide'],
     'room.php' => ['Find your room inside Jaisalmer Fort.'],
-    'restaurant.php' => ['Rooftop dining in the heart of Jaisalmer Fort.', 'Enquire about a table'],
+    'restaurant.php' => ['Garh Jaisal’s Kitchen', 'Book a table'],
     'include/experience-page.php' => ['An enquiry is not a confirmed booking.', 'Build the day around what you want to discover.'],
     'include/footer-v2.php' => ['Stay inside Jaisalmer Fort.', 'Check dates &amp; current rates'],
 ];

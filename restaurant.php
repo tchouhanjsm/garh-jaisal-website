@@ -89,7 +89,7 @@ $page = [
     'twitter_title' => $pageTitle,
     'twitter_description' => $pageDescription,
     'twitter_image' => '/' . ltrim($diningHero['src'], '/'),
-    'css' => ['css/restaurant.css', 'css/map-preview.css'],
+    'css' => ['css/restaurant.css', 'css/roof-dining.css', 'css/map-preview.css'],
     'schema' => [
         [
             '@type' => 'WebPage',
@@ -121,12 +121,13 @@ require __DIR__ . '/include/page-head.php';
   <section class="restaurant-hero">
     <div class="site-shell restaurant-hero-grid">
       <div class="restaurant-hero-copy">
-        <p class="eyebrow">Garh Jaisal's Kitchen</p>
-        <h1>Rooftop dining in the heart of Jaisalmer Fort.</h1>
-        <p>Settle in above the sandstone rooftops at Garh Jaisal's Kitchen. <?= $menuOwnerConfirmed ? 'Browse the menu and ask us' : 'Ask us' ?> about dietary options and table availability.</p>
+        <p class="eyebrow">Rooftop dining · Jaisalmer Fort</p>
+        <h1>Garh Jaisal’s Kitchen</h1>
+        <p>Dinner above the sandstone rooftops.</p>
+        <p class="restaurant-hours">Dinner <?= e($dinnerHoursLabel) ?> · Last seating <?= e($lastSeatingLabel) ?></p>
         <div class="actions">
-          <a class="button button-primary" href="#reserve" data-cta-id="enquiry-restaurant-table" data-cta-location="restaurant-hero">Enquire about a table</a>
-          <a class="button button-light" href="#menu"><?= $menuOwnerConfirmed ? 'View the menu' : 'Ask about the menu' ?></a>
+          <a class="button button-primary" href="#menu"><?= $menuOwnerConfirmed ? 'View menu' : 'Ask about the menu' ?></a>
+          <a class="button button-light" href="#reserve" data-cta-id="enquiry-restaurant-table" data-cta-location="restaurant-hero">Book a table</a>
         </div>
         <p class="restaurant-rooftop-link"><a href="roof.php">Explore rooftop dining</a> · <a href="<?= e($waLink) ?>" target="_blank" rel="noopener" data-cta-id="whatsapp-restaurant-hero" data-cta-location="restaurant-hero">WhatsApp</a></p>
       </div>
@@ -141,37 +142,22 @@ require __DIR__ . '/include/page-head.php';
       </div>
     </div>
 
-    <div class="site-shell restaurant-hours" aria-label="Dining information">
-      <div><span>Dinner hours · Last seating <?= e($lastSeatingLabel) ?></span><strong><?= e($dinnerHoursLabel) ?></strong></div>
-      <div><span>Menu</span><strong><a href="#menu"><?= $menuOwnerConfirmed ? 'View dishes and prices' : 'Ask about the menu' ?></a></strong></div>
-      <div><span>Table availability</span><strong>Confirm for your preferred date and time</strong></div>
-    </div>
   </section>
 
-<?php require __DIR__ . '/include/ui/dining-menu.php'; ?>
-
-<?php require __DIR__ . '/include/ui/dining-reservation.php'; ?>
-
-  <?php
-  $guestDecisionContext = 'dining';
-  $guestDecisionPrimaryHref = 'contact.php?topic=dining';
-  $guestDecisionPrimaryLabel = 'Ask about menu, hours or a table';
-  $guestDecisionSecondaryHref = $waLink;
-  $guestDecisionSecondaryLabel = 'WhatsApp the hotel';
-  $guestDecisionSecondaryExternal = true;
-  require __DIR__ . '/include/ui/guest-decision-panel.php';
-  unset($guestDecisionContext, $guestDecisionPrimaryHref, $guestDecisionPrimaryLabel, $guestDecisionSecondaryHref, $guestDecisionSecondaryLabel, $guestDecisionSecondaryExternal);
-  ?>
+  <div class="roof-dining" data-roof-dining data-default-panel="<?= $sent || $errors !== [] ? 'reserve' : 'menu' ?>">
+    <nav class="site-shell roof-dining-tabs" aria-label="Dining options">
+      <a id="restaurant-menu-tab" href="#menu">Menu</a>
+      <a id="restaurant-reserve-tab" href="#reserve">Book a Table</a>
+    </nav>
+    <?php require __DIR__ . '/include/ui/dining-menu.php'; ?>
+    <?php require __DIR__ . '/include/ui/dining-reservation.php'; ?>
+  </div>
 
   <section class="section restaurant-intro">
-    <div class="site-shell restaurant-intro-grid">
-      <div>
-        <p class="eyebrow">The kitchen</p>
-        <h2>Rajasthani favourites, served above the Golden City.</h2>
-      </div>
-      <p>Garh Jaisal's Kitchen is the rooftop restaurant at Garh Jaisal Haveli, inside Jaisalmer Fort. Come for the rooftop setting and ask about the food available when you visit. Current dishes, preparation details, dietary options and prices are confirmed directly with the hotel for your date.</p>
+    <div class="site-shell section-head">
+      <h2>On the rooftop</h2>
+      <a class="text-link" href="contact.php?topic=dining">Send a dining enquiry →</a>
     </div>
-
     <div class="site-shell restaurant-gallery-social">
       <div class="restaurant-gallery" aria-label="Restaurant and rooftop photo gallery">
         <?php
@@ -191,21 +177,6 @@ require __DIR__ . '/include/page-head.php';
         <p>See new restaurant photos and reels on the Garh Jaisal Haveli Instagram profile.</p>
         <a class="button button-primary" href="<?= e($instagramUrl) ?>" target="_blank" rel="noopener">Follow @garhjaisal <span aria-hidden="true">↗</span></a>
       </aside>
-    </div>
-  </section>
-
-  <section class="section restaurant-info-section">
-    <div class="site-shell restaurant-info-grid">
-      <div>
-        <p class="eyebrow">Good to know</p>
-        <h2>Before you dine.</h2>
-      </div>
-      <div class="restaurant-info-list">
-        <article><h3>Location</h3><p>Fort Kotari Para, inside Jaisalmer Fort.</p></article>
-        <article><h3>Dietary requests</h3><p>Ask the hotel about current vegetarian, vegan, Jain and allergy options.</p></article>
-        <article><h3>Visiting for dinner</h3><p>Contact us before coming to check table availability and restaurant access.</p></article>
-        <p class="restaurant-contact-help">Questions about current menu options or dietary requests? <a class="text-link" href="contact.php?topic=dining">Send a dining enquiry →</a></p>
-      </div>
     </div>
   </section>
 
@@ -278,6 +249,7 @@ require __DIR__ . '/include/ui/planning-path.php';
 </main>
 
 <?php include __DIR__ . '/include/footer-v2.php'; ?>
+<script src="<?= $htmlEscape($versionedAssetUrl('js/roof-dining.js')) ?>" defer></script>
 <script src="<?= $htmlEscape($versionedAssetUrl('js/restaurant.js')) ?>" defer></script>
 <script src="<?= $htmlEscape($versionedAssetUrl('js/garh-v2.js')) ?>"></script>
 <script src="<?= $htmlEscape($versionedAssetUrl('js/map-preview.js')) ?>" defer></script>

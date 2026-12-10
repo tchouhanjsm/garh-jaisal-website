@@ -2,7 +2,6 @@ const { test, expect } = require('@playwright/test');
 
 const routes = [
   { path: '/room.php', context: 'stay', topic: 'stay' },
-  { path: '/restaurant.php', context: 'dining', topic: 'dining' },
   { path: '/direction.php', context: 'arrival', topic: 'arrival' },
   { path: '/contact.php', context: 'contact', topic: null },
 ];

@@ -190,7 +190,7 @@ if (!is_string($component)) {
 
 $routeContracts = [
     'room.php' => ["$" . "guestDecisionContext = 'stay'", 'contact.php?topic=stay', 'Check live rates'],
-    'restaurant.php' => ["$" . "guestDecisionContext = 'dining'", 'guest-decision-panel.php'],
+    'restaurant.php' => ['href="#reserve"', 'href="contact.php?topic=dining"'],
     'direction.php' => ["$" . "guestDecisionContext = 'arrival'", 'guest-decision-panel.php'],
     'contact.php' => ["$" . "guestDecisionContext = 'contact'", 'id="contact-form"', "contactTopicKey === 'stay'"],
 ];

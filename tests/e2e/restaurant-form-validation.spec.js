@@ -74,7 +74,7 @@ test('restaurant form start and submit attempt events exclude personal fields an
   test.skip(testInfo.project.name !== 'desktop-1280', 'Restaurant form events run once on desktop-1280');
 
   await page.route('https://www.googletagmanager.com/**', route => route.abort());
-  await page.goto('/restaurant.php?utm_source=google&utm_medium=cpc&utm_campaign=restaurant_form&email=private%40example.com', {
+  await page.goto('/restaurant.php?utm_source=google&utm_medium=cpc&utm_campaign=restaurant_form&email=private%40example.com#reserve', {
     waitUntil: 'domcontentloaded'
   });
   const form = page.locator('#reserve form.restaurant-form');

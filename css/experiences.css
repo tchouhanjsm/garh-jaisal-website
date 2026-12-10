@@ -419,6 +419,77 @@
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
+
+.section.tour-comparison{
+  background:var(--surface);
+  scroll-margin-top:6rem;
+}
+
+.tour-comparison-group{
+  margin-top:clamp(1.55rem,4vw,3rem);
+  scroll-margin-top:6rem;
+}
+
+.tour-comparison-group .section-head{
+  margin-bottom:1rem;
+}
+
+.tour-comparison-group h2{
+  font-size:clamp(1.5rem,3vw,2.2rem);
+}
+
+.tour-comparison-card img,
+.experience-photo-gallery .photo-carousel-slide img{
+  height:auto;
+}
+
+.tour-comparison-card img{
+  aspect-ratio:1.85;
+}
+
+.tour-comparison-card > a > div{
+  padding:clamp(.9rem,2vw,1.25rem);
+}
+
+.tour-comparison-card h3{
+  font-size:clamp(1.35rem,2vw,1.8rem);
+}
+
+.tour-comparison-card .experience-card-facts{
+  display:block;
+  margin:0 0 .85rem;
+  border:0;
+  padding:0;
+}
+
+.tour-comparison-card .experience-card-fact{
+  display:grid;
+  grid-template-columns:4.3rem minmax(0,1fr);
+  gap:.65rem;
+  border-top:1px solid var(--line);
+  padding:.43rem 0;
+}
+
+.tour-comparison-card .experience-card-fact dt{
+  margin:0;
+}
+
+.tour-confirmation{
+  border-inline-start:3px solid var(--brown);
+  margin-top:1.25rem;
+  padding:1rem 1.15rem;
+}
+
+.tour-confirmation p{
+  margin:.3rem 0;
+}
+
+@media (max-width:600px){
+  .tour-comparison-card img{
+    aspect-ratio:2.2;
+  }
+}
+
 @media (max-width: 760px) {
   .experience-card-facts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1234,4 +1305,21 @@ main.thar-sunset-story--experience > .experience-hero-caption {
   .sample-route-days > li { grid-template-columns: minmax(0, 1fr); }
   .sample-route-days > li { gap: .25rem; }
   .sample-route-head .button { justify-self: start; }
+}
+
+.tour-comparison-links {
+  display: grid;
+  gap: .35rem;
+}
+
+.tour-enquiry-options summary {
+  cursor: pointer;
+  padding-block: .35rem;
+}
+
+.tour-enquiry-options ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: .4rem 1.5rem;
+  padding-inline-start: 1.15rem;
 }
