@@ -438,6 +438,11 @@
   font-size:clamp(1.5rem,3vw,2.2rem);
 }
 
+.tour-comparison-card img,
+.experience-photo-gallery .photo-carousel-slide img{
+  height:auto;
+}
+
 .tour-comparison-card img{
   aspect-ratio:1.85;
 }
