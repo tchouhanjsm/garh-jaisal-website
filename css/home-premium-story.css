@@ -197,3 +197,13 @@ main.thar-sunset-story--home .home-journey-links {
 @media (max-width: 760px) {
   main.thar-sunset-story--home .home-experience-pair { grid-template-columns: 1fr; }
 }
+main.thar-sunset-story--home .hero-content > p.home-guest-reviews:not(.eyebrow) {
+  margin: .35rem 0 0;
+  font-size: .82rem;
+}
+
+.home-guest-reviews a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}

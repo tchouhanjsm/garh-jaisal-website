@@ -33,12 +33,14 @@
     return option ? option.textContent.trim() : 'Not specified';
   };
   const buildMessage = () => {
+    const quoteBasis = 'Please say whether the quote is per person or for the group.';
     if (isRajasthan) {
       return [
         'Hello, I would like to enquire about a Rajasthan tour.',
         ...rajasthanFields.map(([id, label]) => label + ': ' + (valueOf(id) || 'Not specified')),
         '',
         'Please confirm a feasible route and duration, pickup and drop-off arrangements, availability, everything the quote includes or excludes, and the total price.',
+        quoteBasis,
         'I understand this is an enquiry only and does not reserve a tour.'
       ].join('\n');
     }
@@ -56,6 +58,7 @@
       'Preferred pace or other requests: ' + (valueOf('custom-preferences') || 'None added'),
       '',
       'Please confirm which route or stops can be arranged for my date, including current visitor access and rules, guide and transport availability, timings, applicable fees and the total price.',
+      quoteBasis,
       'I understand this is an enquiry only, not a booking. Nothing is reserved until the hotel confirms.'
     ].join('\n');
   };

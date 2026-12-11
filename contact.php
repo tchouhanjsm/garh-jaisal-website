@@ -180,8 +180,9 @@ if ($contactExperience !== null) {
 
 $prefilledMessage = '';
 if ($contactExperience !== null) {
-    $prefilledMessage = 'Hello, I would like to enquire about ' . $contactExperience['h1']
-        . '. Please confirm the current price, availability, timings, arrangements and exact inclusions for my travel date.';
+    $prefilledMessage = 'Hello, I would like a quote for ' . $contactExperience['h1']
+        . '. Travel date: [add date]. Travellers: [add number]. Please confirm availability, timings, pickup and exact inclusions. '
+        . 'Please say whether the price is per person or for the group.';
 } elseif ($contactRooms !== []) {
     $prefilledMessage = 'Hello, I would like to enquire about these rooms: ' . implode(', ', $contactRoomNames)
         . '. Please confirm the current availability, rate and room-specific facilities for my travel dates.';
@@ -360,7 +361,7 @@ require __DIR__ . '/include/page-head.php';
         <form class="contact-form" id="contact-form" action="mail.php" method="post">
           <h2>Send an enquiry</h2>
           <?php if ($contactExperience !== null): ?>
-            <p class="contact-experience-context" data-experience-slug="<?= htmlspecialchars((string) $contactExperience['slug'], ENT_QUOTES, 'UTF-8') ?>">Experience enquiry: <strong><?= htmlspecialchars($contactExperience['h1'], ENT_QUOTES, 'UTF-8') ?></strong>. Review the draft message below and add your travel date or any specific questions.</p>
+            <p class="contact-experience-context" data-experience-slug="<?= htmlspecialchars((string) $contactExperience['slug'], ENT_QUOTES, 'UTF-8') ?>">Quote request for <strong><?= htmlspecialchars($contactExperience['h1'], ENT_QUOTES, 'UTF-8') ?></strong>. Add your travel date and group size. We’ll confirm whether the price is per person or for the group.</p>
           <?php elseif ($contactRooms !== []): ?>
             <p class="contact-rooms-context" data-room-slugs="<?= htmlspecialchars(implode(',', $contactRoomSlugs), ENT_QUOTES, 'UTF-8') ?>">Room shortlist enquiry: <strong><?= htmlspecialchars(implode(', ', $contactRoomNames), ENT_QUOTES, 'UTF-8') ?></strong>. Review the draft message below and add your travel dates or any specific questions. The hotel will confirm current availability and rates.</p>
           <?php elseif ($contactTrip !== []): ?>

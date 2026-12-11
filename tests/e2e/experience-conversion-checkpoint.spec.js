@@ -28,7 +28,7 @@ test('live experience pages show a contextual checkpoint after the itinerary and
           .toHaveAttribute('href', '#desert-options');
         await expect(heroActions.getByRole('link', { name: 'Compare safari options' }))
           .toBeVisible();
-        await expect(heroActions.getByRole('link', { name: 'Check dates & prices' }))
+        await expect(heroActions.getByRole('link', { name: 'Request a safari quote' }))
           .toHaveAttribute('href', 'contact.php?topic=desert-safari');
       } else {
         await expect(page.getByRole('link', { name: 'Plan my guided tour' }), route.path + ': city-tour hub keeps a contextual enquiry')
@@ -56,6 +56,7 @@ test('live experience pages show a contextual checkpoint after the itinerary and
 
     const contact = checkpoint.locator('a.experience-conversion-contact');
     await expect(contact).toBeVisible();
+    await expect(page.locator('.experience-enquiry-note')).toContainText('whether the quote is per person or for the group');
     const href = await contact.getAttribute('href');
     expect(href).toBeTruthy();
     await expect(page.locator('.experience-hero-actions a.button-primary'), route.path + ': hero and post-detail enquiry destinations match')
@@ -70,7 +71,10 @@ test('live experience pages show a contextual checkpoint after the itinerary and
       expect(destination.searchParams.get('text')).toContain(route.title);
       expect(destination.searchParams.get('text')).toContain('current price');
       expect(destination.searchParams.get('text')).toContain('guide availability');
+      expect(destination.searchParams.get('text')).toContain('Travellers: [add number]');
+      expect(destination.searchParams.get('text')).toContain('per person or for the group');
     } else {
+      await expect(contact).toHaveText('Request a quote');
       expect(destination.pathname).toBe('/contact.php');
       if (route.kind === 'experience') {
         expect(destination.searchParams.get('experience')).toBe(route.slug);

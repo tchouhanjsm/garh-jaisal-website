@@ -94,7 +94,7 @@ require __DIR__ . '/include/page-head.php';
       <p>Watch the sun set over the dunes, or stay the night under the stars or in a Swiss tent.</p>
       <div class="actions experience-hero-actions">
         <a class="button button-primary" href="#desert-options">Compare safari options</a>
-        <a class="button button-light" href="contact.php?topic=desert-safari">Check dates &amp; prices</a>
+        <a class="button button-light" href="contact.php?topic=desert-safari">Request a safari quote</a>
       </div>
     </div>
   </section>
@@ -127,7 +127,7 @@ require __DIR__ . '/include/page-head.php';
       </details>
       <aside class="tour-confirmation conversion-checklist" aria-labelledby="desert-checklist-title">
         <h3 id="desert-checklist-title">Before you book</h3>
-        <p>Share your date and preferred safari so we can confirm the price, pickup, departure and return times, route and exact inclusions.</p>
+        <p>Share your date, group size and preferred safari. We’ll confirm pickup, timing, inclusions and whether the quote is per person or for the group.</p>
         <a class="text-link" href="contact.php?topic=desert-safari">Confirm my safari details →</a>
       </aside>
     </div>

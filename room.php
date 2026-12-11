@@ -35,7 +35,7 @@ $faqItems = [
     ['question' => "Where is Garh Jaisal Haveli?", 'answer' => "Garh Jaisal Haveli is inside Jaisalmer Fort. Vehicles cannot enter the fort lanes, so plan for a final walk from Fort Parking."],
     ['question' => "How do I check current room rates and availability?", 'answer' => "Review the published seasonal rates on this page and use Check availability for your travel dates."],
     ['question' => "Are all rooms on the same floor?", 'answer' => "No. The rooms are located on the ground and first floors of the haveli."],
-    ['question' => "What bed and occupancy do Heritage Rooms offer?", 'answer' => "The standard setup is one king-size bed for up to {$heritageRoom['max_guests']} guests. Contact us to confirm arrangements for an extra bed in a tagged room."],
+    ['question' => "What bed and occupancy do Heritage Rooms offer?", 'answer' => "Heritage Rooms have a king-size bed and a maximum of {$heritageRoom['max_guests']} guests in total, including children. Ask about a separate bed for one of those guests in a tagged room."],
     ['question' => "Where can I find arrival instructions?", 'answer' => "The Directions page explains how to reach the fort and the final walk to the haveli."],
 ];
 require_once __DIR__ . '/include/image-metadata.php';
@@ -103,6 +103,8 @@ require __DIR__ . '/include/page-head.php';
         </div>
         <p class="rooms-hero-note">Inside Jaisalmer Fort · Ground and first-floor rooms</p>
         <p class="rooms-hero-guide">
+          <a href="<?= htmlspecialchars($siteConfig['hotel_tripadvisor_url'], ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener">Read guest reviews on Tripadvisor <span aria-hidden="true">↗</span></a>
+          <span aria-hidden="true"> · </span>
           <a href="book-rooms-in-jaisalmer.php">How direct booking works <span aria-hidden="true">→</span></a>
           <span aria-hidden="true"> · </span>
           <a href="booking-policy.php#cancellation-policy">Cancellation policy</a>
@@ -163,7 +165,7 @@ require __DIR__ . '/include/page-head.php';
       <div class="room-rate-extra">
         <div>
           <h3>Extra-bed charges (CPAI)</h3>
-          <p>Per bed, per night. Look for the <strong>Extra bed on request</strong> tag and ask us to confirm availability. The room limit is <?= (int) $heritageRoom['max_guests'] ?> guests.</p>
+          <p>Per bed, per night. For separate sleeping arrangements, request an extra bed in a room with the <strong>Extra bed on request</strong> tag. The limit is <?= (int) $heritageRoom['max_guests'] ?> guests in total, including children.</p>
         </div>
         <dl class="room-rate-lines">
           <div>

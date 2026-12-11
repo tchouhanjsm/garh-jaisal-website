@@ -27,7 +27,7 @@ return [
     ],
     'visit-planning' => [
         'label' => 'Jaisalmer visit planning',
-        'message' => 'Hello, I am planning a visit to Jaisalmer. My travel dates or month are: [add dates]. Planned trip length: [add number of days]. Please share general seasonal considerations and confirm current room, guide and desert options, prices and availability for those dates.',
+        'message' => 'Hello, I am planning a visit to Jaisalmer. Dates or month: [add dates]. Trip length: [add days]. Travellers: [add number]. Tours of interest: [add names]. Please share seasonal considerations and available options. For any tour quote, please confirm whether the price is per person or for the group.',
     ],
     'travel-trade' => [
         'label' => 'Travel trade enquiry',
@@ -35,7 +35,7 @@ return [
     ],
     'rajasthan-tours' => [
         'label' => 'Rajasthan tour enquiry',
-        'message' => 'Hello, I would like to enquire about a Rajasthan tour. Travel dates and duration: [add dates and number of days]. Preferred route or stops: [add places]. Pickup and drop-off: [add locations]. Travellers: [add number]. Requested inclusions and budget: [add details]. Please confirm a feasible route, availability, what is included and excluded, and the total price. I understand this enquiry does not reserve a tour.',
+        'message' => 'Hello, I would like to enquire about a Rajasthan tour. Travel dates and duration: [add dates and number of days]. Preferred route or stops: [add places]. Pickup and drop-off: [add locations]. Travellers: [add number]. Requested inclusions and budget: [add details]. Please confirm the route, availability, inclusions and total price, and say whether the quote is per person or for the group. I understand this enquiry does not reserve a tour.',
     ],
     'city-tour' => [
         'label' => 'Jaisalmer city tour and car arrangements',
@@ -43,7 +43,7 @@ return [
     ],
     'custom-itinerary' => [
         'label' => 'Custom Jaisalmer itinerary enquiry',
-        'message' => 'Hello, I would like to enquire about a custom Jaisalmer itinerary. My travel date or period is: [add date]. Time available: [add time]. Group size: [add number]. Places or interests: [describe your route]. Please confirm route feasibility, current visitor access and rules, transport and guide availability, timings, applicable fees and the final price. I understand this is an enquiry, not a booking.',
+        'message' => 'Hello, I would like to enquire about a custom Jaisalmer itinerary. Travel date: [add date]. Time available: [add time]. Group size: [add number]. Places or interests: [describe your route]. Please confirm route, visitor access, transport, guide, timings, fees and the total, including whether pricing is per person or for the group.',
     ],
     'desert-packing' => [
         'label' => 'Desert safari preparation',
@@ -55,7 +55,7 @@ return [
     ],
     'desert-safari' => [
         'label' => 'Jaisalmer desert safari',
-        'message' => 'Hello, I would like to enquire about a Jaisalmer desert experience. My travel date is: [add date]. Number of guests: [add number]. Preferred style: sunset return or overnight. Please confirm current options, timings, transport, inclusions, prices and availability for my date.',
+        'message' => 'Hello, I would like a Jaisalmer desert safari quote. Travel date: [add date]. Travellers: [add number]. Preferred safari: [add name]. Please confirm availability, timings, transport and inclusions, and say whether the price is per person or for the group.',
     ],
     'two-day-itinerary' => [
         'label' => 'Two-day Jaisalmer itinerary',
@@ -91,6 +91,6 @@ return [
     ],
     'longewala-history' => [
         'label' => 'Longewala War Memorial itinerary idea',
-        'message' => 'Hello, I would like to ask whether a day excursion to Longewala War Memorial can be arranged. Please confirm current visitor requirements, route feasibility, total travel time, transport, operating days, applicable fees and current price for my travel date.',
+        'message' => 'Hello, I would like a quote for a day excursion to Longewala War Memorial. Travel date: [add date]. Travellers: [add number]. Please confirm visitor requirements, route, travel time, transport, operating days and fees, and say whether the price is per person or for the group.',
     ],
 ];

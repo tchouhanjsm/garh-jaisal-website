@@ -17,7 +17,7 @@ if (
       <div class="experience-conversion-checkpoint-copy">
         <p class="eyebrow">Your next step</p>
         <h2 id="experience-conversion-checkpoint-title">Ready to plan this experience?</h2>
-        <p>Ask us to confirm current availability, route, timings and exact inclusions for your travel date. An enquiry is not a confirmed booking.</p>
+        <p>Tell us your travel date and group size. We’ll confirm pickup, timings and the total before you decide.</p>
       </div>
       <div class="actions experience-conversion-checkpoint-actions">
         <a class="button button-primary experience-conversion-contact" href="<?= htmlspecialchars($experienceContactUrl, ENT_QUOTES, 'UTF-8') ?>" <?= !empty($isWhatsAppCityTour) ? 'target="_blank" rel="noopener"' : '' ?>><?= htmlspecialchars($experienceContactLabel, ENT_QUOTES, 'UTF-8') ?></a>

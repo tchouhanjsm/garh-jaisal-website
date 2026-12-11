@@ -27,8 +27,8 @@ $faqItems = [
     ['question' => "Can I check the menu before visiting?", 'answer' => $menuOwnerConfirmed
         ? "See the Menu tab and confirm current dishes and prices with the hotel."
         : "Use the Menu tab to ask the hotel about current dishes, prices and dietary options."],
-    ['question' => "How do I check table availability?", 'answer' => "Dinner is served {$dinnerHoursLabel}, with last seating at {$lastSeatingLabel}. Use the Book a Table tab to send a request. The hotel must confirm availability. For same-day enquiries, call or WhatsApp the hotel."],
-    ['question' => "Can I request a candlelight dinner inside Jaisalmer Fort?", 'answer' => "Yes. Use the Book a Table tab to ask Garh Jaisal’s Kitchen about a rooftop candlelight dinner. The hotel will confirm availability and dinner details for your date."],
+    ['question' => "How do I check table availability?", 'answer' => "Dinner is served {$dinnerHoursLabel}, with last seating at {$lastSeatingLabel}. Use the Request a table tab to send a request. The hotel must confirm availability. For same-day enquiries, call or WhatsApp the hotel."],
+    ['question' => "Can I request a candlelight dinner inside Jaisalmer Fort?", 'answer' => "Yes. Use the Request a table tab to ask Garh Jaisal’s Kitchen about a rooftop candlelight dinner. The hotel will confirm availability and dinner details for your date."],
 ];
 $page = [
     'title' => "Candlelight Rooftop Dining | Jaisalmer Fort",
@@ -80,8 +80,9 @@ require __DIR__ . '/include/page-head.php';
         <p class="restaurant-hours">Dinner <?= e($dinnerHoursLabel) ?> · Last seating <?= e($lastSeatingLabel) ?></p>
         <div class="actions">
           <a class="button button-primary" href="#menu"><?= $menuOwnerConfirmed ? 'View menu' : 'Ask about the menu' ?></a>
-          <a class="button button-light" href="#reserve" data-cta-id="enquiry-rooftop-table" data-cta-location="rooftop-dining-hero">Book a table</a>
+          <a class="button button-light" href="#reserve" data-cta-id="enquiry-rooftop-table" data-cta-location="rooftop-dining-hero">Request a table</a>
         </div>
+        <p class="restaurant-rooftop-link">The hotel will confirm availability before reserving your table.</p>
       </div>
       <div class="restaurant-hero-media">
         <img src="img/roofslide.webp" <?= gj_image_dimension_attributes('img/roofslide.webp', '(max-width: 760px) 100vw, 45vw') ?> alt="Candlelit rooftop terrace above Jaisalmer at dusk" fetchpriority="high" loading="eager" decoding="async">
@@ -92,7 +93,7 @@ require __DIR__ . '/include/page-head.php';
   <div class="roof-dining" data-roof-dining data-default-panel="<?= $sent || $errors !== [] ? 'reserve' : 'menu' ?>">
     <nav class="site-shell roof-dining-tabs" aria-label="Rooftop dining options">
       <a id="roof-menu-tab" href="#menu">Menu</a>
-      <a id="roof-reserve-tab" href="#reserve">Book a Table</a>
+      <a id="roof-reserve-tab" href="#reserve">Request a table</a>
     </nav>
     <?php require __DIR__ . '/include/ui/dining-menu.php'; ?>
     <?php require __DIR__ . '/include/ui/dining-reservation.php'; ?>

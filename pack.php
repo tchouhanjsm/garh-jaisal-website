@@ -8,7 +8,7 @@ $canonical = $siteUrl . '/pack.php';
 $tanotWhatsAppUrl = rtrim((string) $siteConfig['whatsapp_url'], '/') . '?text=' . rawurlencode(
     'Hello, I would like to ask about a trip from Jaisalmer to Tanot Mata Temple. '
     . 'Travel date: [date]. Travellers: [number]. Pickup: [location]. '
-    . 'Please confirm availability, current visitor access, pickup and the total quote.'
+    . 'Please confirm availability, visitor access, pickup and whether the quote is per person or for the group.'
 );
 $visibleExperiences = array_filter($experiences, static function ($item) {
     return ($item['status'] ?? 'live') === 'live' && ($item['duration_type'] ?? '') !== 'hub';
@@ -261,9 +261,9 @@ require __DIR__ . '/include/page-head.php';
       <div class="packages-cta-inner">
         <p class="eyebrow">Need help choosing?</p>
         <h2>Tell us how much time you have in Jaisalmer.</h2>
-        <p>We can help you compare the desert and city experiences available for your dates.</p>
+        <p>Tell us your dates, group size and preferred tour. We’ll confirm what is available and whether the quote is per person or for the group.</p>
         <nav class="actions" aria-label="Related planning pages">
-          <a class="button button-primary" href="contact.php?topic=visit-planning">Ask about your dates</a>
+          <a class="button button-primary" href="contact.php?topic=visit-planning">Request a tour quote</a>
           <a class="button button-secondary" href="custom-itinerary.php?mode=rajasthan">Request a Rajasthan itinerary</a>
           <a class="button button-secondary" href="direction.php">Plan your arrival</a>
         </nav>

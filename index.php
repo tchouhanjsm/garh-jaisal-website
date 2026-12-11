@@ -100,13 +100,16 @@ require __DIR__ . '/include/page-head.php';
         rel="noopener"
         data-cta-id="booking-home-hero"
         data-cta-location="home-hero">
-        Check rooms &amp; rates
+        Check availability
       </a>
 
-      <a class="button button-light home-rooms-link" href="room.php">
-        Explore the rooms
+      <a class="button button-light home-rooms-link" href="room.php#room-rates">
+        View room rates
       </a>
     </div>
+    <p class="home-guest-reviews">
+      <a href="<?= htmlspecialchars($siteConfig['hotel_tripadvisor_url'], ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener">Read guest reviews on Tripadvisor <span aria-hidden="true">↗</span></a>
+    </p>
 
     <?php
     $atAGlance = [
@@ -218,7 +221,7 @@ require __DIR__ . '/include/page-head.php';
     <p id="planning-confidence">Vehicles stop at Fort Parking. From there, it is a steep uphill walk on uneven cobbles, with no stairs on this approach.</p>
     <div class="actions">
       <a class="button button-primary" href="<?= htmlspecialchars($bookingUrl, ENT_QUOTES, 'UTF-8') ?>"
-         target="_blank" rel="noopener" data-cta-id="booking-home-final" data-cta-location="home-final-cta">Check dates &amp; rates</a>
+         target="_blank" rel="noopener" data-cta-id="booking-home-final" data-cta-location="home-final-cta">Check availability</a>
       <a class="button final-contact-button" href="direction.php">View directions</a>
     </div>
     <a class="text-link final-cta-guide-link" href="book-rooms-in-jaisalmer.php">Read our direct booking guide →</a>

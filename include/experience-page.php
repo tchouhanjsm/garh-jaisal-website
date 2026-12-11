@@ -91,20 +91,16 @@ $experienceGalleryIntro = (string) ($experience['gallery_intro'] ?? $experienceP
 $enquiryOnly = !empty($experience['enquiry_only']);
 $sampleRoutes = $experience['sample_routes'] ?? [];
 $experienceContactUrl = 'contact.php';
-$experienceContactLabel = 'Ask about availability';
-$experienceBottomContactLabel = 'Contact us';
+$experienceContactLabel = 'Request a quote';
 $isWhatsAppCityTour = in_array($experience['slug'] ?? '', ['half-day-jaisalmer-tour', 'full-day-jaisalmer-tour'], true);
 if ($enquiryOnly) {
     $experienceContactUrl = (string) $experience['planning_url'];
-    $experienceContactLabel = 'Plan your enquiry';
-    $experienceBottomContactLabel = 'Plan your enquiry';
 } elseif ($isWhatsAppCityTour) {
     $message = 'Hello, I would like to enquire about the ' . $experience['h1'] . '. '
-        . 'Travel date: [add date]. Preferred guide language: [add language]. '
-        . 'Please confirm the current price, route, guide availability, start time and any applicable entry fees.';
+        . 'Travel date: [add date]. Travellers: [add number]. Preferred guide language: [add language]. '
+        . 'Please confirm the current price and whether it is per person or for the group, as well as the route, guide availability, start time and any entry fees.';
     $experienceContactUrl = rtrim($siteConfig['whatsapp_url'], '/') . '?text=' . rawurlencode($message);
     $experienceContactLabel = 'Ask on WhatsApp';
-    $experienceBottomContactLabel = 'Ask on WhatsApp';
 } elseif ($isIndexableExperience && ($experience['duration_type'] ?? 'hub') !== 'hub' && !empty($experience['slug'])) {
     $experienceContactUrl .= '?experience=' . rawurlencode((string) $experience['slug']);
 }
@@ -201,7 +197,7 @@ require __DIR__ . '/page-head.php';
       <div class="actions experience-hero-actions">
         <a class="button button-primary" href="<?= htmlspecialchars($experienceContactUrl, ENT_QUOTES, 'UTF-8') ?>" data-cta-id="enquiry-experience-hero" data-cta-location="experience-hero" <?= $isWhatsAppCityTour ? 'target="_blank" rel="noopener"' : '' ?>><?= htmlspecialchars($experienceContactLabel, ENT_QUOTES, 'UTF-8') ?></a>
       </div>
-      <p class="conversion-note experience-enquiry-note">An enquiry is not a confirmed booking. We will confirm current availability, route, timings and inclusions for your date before you decide.</p>
+      <p class="conversion-note experience-enquiry-note">Share your dates and group size. We’ll confirm availability, inclusions and whether the quote is per person or for the group. An enquiry is not a confirmed booking.</p>
     </div>
   </section>
 
@@ -437,7 +433,7 @@ require __DIR__ . '/page-head.php';
       <h2>Build the day around what you want to discover.</h2>
       <p>Share your dates, group size and interests for a tailored quote.</p>
       <div class="actions">
-        <a class="button button-primary" href="<?= htmlspecialchars($experienceContactUrl, ENT_QUOTES, 'UTF-8') ?>" data-cta-id="enquiry-experience-bottom" data-cta-location="experience-detail-checkpoint" <?= $isWhatsAppCityTour ? 'target="_blank" rel="noopener"' : '' ?>><?= htmlspecialchars($experienceBottomContactLabel, ENT_QUOTES, 'UTF-8') ?></a>
+        <a class="button button-primary" href="<?= htmlspecialchars($experienceContactUrl, ENT_QUOTES, 'UTF-8') ?>" data-cta-id="enquiry-experience-bottom" data-cta-location="experience-detail-checkpoint" <?= $isWhatsAppCityTour ? 'target="_blank" rel="noopener"' : '' ?>><?= htmlspecialchars($experienceContactLabel, ENT_QUOTES, 'UTF-8') ?></a>
         <a class="button button-secondary" href="room.php">View rooms</a>
       </div>
     </div>

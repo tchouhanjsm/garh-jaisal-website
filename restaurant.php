@@ -127,8 +127,9 @@ require __DIR__ . '/include/page-head.php';
         <p class="restaurant-hours">Dinner <?= e($dinnerHoursLabel) ?> · Last seating <?= e($lastSeatingLabel) ?></p>
         <div class="actions">
           <a class="button button-primary" href="#menu"><?= $menuOwnerConfirmed ? 'View menu' : 'Ask about the menu' ?></a>
-          <a class="button button-light" href="#reserve" data-cta-id="enquiry-restaurant-table" data-cta-location="restaurant-hero">Book a table</a>
+          <a class="button button-light" href="#reserve" data-cta-id="enquiry-restaurant-table" data-cta-location="restaurant-hero">Request a table</a>
         </div>
+        <p class="restaurant-rooftop-link">The hotel will confirm availability before reserving your table.</p>
         <p class="restaurant-rooftop-link"><a href="roof.php">Explore rooftop dining</a> · <a href="<?= e($waLink) ?>" target="_blank" rel="noopener" data-cta-id="whatsapp-restaurant-hero" data-cta-location="restaurant-hero">WhatsApp</a></p>
       </div>
 
@@ -147,7 +148,7 @@ require __DIR__ . '/include/page-head.php';
   <div class="roof-dining" data-roof-dining data-default-panel="<?= $sent || $errors !== [] ? 'reserve' : 'menu' ?>">
     <nav class="site-shell roof-dining-tabs" aria-label="Dining options">
       <a id="restaurant-menu-tab" href="#menu">Menu</a>
-      <a id="restaurant-reserve-tab" href="#reserve">Book a Table</a>
+      <a id="restaurant-reserve-tab" href="#reserve">Request a table</a>
     </nav>
     <?php require __DIR__ . '/include/ui/dining-menu.php'; ?>
     <?php require __DIR__ . '/include/ui/dining-reservation.php'; ?>

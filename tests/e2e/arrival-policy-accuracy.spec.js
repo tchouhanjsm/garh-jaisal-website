@@ -122,7 +122,7 @@ test('rooftop dining copy does not imply unconfirmed sunrise or all-day meal ser
   await expect(rooftop.locator('.restaurant-hours')).toContainText('5:00 PM–10:30 PM');
   await expect(rooftop.locator('.restaurant-hours')).toContainText('Last seating 10:00 PM');
   await expect(rooftop.getByRole('link', { name: /^(?:View menu|Ask about the menu)$/ })).toHaveAttribute('href', '#menu');
-  const rooftopEnquiry = rooftop.locator('.restaurant-hero-copy').getByRole('link', { name: 'Book a table', exact: true });
+  const rooftopEnquiry = rooftop.locator('.restaurant-hero-copy').getByRole('link', { name: 'Request a table', exact: true });
   await expect(rooftopEnquiry).toHaveAttribute('href', '#reserve');
   await expect(rooftopEnquiry).toHaveAttribute('data-cta-id', 'enquiry-rooftop-table');
 });

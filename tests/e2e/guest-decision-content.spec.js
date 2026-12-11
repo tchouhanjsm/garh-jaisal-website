@@ -43,7 +43,7 @@ test('the homepage arrival summary connects guests to directions and rates', asy
   const arrival = page.locator('#arrival-guide');
   await expect(arrival).toContainText('Fort Parking');
   await expect(arrival.getByRole('link', { name: 'View directions' })).toHaveAttribute('href', 'direction.php');
-  await expect(arrival.getByRole('link', { name: 'Check dates & rates' }))
+  await expect(arrival.getByRole('link', { name: 'Check availability' }))
     .toHaveAttribute('href', /^https:\/\/asiatech\.in\/booking_engine\/index3\?token=/);
 });
 

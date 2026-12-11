@@ -4,8 +4,9 @@ $siteConfig = require __DIR__ . '/include/site-config.php';
 $whatsappUrl = rtrim($siteConfig['whatsapp_url'], '/');
 $walkWhatsAppUrl = $whatsappUrl . '?text=' . rawurlencode(
     'Hello, I would like to enquire about the guided walk inside Jaisalmer Fort, including the Jain temples, Palace Museum and heritage street walk. '
-    . 'Preferred date: [add date]. Preferred guide language: [add language]. '
-    . 'Please confirm the meeting point, expected duration, route, access rules, guide availability, current price and any entry fees.'
+    . 'Preferred date: [add date]. Travellers: [add number]. Preferred guide language: [add language]. '
+    . 'Please confirm the meeting point, duration, route, access, guide availability, current price and entry fees. '
+    . 'Is the quote per person or for the group?'
 );
 ?>
 <!doctype html>
@@ -138,7 +139,7 @@ require __DIR__ . '/include/page-head.php';
     <div class="site-shell tour-enquiry-panel-inner">
       <p class="eyebrow">Confirm before you go</p>
       <h2>Plan your Fort walk with the details confirmed.</h2>
-      <p>Send your date and preferred guide language. Ask us to confirm the meeting point, duration, route, access, current price and any entry fees.</p>
+      <p>Send your date, group size and guide language. We’ll confirm the route, any entry fees and whether the quote is per person or for the group.</p>
       <div class="actions">
         <a class="button button-primary" href="<?= htmlspecialchars($walkWhatsAppUrl, ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener">Enquire on WhatsApp</a>
         <a class="button button-secondary" href="direction.php">Plan your arrival</a>
