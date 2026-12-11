@@ -23,6 +23,9 @@ $journeyIdeas = [
 foreach (require __DIR__ . '/include/tour-enquiry-ideas.php' as $slug => $idea) {
     $journeyIdeas[$slug] = $idea['title'] . ': ' . $idea['prompt'];
 }
+foreach (require __DIR__ . '/include/stay-safari-packages.php' as $slug => $package) {
+    $journeyIdeas[$slug] = $package['title'] . ' (' . $package['duration'] . '): ' . $package['nights'] . '. Please quote the stay and desert experience together.';
+}
 $rajasthanIdeas = ['western-rajasthan' => 'Rajasthan Heritage Journey: Jaisalmer, Jodhpur and Bikaner, or suggest another multi-city route.'];
 $ideaKey = is_string($_GET['idea'] ?? null) ? $_GET['idea'] : '';
 $selectedIdea = ($isRajasthan ? $rajasthanIdeas : $journeyIdeas)[$ideaKey] ?? '';

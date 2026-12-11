@@ -18,10 +18,8 @@ const whatsappCases = [
   { route: '/cultural-safari.php', whatsapp: 'the cultural desert safari' },
   { route: '/sleep-under-the-stars.php', whatsapp: 'the sleep under the stars desert stay' },
   { route: '/swiss-tent-safari.php', whatsapp: 'the swiss tent safari' },
-  { route: '/guided-jaisalmer-tour.php', whatsapp: 'a guided jaisalmer tour' },
+  { route: '/guided-jaisalmer-tour.php', whatsapp: 'the free guided walk' },
   { route: '/city-tour.php', whatsapp: 'the guided fort walk' },
-  { route: '/half-day-jaisalmer-tour.php', whatsapp: 'a half-day jaisalmer tour' },
-  { route: '/full-day-jaisalmer-tour.php', whatsapp: 'a full-day jaisalmer tour' },
 ];
 
 test('editorial guides pass reader intent into the contact form without auto-confirmation', async ({ page }, testInfo) => {

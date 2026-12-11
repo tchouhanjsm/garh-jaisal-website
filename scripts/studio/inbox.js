@@ -112,7 +112,7 @@ function buildRecord(type, slug, brief, placed, warnings) {
       timeline_label: 'Typical sequence', timeline_note: 'Exact timing and arrangements should be confirmed directly with the hotel for your travel date.', timeline,
       included: brief.lists.included || [], not_included: brief.lists.not_included || [], best_for: brief['best for'] || '',
       before_book: 'Ask the hotel to confirm the current price, availability, pickup arrangements, timing and exact inclusions before booking.', faq,
-      related: category === 'city' ? ['half-day-jaisalmer-tour', 'full-day-jaisalmer-tour'] : ['sleep-under-the-stars', 'swiss-tent-safari'], date_modified: date, facts_confirmed: confirmed,
+      related: category === 'city' ? ['guided-jaisalmer-tour', 'city-tour'] : ['sleep-under-the-stars', 'swiss-tent-safari'], date_modified: date, facts_confirmed: confirmed,
     };
     if (confirmed) rec.last_verified = (brief['facts confirmed by'].match(/\d{4}-\d{2}-\d{2}/) || [date])[0];
     return rec;

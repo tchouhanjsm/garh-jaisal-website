@@ -37,7 +37,6 @@ const IMAGE_ROUTE_SMOKE = [
   '/roof.php',
   '/direction.php',
   '/guided-jaisalmer-tour.php',
-  '/full-day-jaisalmer-tour.php',
   '/jaisalmer-fort-guide.php',
 ];
 

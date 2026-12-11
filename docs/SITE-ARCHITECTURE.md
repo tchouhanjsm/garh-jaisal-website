@@ -57,10 +57,9 @@ PACKAGES ▾  pack.php 🔧  (hub: choose by Desert Tours or Car & City Tours)
   │    ├─ Desert camping ......................... camping.php 🔧 (orphan today; link it, or merge it)
   │    └─ Explore the desert ..................... explore-the-desert.php 🔧 (near-duplicate, see 5)
   └─ CAR & CITY TOURS ....... car-tours.php 🆕  (hub)
-       ├─ Jaisalmer city tours .... guided-jaisalmer-tour.php ✅ (sub-hub)
-       │     ├─ Half-day tour ........ half-day-jaisalmer-tour.php ✅
-       │     ├─ Full-day tour ........ full-day-jaisalmer-tour.php ✅
-       │     └─ Fort walk ............ city-tour.php 🔧 (orphan today; link it)
+       ├─ Free daily guided walk ... guided-jaisalmer-tour.php ✅
+       │     └─ Former half-day and full-day URLs permanently redirect here.
+       ├─ Private Fort walk enquiry ... city-tour.php ✅
        ├─ Longewala tour ........... longewala-tour.php 🆕 (needs owner facts)
        ├─ Rajasthan tours .......... rajasthan-tours.php 🆕 (one page first; split by route later)
        └─ Car for arrival or a desert day ... car-rental.php 🔧 (orphan today; link it)

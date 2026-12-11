@@ -20,7 +20,7 @@ const TABLET_ROUTES = new Set([
   // Representative details cover the new in-page section navigation at tablet width.
   '/sunset-camel-safari.php',
   '/sleep-under-the-stars.php',
-  '/full-day-jaisalmer-tour.php',
+  '/cultural-safari.php',
 ]);
 
 function routeSlug(route) {

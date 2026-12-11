@@ -211,12 +211,12 @@ require __DIR__ . '/include/page-head.php';
         <article class="article-next-card">
           <h3>Staying connected</h3>
           <p>Compare roaming, a physical SIM and eSIM for your trip. Check your exact device and ask the carrier about unlocking, activation, documents and coverage before buying.</p>
-          <p><a href="https://support.apple.com/en-in/118227">Apple’s travel eSIM guide</a> · <a href="https://support.apple.com/en-in/101569">iPhone carrier support in India</a></p>
+          <p><a href="india-esim-guide.php">Read the India eSIM guide →</a></p>
         </article>
         <article class="article-next-card">
           <h3>Rajasthan and the Golden Triangle</h3>
           <p>Compare Delhi, Agra and Jaipur with a longer Rajasthan trip. Plan time for each city and verify current opening days and travel connections.</p>
-          <p><a href="https://www.prod.incredibleindia.gov.in/content/incredible-india-v2/en/itineraries/pan-india/traversing-the-golden-triangle.html">Incredible India city ideas</a> · <a href="https://www.tourism.rajasthan.gov.in/suggested-itineraries.html">Rajasthan Tourism route ideas</a></p>
+          <p><a href="golden-triangle-jaisalmer-guide.php">Read the Golden Triangle itinerary →</a></p>
           <p><a href="rajasthan-tours.php">Plan a Rajasthan journey</a> · <a href="car-rental.php#car-travel-quote">Request a transfer quote</a></p>
         </article>
       </div>

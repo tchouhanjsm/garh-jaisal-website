@@ -81,7 +81,7 @@ test('prepares a Delhi Airport return quote with the selected package', async ({
   await form.getByLabel('Drop-off date').fill('2099-01-16');
 
   await form.getByLabel('Pickup time').fill('14:00');
-  await form.getByLabel('Vehicle preference').fill('Large luggage space');
+  await form.getByLabel('Vehicle preference').selectOption('SUV');
 
   const target = new URL(await form.getAttribute('data-whatsapp-url'));
   let draftUrl;
@@ -98,7 +98,7 @@ test('prepares a Delhi Airport return quote with the selected package', async ({
   });
   expect(JSON.stringify(quoteIntent)).not.toMatch(/suitcases|jaipur|2099-01-10|14:00|luggage space/i);
   for (const line of ['Package: Car with hotels', 'Pickup: Delhi Airport on 2099-01-10',
-    'Drop-off: Delhi Airport on 2099-01-16', 'Passengers: 3', 'Luggage: 2 suitcases', 'Pickup time (India time): 14:00', 'Vehicle preference: Large luggage space',
+    'Drop-off: Delhi Airport on 2099-01-16', 'Passengers: 3', 'Luggage: 2 suitcases', 'Pickup time (India time): 14:00', 'Vehicle preference: SUV',
     'Sample route: Jaipur → Jodhpur → Jaisalmer', 'Stops or other details: Jaipur and Jaisalmer', 'the total price']) {
     expect(draftUrl.searchParams.get('text')).toContain(line);
   }
@@ -136,4 +136,26 @@ test('a same-day vehicle quote needs one date and direct WhatsApp works without 
   } finally {
     await context.close();
   }
+});
+
+test('route estimate and vehicle choice prefill a transfer quote', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop-1280', 'The same route estimator runs at all widths.');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/car-rental.php', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('.transfer-table')).toContainText('₹1,100 per sedan');
+  for (const [city, distance, sedan, suv] of [
+    ['Jodhpur', 285, '5,000', '6,800'], ['Jaipur', 560, '9,000', '11,000'], ['Udaipur', 490, '9,000', '11,000'],
+  ]) {
+    await page.getByRole('combobox', { name: 'City', exact: true }).selectOption(city);
+    const result = page.locator('[data-transfer-result]');
+    await expect(result).toContainText('About ' + distance + ' km');
+    await expect(result).toContainText('Sedan ₹' + sedan + ' · SUV ₹' + suv);
+  }
+  await page.getByRole('combobox', { name: 'Direction', exact: true }).selectOption('to');
+  await expect(page.locator('[data-transfer-result]')).toContainText('Udaipur → Jaisalmer');
+  await page.getByRole('link', { name: 'Request this route' }).click();
+  await expect(page.getByLabel('Pickup location')).toHaveValue('Udaipur');
+  await expect(page.getByLabel('Drop-off location')).toHaveValue('Jaisalmer');
+  await page.getByRole('link', { name: 'Request a group vehicle' }).click();
+  await expect(page.getByLabel('Vehicle preference')).toHaveValue('Minivan, Tempo Traveller or Urbania');
 });

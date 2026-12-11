@@ -18,7 +18,7 @@ require_once __DIR__ . '/include/schema.php';
 $faqItems = [
     ['question' => "Which places are part of the Fort walk?", 'answer' => "The planned walk focuses on the Jain temples inside Jaisalmer Fort, the Palace Museum and a heritage street walk. The final order and access depend on opening hours and current visitor rules."],
     ['question' => "Which guide languages can I request, and how do I confirm the current price?", 'answer' => "Ask about English, Hindi, Bengali, Italian, French, Spanish or German. Message the hotel on WhatsApp with your date and preferred guide language to confirm availability, current price and any applicable entry fees."],
-    ['question' => "Can I compare it with a longer guided tour?", 'answer' => "Yes. The Guided Jaisalmer Tours page links to half-day and full-day options, which can be discussed separately."],
+    ['question' => "Can I join a free group walk instead?", 'answer' => "Yes. The free daily guided walk starts at 9 am. Register for it at Garh Jaisal Haveli."],
 ];
 $pageDescription = 'Enquire about a guided Jaisalmer Fort walk with the Jain temples, Palace Museum and heritage lanes. Confirm the route and access for your date.';
 $page = [
@@ -77,7 +77,7 @@ require __DIR__ . '/include/page-head.php';
       <p>Explore the living Fort on foot, with a route that may include Jain temples, the Palace Museum and heritage streets subject to current access and opening rules. Confirm the guide, route and any entry fees before you set out.</p>
       <div class="actions">
         <a class="button button-primary" href="<?= htmlspecialchars($walkWhatsAppUrl, ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener">Ask about route, guide &amp; price on WhatsApp</a>
-        <a class="button button-outline" href="guided-jaisalmer-tour.php">Compare half-day and full-day tours</a>
+        <a class="button button-outline" href="guided-jaisalmer-tour.php">See the free daily walk</a>
       </div>
     </div>
   </section>
@@ -169,7 +169,7 @@ $planningPath = [
     'title' => 'Plan the rest of your route',
     'intro' => 'Use the Fort walk as one part of your stay, with arrival and itinerary details checked before you travel.',
     'links' => [
-        ['label' => 'Guided Jaisalmer tours', 'href' => 'guided-jaisalmer-tour.php', 'description' => 'Compare half-day and full-day guided options.'],
+        ['label' => 'Free guided walk', 'href' => 'guided-jaisalmer-tour.php', 'description' => 'See how to join the free 9 am walk.'],
         ['label' => 'Arrival directions', 'href' => 'direction.php', 'description' => 'Read where vehicles stop and how to reach the haveli.'],
         ['label' => 'Custom itinerary enquiry', 'href' => 'custom-itinerary.php', 'description' => 'Share your interests so the hotel can review possible arrangements.'],
     ],

@@ -4,6 +4,11 @@ const BASE_URL = 'http://127.0.0.1:8080';
 const RESPONSIVE_WIDTHS = [480, 800, 1200, 1280, 1366, 1440, 1800];
 const HEROES = [
   {
+    route: '/guided-jaisalmer-tour.php',
+    selector: '.experience-hero-media img',
+    expected: () => 'j5',
+  },
+  {
     route: '/',
     selector: '.hero-media img',
     expected: () => 'fort-from-roof',
@@ -18,16 +23,6 @@ const HEROES = [
     selector: '.catalogue-hero-media img',
     expected: () => 'desert3',
     approvedWebpFallback: '/img/2.webp',
-  },
-  {
-    route: '/full-day-jaisalmer-tour.php',
-    selector: '.experience-hero-media img',
-    expected: () => 'j2',
-  },
-  {
-    route: '/half-day-jaisalmer-tour.php',
-    selector: '.experience-hero-media img',
-    expected: () => 'j5',
   },
   {
     route: '/sleep-under-the-stars.php',

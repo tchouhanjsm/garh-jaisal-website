@@ -20,7 +20,7 @@ if (
         <p>Tell us your travel date and group size. We’ll confirm pickup, timings and the total before you decide.</p>
       </div>
       <div class="actions experience-conversion-checkpoint-actions">
-        <a class="button button-primary experience-conversion-contact" href="<?= htmlspecialchars($experienceContactUrl, ENT_QUOTES, 'UTF-8') ?>" <?= !empty($isWhatsAppCityTour) ? 'target="_blank" rel="noopener"' : '' ?>><?= htmlspecialchars($experienceContactLabel, ENT_QUOTES, 'UTF-8') ?></a>
+        <a class="button button-primary experience-conversion-contact" href="<?= htmlspecialchars($experienceContactUrl, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($experienceContactLabel, ENT_QUOTES, 'UTF-8') ?></a>
       </div>
     </div>
   </div>

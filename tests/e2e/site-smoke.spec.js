@@ -252,29 +252,14 @@ test('tour quote CTAs carry the selected experience into the enquiry', async ({ 
       title: 'Sunset Camel Safari in Jaisalmer',
     },
     {
-      route: '/half-day-jaisalmer-tour.php',
-      slug: 'half-day-jaisalmer-tour',
-      title: 'Half-Day Guided Jaisalmer Tour',
+      route: '/cultural-safari.php',
+      slug: 'cultural-safari',
+      title: 'Cultural Desert Safari in Jaisalmer',
     },
   ];
 
   for (const scenario of scenarios) {
     await page.goto(scenario.route, { waitUntil: 'domcontentloaded' });
-
-    if (scenario.slug === 'half-day-jaisalmer-tour') {
-      const quoteLinks = page.getByRole('link', { name: 'Ask on WhatsApp' });
-      await expect(quoteLinks).toHaveCount(3);
-      for (const link of await quoteLinks.all()) {
-        await expect(link).toHaveAttribute('href', /^https:\/\/wa\.me\//);
-        await expect(link).toHaveAttribute('target', '_blank');
-        await expect(link).toHaveAttribute('rel', /noopener/);
-        const message = await link.evaluate(element => new URL(element.href).searchParams.get('text') || '');
-        expect(message).toContain(scenario.title);
-        expect(message).toContain('current price');
-        expect(message).toContain('per person or for the group');
-      }
-      continue;
-    }
 
     const heroQuote = page.locator('.experience-hero').getByRole('link', { name: 'Request a quote' });
     await expect(heroQuote).toHaveAttribute('href', 'contact.php?experience=' + scenario.slug);

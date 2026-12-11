@@ -8,7 +8,6 @@ $registry = require $root . '/include/experience-data.php';
 $errors = [];
 $required = [
     'desert-safari.php' => ['sunset-camel-safari', 'cultural-safari', 'sleep-under-the-stars', 'swiss-tent-safari'],
-    'guided-jaisalmer-tour.php' => ['half-day-jaisalmer-tour', 'full-day-jaisalmer-tour'],
     'car-tours.php' => ['guided-jaisalmer-tour', 'city-tour', 'car-rental'],
 ];
 foreach ($required as $path => $ids) {

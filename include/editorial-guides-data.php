@@ -416,7 +416,7 @@ $editorialGuides = [
         'hero_alt' => 'Jaisalmer Fort and sandstone rooftops at dusk, seen from the haveli terrace',
         'hero_caption' => 'A dusk view from the haveli terrace across the sandstone rooftops and Fort.',
         'date_published' => '2026-10-06',
-        'date_modified' => '2026-12-09',
+        'date_modified' => '2026-12-11',
         'date_display' => '2026-10-06',
         'meta_note' => 'Prepared from Garh Jaisal Haveli\'s current guest information',
         'schema_headline' => 'Jaisalmer Fort Guide | Staying Inside the Living Fort',
@@ -509,7 +509,7 @@ $editorialGuides = [
                     ],
                     [
                         'type' => 'paragraph',
-                        'text' => 'For visitors who want more context, the hotel can arrange a [guided Jaisalmer tour](guided-jaisalmer-tour.php). The half-day option is designed for a focused introduction, while the full-day route leaves more room for havelis, markets and additional heritage areas.'
+                        'text' => 'For more context, join the [free daily guided walk](guided-jaisalmer-tour.php) at 9 am. It takes about 2.5 hours, in English. Register at the hotel.'
                     ]
                 ]
             ],
@@ -557,7 +557,7 @@ $editorialGuides = [
                         'ordered' => true,
                         'items' => [
                             'Arrive and settle inside the fort.',
-                            'Use a half-day or full-day guided route if you want more local context.',
+                            'Join the free guided walk for more local context.',
                             'Keep an evening for the rooftop or a sunset desert experience.',
                             'Use the final morning for a quieter fort walk before departure.'
                         ]
@@ -591,7 +591,7 @@ $editorialGuides = [
             [
                 'href' => 'guided-jaisalmer-tour.php',
                 'label' => 'Guided tour',
-                'title' => 'Guided Jaisalmer tours',
+                'title' => 'Free guided walk in Jaisalmer',
                 'text' => ''
             ],
             [
@@ -830,7 +830,7 @@ $editorialGuides = [
         'hero_alt' => 'A panoramic view over Jaisalmer\'s historic city',
         'hero_caption' => 'A compact itinerary works best when its priorities and travel times are realistic.',
         'date_published' => '2026-10-06',
-        'date_modified' => '2026-10-15',
+        'date_modified' => '2026-12-11',
         'date_display' => '2026-10-06',
         'meta_note' => 'Prepared from Garh Jaisal Haveli\'s current guest information',
         'schema_headline' => 'Jaisalmer 2-Day Itinerary | Fort, City & Desert',
@@ -931,7 +931,7 @@ $editorialGuides = [
                     ],
                     [
                         'type' => 'paragraph',
-                        'text' => 'Take the [guided Jaisalmer route](guided-jaisalmer-tour.php) that matches your time. A half-day keeps the focus tight; a full-day gives you more room for heritage stops and local context.'
+                        'text' => 'Join the [free guided walk](guided-jaisalmer-tour.php) at 9 am and leave the rest of the day for exploring at your own pace.'
                     ],
                     [
                         'type' => 'subheading',
@@ -952,9 +952,9 @@ $editorialGuides = [
                         'type' => 'list',
                         'ordered' => false,
                         'items' => [
-                            'More heritage: choose the full-day guided route and keep the desert for a separate future stay.',
+                            'More heritage: join the guided walk and use the afternoon to visit the havelis.',
                             'More desert: keep Day 1 inside the fort and reserve Day 2 for a longer desert experience.',
-                            'More relaxed: use a half-day tour, leave space for the rooftop and choose a sunset safari rather than an overnight.'
+                            'More relaxed: take the morning walk, leave space for the rooftop and choose a sunset safari.'
                         ]
                     ],
                     [
@@ -1007,7 +1007,7 @@ $editorialGuides = [
             [
                 'href' => 'guided-jaisalmer-tour.php',
                 'label' => 'Explore',
-                'title' => 'Guided Jaisalmer Tours',
+                'title' => 'Free guided walk in Jaisalmer',
                 'text' => ''
             ]
         ],
@@ -1034,7 +1034,7 @@ $editorialGuides = [
         'hero_alt' => 'A rooftop view over Jaisalmer\'s golden city',
         'hero_caption' => 'A third day leaves more room to balance the city, the Fort and a desert outing.',
         'date_published' => '2026-10-15',
-        'date_modified' => '2026-10-15',
+        'date_modified' => '2026-12-11',
         'date_display' => '2026-10-15',
         'meta_note' => 'Prepared from Garh Jaisal Haveli\'s current guest information',
         'schema_headline' => 'Jaisalmer 3-Day Itinerary | Fort, Heritage & Desert',
@@ -1850,6 +1850,12 @@ $editorialGuides = [
         'cta_secondary_href' => 'contact.php?topic=heritage-havelis'
     ]
 ];
+
+$indiaTravelGuides = require __DIR__ . '/india-travel-guides.php';
+if (array_intersect_key($editorialGuides, $indiaTravelGuides)) {
+    throw new RuntimeException('Duplicate India travel guide.');
+}
+$editorialGuides += $indiaTravelGuides;
 
 $studioRoot = dirname(__DIR__) . '/content/editorial';
 $studioFiles = is_dir($studioRoot) ? (glob($studioRoot . '/*.json') ?: []) : [];

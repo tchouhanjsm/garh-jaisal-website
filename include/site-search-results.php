@@ -32,7 +32,7 @@ function gj_search_results(string $query, int $limit = 7): array {
     }
     $experienceSearchAliases = [
         'desert-safari' => 'ジャイサルメール デザートサファリ 砂漠サファリ キャメルサファリ ラクダ',
-        'guided-jaisalmer-tour' => 'ジャイサルメール ガイド付きツアー 市内観光',
+        'guided-jaisalmer-tour' => 'free daily guided walking tour English 9 am ジャイサルメール ガイド付きツアー 市内観光',
         'rajasthan-tours' => 'ラジャスタンツアー ラジャスタン周遊 ラジャスタン旅行 ラージャスターン ラジャスターン',
     ];
     foreach (require __DIR__ . '/experience-data.php' as $slug => $experience) {

@@ -53,6 +53,8 @@ test.describe('Editorial publication and reader journey', () => {
     await expect(widerPlanning.getByRole('link', { name: 'Official e-Arrival Card' }))
       .toHaveAttribute('href', 'https://indianvisaonline.gov.in/earrival/');
     await expect(widerPlanning.getByRole('link', { name: 'Plan a Rajasthan journey' })).toHaveAttribute('href', 'rajasthan-tours.php');
+    await expect(widerPlanning.getByRole('link', { name: 'Read the India eSIM guide' })).toHaveAttribute('href', 'india-esim-guide.php');
+    await expect(widerPlanning.getByRole('link', { name: 'Read the Golden Triangle itinerary' })).toHaveAttribute('href', 'golden-triangle-jaisalmer-guide.php');
     await expect(widerPlanning.getByRole('link', { name: 'Request a transfer quote' }))
       .toHaveAttribute('href', 'car-rental.php#car-travel-quote');
 

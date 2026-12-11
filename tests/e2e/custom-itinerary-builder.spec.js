@@ -135,3 +135,14 @@ test('desert ideas open the existing enquiry builder with the selected route req
     }
   }
 });
+
+test('Fort and desert packages carry the correct night split into the enquiry', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop-1280', 'Package handoffs share one server renderer.');
+  await page.goto('/pack.php', { waitUntil: 'domcontentloaded' });
+  const packages = page.locator('#stay-safari-packages');
+  await expect(packages.locator('article')).toHaveCount(4);
+  await expect(packages).toContainText('2 nights / 3 days');
+  await expect(packages).toContainText('3 nights / 4 days');
+  await packages.getByRole('link', { name: 'Request a package quote for Two Fort nights and a desert night' }).click();
+  await expect(page.locator('#custom-places')).toHaveValue(/2 nights at the haveli.*1 night in the desert/);
+});

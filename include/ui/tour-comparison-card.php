@@ -24,7 +24,7 @@ $tourFacts['Return'] = $tourFacts['Return'] ?? ([
     'swiss-tent-safari' => 'Following day',
 ][$tourCardSlug] ?? '');
 $experienceCardItem = ['at_a_glance' => $tourFacts];
-$experienceCardFactPriority = ['Duration', 'Return', 'Includes', 'Focus', 'Format', 'Options', 'Pickup', 'Price', 'Transport'];
+$experienceCardFactPriority = ['Starts', 'Duration', 'Guide language', 'Return', 'Includes', 'Focus', 'Format', 'Options', 'Pickup', 'Price', 'Transport'];
 $experienceCardFactLimit = 3;
 $tourEscape = static function ($value): string {
     return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
@@ -38,7 +38,7 @@ $tourEscape = static function ($value): string {
     <div>
       <h3><?= $tourEscape($tourCard['menu_label'] ?? $tourCard['h1']) ?></h3>
       <?php require __DIR__ . '/experience-card-facts.php'; ?>
-      <span class="experience-card-detail-cta"><?= $tourEscape(!empty($tourCard['enquiry_only']) ? 'Explore enquiry options →' : ($tourCardDetailLabel ?? 'View itinerary →')) ?></span>
+      <span class="experience-card-detail-cta"><?= $tourEscape(!empty($tourCard['enquiry_only']) ? 'Explore enquiry options →' : ($tourCardDetailLabel ?? 'View details →')) ?></span>
     </div>
   </a>
 </article>

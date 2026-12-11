@@ -11,10 +11,10 @@ test('experience hub cards open full detail pages', async ({ page }, testInfo) =
       heading: 'Sunset Camel Safari in Jaisalmer',
     },
     {
-      hub: '/guided-jaisalmer-tour.php',
-      detail: 'half-day-jaisalmer-tour.php',
-      action: 'More details →',
-      heading: 'Half-Day Guided Jaisalmer Tour',
+      hub: '/desert-safari.php',
+      detail: 'cultural-safari.php',
+      action: 'View itinerary →',
+      heading: 'Cultural Desert Safari in Jaisalmer',
     },
   ];
 

@@ -201,8 +201,8 @@ require __DIR__ . '/include/page-head.php';
           <?= gj_image_dimension_attributes($homeCityFeature['src'], '(max-width: 760px) 100vw, 50vw') ?>
           alt="<?= htmlspecialchars($homeCityFeature['alt'], ENT_QUOTES, 'UTF-8') ?>" loading="lazy" decoding="async"></div>
         <div class="card-body">
-          <h3>Guided city walks</h3><p>Find the temples, carved havelis and lanes that make Jaisalmer distinctive.</p>
-          <a class="text-link" href="guided-jaisalmer-tour.php">Compare half-day and full-day tours →</a>
+          <h3>Free guided walk</h3><p>Join an English-speaking guide at 9 am. The walk takes about 2.5 hours. Register at the hotel.</p>
+          <a class="text-link" href="guided-jaisalmer-tour.php">See the guided walk →</a>
         </div>
       </article>
     </div>
