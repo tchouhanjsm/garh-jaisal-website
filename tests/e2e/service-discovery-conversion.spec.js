@@ -27,7 +27,7 @@ test('Fort walk describes its intended stops and sends price enquiries to WhatsA
   await expect(page.locator('main')).not.toContainText(/₹\s*[\d,]+|\bINR\s*[\d,]+/i);
 });
 
-test('car service page shows confirmed vehicles, regions and driver communication without rates', async ({ page }) => {
+test('car service page shows confirmed vehicles, routes, driver languages and fares', async ({ page }) => {
   const response = await page.goto('/car-rental.php', { waitUntil: 'domcontentloaded' });
   expect(response).not.toBeNull();
   expect(response.status()).toBeLessThan(400);
@@ -39,20 +39,31 @@ test('car service page shows confirmed vehicles, regions and driver communicatio
   await expect(page.locator('main')).toContainText('Hindi and English');
   await expect(page.locator('.car-route-ideas')).toContainText('These are sample city combinations.');
   await expectWhatsAppLink(page.getByRole('link', { name: 'Request a car quote on WhatsApp' }), /Pickup date and location.*Drop-off date and location/);
-  await expect(page.locator('main')).not.toContainText(/₹\s*[\d,]+|\bINR\s*[\d,]+/i);
+  const fares = page.locator('.transfer-table');
+  await expect(fares.getByRole('row', { name: /Jaisalmer Airport/ })).toContainText('₹1,100 per sedan');
+  await expect(fares.getByRole('row', { name: /Jodhpur/ })).toContainText('₹6,800');
+  for (const city of ['Jaipur', 'Udaipur']) {
+    await expect(fares.getByRole('row', { name: new RegExp(city) })).toContainText('₹11,000');
+  }
 });
 
-test('half-day and full-day tours do not publish rates and use WhatsApp for quotes', async ({ page }) => {
+test('legacy tours redirect to the free daily guided walk', async ({ page }) => {
   for (const route of ['/half-day-jaisalmer-tour.php', '/full-day-jaisalmer-tour.php']) {
-    const response = await page.goto(route, { waitUntil: 'domcontentloaded' });
-    expect(response, route + ' should return a response').not.toBeNull();
-    expect(response.status(), route + ' should load').toBeLessThan(400);
-    const cta = page.getByRole('link', { name: 'Ask on WhatsApp' }).first();
-    await expect(cta).toBeVisible();
-    await expectWhatsAppLink(cta);
-    await expect(page.locator('.glance-grid')).toContainText('Guide languages');
-    await expect(page.locator('main')).not.toContainText(/₹\s*[\d,]+|\bINR\s*[\d,]+/i);
+    const response = await page.request.get(route, { maxRedirects: 0 });
+    expect(response.status()).toBe(301);
+    expect(response.headers().location).toBe('guided-jaisalmer-tour.php');
   }
+
+  await page.goto('/guided-jaisalmer-tour.php');
+  await expect(page.getByRole('heading', { level: 1, name: 'Free guided walk in Jaisalmer' })).toBeVisible();
+  await expect(page.locator('main')).toContainText('9 am every day');
+  await expect(page.locator('main')).toContainText('2.5 hours');
+  await expect(page.locator('main')).toContainText('English only');
+  await page.getByRole('link', { name: 'How to join' }).click();
+  await expect(page.locator('#guided-registration')).toContainText('Sign up in person at Garh Jaisal Haveli');
+
+  await page.goto('/pack.php');
+  await expect(page.locator('#city-options a[href="guided-jaisalmer-tour.php"]')).toHaveCount(1);
 });
 
 test('Directions has a responsive map and preserves the exact hotel Google Maps target', async ({ page }) => {

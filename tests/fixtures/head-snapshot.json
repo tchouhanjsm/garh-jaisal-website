@@ -214,7 +214,10 @@
     "Browse breakfast, Rajasthani dishes, drinks and prices at Garh Jaisal's Kitchen inside Jaisalmer Fort. Ask about dietary options or request a table.",
     "Candlelight Rooftop Dining | Jaisalmer Fort",
     "Request a candlelight dinner or rooftop table at Garh Jaisal's Kitchen inside Jaisalmer Fort. Ask about availability for your preferred date.",
-    "OpeningHoursSpecification"
+    "OpeningHoursSpecification",
+    "Free Guided Walk in Jaisalmer | Garh Jaisal Haveli",
+    "Join the free 9 am guided walk in Jaisalmer. The English-language walk takes about 2.5 hours. Register at Garh Jaisal Haveli.",
+    "https://www.hotelgarhjaisal.com/img/j5.jpg"
   ],
   "sitemapRoutes": [
     0,
@@ -230,10 +233,8 @@
     10,
     11,
     12,
-    13,
     14,
     15,
-    16,
     17,
     18,
     19,
@@ -655,7 +656,7 @@
         ],
         [
           32,
-          33
+          110
         ],
         [
           34,
@@ -679,7 +680,7 @@
         ],
         [
           41,
-          33
+          110
         ],
         [
           42,
@@ -1073,70 +1074,6 @@
       ]
     ],
     [
-      13,
-      114,
-      115,
-      116,
-      175,
-      [
-        [
-          30,
-          115
-        ],
-        [
-          32,
-          117
-        ],
-        [
-          94,
-          118
-        ],
-        [
-          34,
-          114
-        ],
-        [
-          35,
-          36
-        ],
-        [
-          37,
-          116
-        ],
-        [
-          38,
-          39
-        ],
-        [
-          40,
-          115
-        ],
-        [
-          41,
-          117
-        ],
-        [
-          42,
-          114
-        ]
-      ],
-      [
-        55,
-        56,
-        57,
-        57,
-        57,
-        57,
-        45
-      ],
-      0,
-      1,
-      [
-        47,
-        48
-      ]
-    ],
-    [
       14,
       119,
       120,
@@ -1195,22 +1132,22 @@
     ],
     [
       15,
-      125,
-      187,
+      214,
+      215,
       127,
       175,
       [
         [
           30,
-          187
+          215
         ],
         [
           32,
-          33
+          216
         ],
         [
           34,
-          125
+          214
         ],
         [
           35,
@@ -1226,15 +1163,15 @@
         ],
         [
           40,
-          187
+          215
         ],
         [
           41,
-          33
+          216
         ],
         [
           42,
-          125
+          214
         ]
       ],
       [
@@ -1249,70 +1186,6 @@
         71,
         71,
         71,
-        45
-      ],
-      0,
-      1,
-      [
-        47,
-        48
-      ]
-    ],
-    [
-      16,
-      128,
-      129,
-      130,
-      175,
-      [
-        [
-          30,
-          129
-        ],
-        [
-          32,
-          33
-        ],
-        [
-          94,
-          131
-        ],
-        [
-          34,
-          128
-        ],
-        [
-          35,
-          36
-        ],
-        [
-          37,
-          130
-        ],
-        [
-          38,
-          39
-        ],
-        [
-          40,
-          129
-        ],
-        [
-          41,
-          33
-        ],
-        [
-          42,
-          128
-        ]
-      ],
-      [
-        55,
-        56,
-        57,
-        57,
-        57,
-        57,
         45
       ],
       0,

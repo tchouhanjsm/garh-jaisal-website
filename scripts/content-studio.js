@@ -1000,7 +1000,7 @@ function createTour(input, existingSlug = null, previewOnly = false) {
     best_for: textField(input.bestFor, 'Best suited to', 10, 400),
     before_book: textField(input.beforeBook || 'Ask the hotel to confirm the current price, availability, pickup arrangements, timing and exact inclusions before booking.', 'Before booking note', 20, 500),
     faq,
-    related: category === 'city' ? ['half-day-jaisalmer-tour', 'full-day-jaisalmer-tour'] : ['sleep-under-the-stars', 'swiss-tent-safari'],
+    related: category === 'city' ? ['guided-jaisalmer-tour', 'city-tour'] : ['sleep-under-the-stars', 'swiss-tent-safari'],
     date_modified: date,
     facts_confirmed: input.factsConfirmed === 'yes' || input.factsConfirmed === true,
   };

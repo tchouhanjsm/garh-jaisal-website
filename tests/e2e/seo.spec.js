@@ -287,7 +287,7 @@ test('Car & City discovery paths remain connected without retiring legacy URLs',
     {
       route: '/car-tours.php',
       links: [
-        ['View guided city tours', '/guided-jaisalmer-tour.php'],
+        ['See how to join', '/guided-jaisalmer-tour.php'],
         ['Explore the Fort walk', '/city-tour.php'],
         ['Ask about car arrangements', '/car-rental.php'],
       ],
@@ -348,7 +348,7 @@ test('restored travel enquiry routes are discoverable without claiming confirmed
     await expect(page.locator('main a[href="'+route+'"]').first()).toBeAttached();
   }
   await page.goto('/guided-jaisalmer-tour.php');
-  await expect(page.locator('#guided-options .experience-card')).toHaveCount(2);
+  await expect(page.locator('#guided-registration')).toContainText('Register at the hotel');
   await expect(page.locator('#guided-options a[href="rajasthan-tours.php"], #guided-options a[href="longewala-tour.php"]')).toHaveCount(0);
   await page.goto('/desert-safari.php');
   await expect(page.locator('#desert-options .experience-card a[href="explore-the-desert.php"]')).toBeVisible();

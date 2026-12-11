@@ -91,6 +91,7 @@ require __DIR__ . '/include/page-head.php';
             <a href="#<?= htmlspecialchars($topicSlug, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($topicLabel, ENT_QUOTES, 'UTF-8') ?></a>
           <?php endif; ?>
         <?php endforeach; ?>
+        <a href="#beyond-jaisalmer">Plan beyond Jaisalmer</a>
       </nav>
       <form class="journal-search" role="search" aria-label="Search Jaisalmer travel guides" data-journal-search-form hidden>
         <div class="journal-search-fields">
@@ -195,6 +196,29 @@ require __DIR__ . '/include/page-head.php';
         <article class="blog-card" data-journal-card data-journal-topic="fort-and-heritage"><a href="book-rooms-in-jaisalmer.php">
           <div class="blog-card-body"><p class="blog-card-meta">Staying inside the Fort</p><h2>Staying inside Jaisalmer Fort</h2><p>The last part of the journey is on foot, and a room, a rooftop meal and a desert night can fit together into one stay.</p><span class="text-link">Read the stay guide →</span></div>
         </a></article>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="beyond-jaisalmer" aria-labelledby="beyond-jaisalmer-title">
+    <div class="site-shell">
+      <div class="section-head"><div><h2 id="beyond-jaisalmer-title">Plan beyond Jaisalmer</h2></div></div>
+      <div class="article-next-grid">
+        <article class="article-next-card">
+          <h3>Arriving in India</h3>
+          <p>Check visa and arrival instructions on the Government of India portals before travel. The e-Arrival Card records arrival information. Visa authorization is a separate process.</p>
+          <p><a href="https://indianvisaonline.gov.in/">India Visa Online</a> · <a href="https://indianvisaonline.gov.in/earrival/">Official e-Arrival Card</a></p>
+        </article>
+        <article class="article-next-card">
+          <h3>Staying connected</h3>
+          <p>Compare roaming, a physical SIM and eSIM for your trip. Check your exact device and ask the carrier about unlocking, activation, documents and coverage before buying.</p>
+          <p><a href="india-esim-guide.php">Read the India eSIM guide →</a></p>
+        </article>
+        <article class="article-next-card">
+          <h3>Rajasthan and the Golden Triangle</h3>
+          <p>Compare Delhi, Agra and Jaipur with a longer Rajasthan trip. Plan time for each city and verify current opening days and travel connections.</p>
+          <p><a href="golden-triangle-jaisalmer-guide.php">Read the Golden Triangle itinerary →</a></p>
+          <p><a href="rajasthan-tours.php">Plan a Rajasthan journey</a> · <a href="car-rental.php#car-travel-quote">Request a transfer quote</a></p>
+        </article>
       </div>
     </div>
   </section>

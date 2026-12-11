@@ -24,11 +24,10 @@ const responsiveSlots = [
   { route: '/jaisalmer-havelis-guide.php', selector: '.article-image img[src="img/j4.jpg"]', sizes: '(max-width: 768px) 100vw, 60vw' },
   { route: '/jaisalmer-beyond-the-fort-guide.php', selector: '.article-image img[src="img/j8.jpg"]', sizes: '(max-width: 768px) 100vw, 60vw' },
   { route: '/jaisalmer-markets-and-crafts-guide.php', selector: '.article-image img[src="img/j9.jpg"]', sizes: '(max-width: 768px) 100vw, 60vw' },
-  { route: '/full-day-jaisalmer-tour.php', selector: '.experience-hero-media img[src="img/j2.jpg"]', sizes: '100vw' },
-  { route: '/full-day-jaisalmer-tour.php', selector: '.experience-photo-gallery .photo-carousel-slide img[src="img/j10.jpg"]', sizes: EXPERIENCE_CAROUSEL_SIZES },
+  { route: '/guided-jaisalmer-tour.php', selector: '.experience-photo-gallery .photo-carousel-slide img[src="img/j10.jpg"]', sizes: EXPERIENCE_CAROUSEL_SIZES },
   { route: '/room.php', selector: '.room-card .photo-carousel-slide img[src="img/maharaniroom.jpg"]', sizes: ROOM_CAROUSEL_SIZES },
   { route: '/pack.php', selector: '.package-hero img[src="img/desert11.jpg"]', sizes: '100vw' },
-  { route: '/desert-safari.php', selector: '.experience-hero-media img[src="img/desert3.jpg"]', sizes: '100vw' },
+  { route: '/desert-safari.php', selector: '.experience-hero-media img[src="img/sleeping_under_stars/tour_6.jpeg"]', sizes: '100vw' },
   { route: '/desert-safari.php', selector: '.experience-card-grid img[src="img/desert7.jpg"]', sizes: CARD_SIZES },
   { route: '/desert-safari.php', selector: '.experience-card-grid img[src="img/desert10.jpg"]', sizes: CARD_SIZES },
   { route: '/guided-jaisalmer-tour.php', selector: '.experience-hero-media img[src="img/j5.jpg"]', sizes: '100vw' },
@@ -114,7 +113,7 @@ test('room and experience carousel source candidates cover their rendered image 
 
   const cases = [
     { route: '/room.php', source: 'img/maharaniroom.jpg', selector: '.room-card .photo-carousel-slide img[src="img/maharaniroom.jpg"]', sizes: ROOM_CAROUSEL_SIZES },
-    { route: '/full-day-jaisalmer-tour.php', source: 'img/j10.jpg', selector: '.experience-photo-gallery .photo-carousel-slide img[src="img/j10.jpg"]', sizes: EXPERIENCE_CAROUSEL_SIZES },
+    { route: '/guided-jaisalmer-tour.php', source: 'img/j10.jpg', selector: '.experience-photo-gallery .photo-carousel-slide img[src="img/j10.jpg"]', sizes: EXPERIENCE_CAROUSEL_SIZES },
     { route: '/swiss-tent-safari.php', source: 'img/Desert_Camp/Tent.jpeg', selector: '.experience-photo-gallery .photo-carousel-slide img[src="img/Desert_Camp/Tent.jpeg"]', sizes: EXPERIENCE_CAROUSEL_SIZES },
     { route: '/swiss-tent-safari.php', source: 'img/Desert_Camp/CampingInJsm.jpeg', selector: '.experience-photo-gallery .photo-carousel-slide img[src="img/Desert_Camp/CampingInJsm.jpeg"]', sizes: EXPERIENCE_CAROUSEL_SIZES },
     { route: '/swiss-tent-safari.php', source: 'img/Desert_Camp/tent_deluxe.jpeg', selector: '.experience-photo-gallery .photo-carousel-slide img[src="img/Desert_Camp/tent_deluxe.jpeg"]', sizes: EXPERIENCE_CAROUSEL_SIZES },

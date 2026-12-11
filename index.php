@@ -100,13 +100,16 @@ require __DIR__ . '/include/page-head.php';
         rel="noopener"
         data-cta-id="booking-home-hero"
         data-cta-location="home-hero">
-        Check rooms &amp; rates
+        Check availability
       </a>
 
-      <a class="button button-light home-rooms-link" href="room.php">
-        Explore the rooms
+      <a class="button button-light home-rooms-link" href="room.php#room-rates">
+        View room rates
       </a>
     </div>
+    <p class="home-guest-reviews">
+      <a href="<?= htmlspecialchars($siteConfig['hotel_tripadvisor_url'], ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener">Read guest reviews on Tripadvisor <span aria-hidden="true">↗</span></a>
+    </p>
 
     <?php
     $atAGlance = [
@@ -198,11 +201,18 @@ require __DIR__ . '/include/page-head.php';
           <?= gj_image_dimension_attributes($homeCityFeature['src'], '(max-width: 760px) 100vw, 50vw') ?>
           alt="<?= htmlspecialchars($homeCityFeature['alt'], ENT_QUOTES, 'UTF-8') ?>" loading="lazy" decoding="async"></div>
         <div class="card-body">
-          <h3>Guided city walks</h3><p>Find the temples, carved havelis and lanes that make Jaisalmer distinctive.</p>
-          <a class="text-link" href="guided-jaisalmer-tour.php">Compare half-day and full-day tours →</a>
+          <h3>Free guided walk</h3><p>Join an English-speaking guide at 9 am. The walk takes about 2.5 hours. Register at the hotel.</p>
+          <a class="text-link" href="guided-jaisalmer-tour.php">See the guided walk →</a>
         </div>
       </article>
     </div>
+    <aside class="home-transfer-feature" aria-labelledby="home-transfer-title">
+      <div>
+        <h3 id="home-transfer-title">Private transfers</h3>
+        <p>Airport &amp; station pickups · Private cars across Rajasthan</p>
+      </div>
+      <a class="button button-secondary" href="car-rental.php#car-travel-quote">Request a transfer quote</a>
+    </aside>
     <nav class="actions home-journey-links" id="start-planning" aria-label="Explore and plan your visit">
       <a class="text-link" href="blog.php">Read the Jaisalmer Journal →</a>
       <a class="text-link" href="rajasthan-tours.php">Explore Rajasthan journeys →</a>
@@ -218,7 +228,7 @@ require __DIR__ . '/include/page-head.php';
     <p id="planning-confidence">Vehicles stop at Fort Parking. From there, it is a steep uphill walk on uneven cobbles, with no stairs on this approach.</p>
     <div class="actions">
       <a class="button button-primary" href="<?= htmlspecialchars($bookingUrl, ENT_QUOTES, 'UTF-8') ?>"
-         target="_blank" rel="noopener" data-cta-id="booking-home-final" data-cta-location="home-final-cta">Check dates &amp; rates</a>
+         target="_blank" rel="noopener" data-cta-id="booking-home-final" data-cta-location="home-final-cta">Check availability</a>
       <a class="button final-contact-button" href="direction.php">View directions</a>
     </div>
     <a class="text-link final-cta-guide-link" href="book-rooms-in-jaisalmer.php">Read our direct booking guide →</a>

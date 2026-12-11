@@ -23,8 +23,6 @@ const routes = [
   { path: '/sleep-under-the-stars.php', kind: 'experience' },
   { path: '/swiss-tent-safari.php', kind: 'experience' },
   { path: '/cultural-safari.php', kind: 'experience' },
-  { path: '/half-day-jaisalmer-tour.php', kind: 'experience' },
-  { path: '/full-day-jaisalmer-tour.php', kind: 'experience' },
   { path: '/explore-the-desert.php', kind: 'experience' },
   { path: '/longewala-tour.php', kind: 'experience' },
   { path: '/rajasthan-tours.php', kind: 'experience' },

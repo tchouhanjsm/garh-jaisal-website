@@ -194,6 +194,35 @@ main.thar-sunset-story--home .home-journey-links {
   margin-top: 1.3rem;
   flex-wrap: wrap;
 }
+.home-transfer-feature {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .85rem 1.3rem;
+  margin-top: 1.25rem;
+  padding: .9rem 1.2rem;
+  border-inline-start: 3px solid var(--brown);
+  background: var(--surface-raised);
+}
+.home-transfer-feature h3 {
+  margin: 0;
+  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+}
+.home-transfer-feature p {
+  margin: .35rem 0 0;
+  color: var(--muted);
+}
 @media (max-width: 760px) {
   main.thar-sunset-story--home .home-experience-pair { grid-template-columns: 1fr; }
+}
+main.thar-sunset-story--home .hero-content > p.home-guest-reviews:not(.eyebrow) {
+  margin: .35rem 0 0;
+  font-size: .82rem;
+}
+
+.home-guest-reviews a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: .2em;
 }

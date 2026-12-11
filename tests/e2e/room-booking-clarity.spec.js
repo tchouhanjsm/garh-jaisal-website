@@ -7,6 +7,7 @@ test('one Heritage Room booking path and seven optional preferences remain acces
     const page = await context.newPage();
     await page.goto('/room.php', { waitUntil: 'domcontentloaded' });
     const hero = page.locator('.rooms-hero-actions .button-primary');
+    await expect(hero).toHaveText('Check availability');
     await expect(hero).toHaveAttribute('href', /https:\/\/asiatech\.in\/booking_engine\/index3/);
     await expect(hero).toHaveAttribute('rel', /noopener/);
     const cards = page.locator('.room-card');
@@ -16,6 +17,8 @@ test('one Heritage Room booking path and seven optional preferences remain acces
     await expect(cards.locator('.room-book, [data-room-compare-toggle]')).toHaveCount(0);
     await expect(page.locator('[data-room-finder]')).toHaveCount(0);
     await expect(page.getByRole('link', { name: 'View room rates' })).toHaveAttribute('href', '#room-rates');
+    await expect(page.locator('#room-rates').getByRole('link', { name: 'Read guest reviews on Tripadvisor' }))
+      .toHaveAttribute('href', /^https:\/\/www\.tripadvisor\.com\/Hotel_Review-g297667-d633869-/);
     const rates = page.getByRole('region', { name: 'Heritage Room rates' });
     await expect(rates).toContainText('including taxes');
     const periods = rates.locator('.room-rate-card');
@@ -27,6 +30,8 @@ test('one Heritage Room booking path and seven optional preferences remain acces
       for (const detail of details) await expect(periods.nth(i)).toContainText(detail);
     }
     const extra = rates.locator('.room-rate-extra');
+    await expect(extra).toContainText('For separate sleeping arrangements');
+    await expect(extra).toContainText('2 guests in total, including children');
     await expect(extra).toContainText('₹1,800');
     await expect(extra).toContainText('₹1,500');
     await expect(rates.getByRole('link', { name: 'Check availability' })).toHaveAttribute('href', await hero.getAttribute('href'));

@@ -268,10 +268,8 @@ document.addEventListener('DOMContentLoaded', () => {
       'cultural-safari.php': 'the cultural desert safari',
       'sleep-under-the-stars.php': 'the Sleep Under the Stars desert stay',
       'swiss-tent-safari.php': 'the Swiss Tent Safari',
-      'guided-jaisalmer-tour.php': 'a guided Jaisalmer tour',
+      'guided-jaisalmer-tour.php': 'the free guided walk',
       'city-tour.php': 'the guided Fort walk',
-      'half-day-jaisalmer-tour.php': 'a half-day Jaisalmer tour',
-      'full-day-jaisalmer-tour.php': 'a full-day Jaisalmer tour',
       'jaisalmer-3-day-itinerary.php': 'a three-day Jaisalmer itinerary',
       'jaisalmer-honeymoon-guide.php': 'a couples trip to Jaisalmer'
     };

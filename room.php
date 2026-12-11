@@ -35,7 +35,7 @@ $faqItems = [
     ['question' => "Where is Garh Jaisal Haveli?", 'answer' => "Garh Jaisal Haveli is inside Jaisalmer Fort. Vehicles cannot enter the fort lanes, so plan for a final walk from Fort Parking."],
     ['question' => "How do I check current room rates and availability?", 'answer' => "Review the published seasonal rates on this page and use Check availability for your travel dates."],
     ['question' => "Are all rooms on the same floor?", 'answer' => "No. The rooms are located on the ground and first floors of the haveli."],
-    ['question' => "What bed and occupancy do Heritage Rooms offer?", 'answer' => "The standard setup is one king-size bed for up to {$heritageRoom['max_guests']} guests. Contact us to confirm arrangements for an extra bed in a tagged room."],
+    ['question' => "What bed and occupancy do Heritage Rooms offer?", 'answer' => "Heritage Rooms have a king-size bed and a maximum of {$heritageRoom['max_guests']} guests in total, including children. Ask about a separate bed for one of those guests in a tagged room."],
     ['question' => "Where can I find arrival instructions?", 'answer' => "The Directions page explains how to reach the fort and the final walk to the haveli."],
 ];
 require_once __DIR__ . '/include/image-metadata.php';
@@ -95,7 +95,7 @@ require __DIR__ . '/include/page-head.php';
         <p class="eyebrow">Stay inside Jaisalmer Fort</p>
         <h1 id="rooms-page-title">Find your room inside Jaisalmer Fort.</h1>
         <p class="rooms-hero-lede">
-          In the standard setup, each Heritage Room has a king-size bed and sleeps up to <?= (int) $heritageRoom['max_guests'] ?> guests.
+          Each Heritage Room has a king-size bed and sleeps up to <?= (int) $heritageRoom['max_guests'] ?> guests.
         </p>
         <div class="rooms-hero-actions">
           <a class="button button-primary" href="<?= htmlspecialchars($bookingUrl, ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener" data-cta-id="booking-rooms-hero" data-cta-location="rooms-hero">Check availability</a>
@@ -163,7 +163,7 @@ require __DIR__ . '/include/page-head.php';
       <div class="room-rate-extra">
         <div>
           <h3>Extra-bed charges (CPAI)</h3>
-          <p>Per bed, per night. Look for the <strong>Extra bed on request</strong> tag and ask us to confirm availability. The room limit is <?= (int) $heritageRoom['max_guests'] ?> guests.</p>
+          <p>Per bed, per night. For separate sleeping arrangements, request an extra bed in a room with the <strong>Extra bed on request</strong> tag. The limit is <?= (int) $heritageRoom['max_guests'] ?> guests in total, including children.</p>
         </div>
         <dl class="room-rate-lines">
           <div>
@@ -179,6 +179,7 @@ require __DIR__ . '/include/page-head.php';
       <div class="room-rate-actions">
         <a class="button button-primary" href="<?= htmlspecialchars($bookingUrl, ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener" data-cta-id="booking-rooms-rates" data-cta-location="rooms-rate-section">Check availability</a>
         <a class="text-link" href="contact.php?topic=stay">Ask about an extra bed <span aria-hidden="true">→</span></a>
+        <a class="text-link" href="<?= htmlspecialchars($siteConfig['hotel_tripadvisor_url'], ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener">Read guest reviews on Tripadvisor <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </section>

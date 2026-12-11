@@ -7,7 +7,7 @@ test.describe('restaurant reservation enquiry readiness', () => {
     const form = reservation.locator('form.restaurant-form');
 
     await expect(reservation).toBeVisible();
-    await expect(page.locator('.restaurant-hero').getByRole('link', { name: 'Book a table' })).toHaveAttribute('href', '#reserve');
+    await expect(page.locator('.restaurant-hero').getByRole('link', { name: 'Request a table' })).toHaveAttribute('href', '#reserve');
     await expect(form).toBeVisible();
     for (const selector of ['#name', '#whatsapp', '#email', '#date', '#time', '#guests', '#note', '#consent']) {
       await expect(form.locator(selector), selector + ' is part of the enquiry form').toBeVisible();

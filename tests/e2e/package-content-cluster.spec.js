@@ -61,10 +61,10 @@ test('Packages experience list remains complete when JavaScript is unavailable',
     expect(noJsResponse).not.toBeNull();
     expect(noJsResponse.status()).toBeLessThan(400);
     await expect(noJsPage.locator('[data-experience-finder]')).toHaveCount(0);
-    await expect(noJsPage.locator('#desert-options .experience-card, #city-options .experience-card')).toHaveCount(9);
+    await expect(noJsPage.locator('#desert-options .experience-card, #city-options .experience-card')).toHaveCount(8);
     await expect(noJsPage.locator('#desert-options .experience-card')).toHaveCount(5);
-    await expect(noJsPage.locator('#city-options .experience-card')).toHaveCount(4);
-    await expect(noJsPage.locator('#desert-options .experience-card a, #city-options .experience-card a')).toHaveCount(9);
+    await expect(noJsPage.locator('#city-options .experience-card')).toHaveCount(3);
+    await expect(noJsPage.locator('#desert-options .experience-card a, #city-options .experience-card a')).toHaveCount(8);
   } finally {
     await context.close();
   }

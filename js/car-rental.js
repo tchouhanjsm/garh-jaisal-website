@@ -32,6 +32,41 @@
     });
   });
 
+  document.querySelectorAll('[data-car-vehicle]').forEach((link) => {
+    link.addEventListener('click', () => {
+      fields.namedItem('vehicle').value = link.dataset.carVehicle;
+    });
+  });
+
+  const estimate = document.querySelector('[data-transfer-estimate]');
+  if (estimate) {
+    const direction = estimate.querySelector('[data-transfer-direction]');
+    const city = estimate.querySelector('[data-transfer-city]');
+    const result = estimate.querySelector('[data-transfer-result]');
+    function endpoints() {
+      return direction.value === 'from' ? ['Jaisalmer', city.value] : [city.value, 'Jaisalmer'];
+    }
+    function updateEstimate() {
+      const [from, to] = endpoints();
+      const { km, time, sedan, suv } = city.selectedOptions[0].dataset;
+      result.textContent = from + ' → ' + to + ' · About ' + km + ' km · ' + time + ' · Sedan ₹' + sedan + ' · SUV ₹' + suv;
+    }
+    direction.addEventListener('change', updateEstimate);
+    city.addEventListener('change', updateEstimate);
+    estimate.querySelector('[data-transfer-quote]').addEventListener('click', () => {
+      const [from, to] = endpoints();
+      for (const [name, location] of [['pickup', from], ['dropoff', to]]) {
+        const field = fields.namedItem(name);
+        field.value = location;
+        field.setCustomValidity('');
+      }
+      fields.namedItem('kind').value = 'Vehicle only';
+      fields.namedItem('route').value = '';
+    });
+    updateEstimate();
+    estimate.hidden = false;
+  }
+
   document.querySelectorAll('[data-car-route]').forEach((link) => {
     link.previousElementSibling.hidden = true;
     link.hidden = false;
@@ -52,11 +87,11 @@
     validateDates();
     if (!form.reportValidity()) return;
     target.searchParams.set('text', [
-      'Hello, I would like a quote for a Rajasthan trip.',
+      'Hello, I would like a quote for a private car or transfer.',
       'Package: ' + value('kind'),
       'Pickup: ' + value('pickup') + ' on ' + value('pickupDate'),
       value('pickupTime') && 'Pickup time (India time): ' + value('pickupTime'),
-      'Drop-off: ' + value('dropoff') + ' on ' + value('dropoffDate'),
+      'Drop-off: ' + value('dropoff') + ' on ' + (value('dropoffDate') || value('pickupDate')),
       'Passengers: ' + value('passengers'),
       'Luggage: ' + (value('luggage') || 'Not specified'),
       value('vehicle') && 'Vehicle preference: ' + value('vehicle'),

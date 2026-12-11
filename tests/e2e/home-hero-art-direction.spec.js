@@ -88,13 +88,16 @@ test('homepage hero art direction selects responsive images within asset budgets
       expect(fileBytes, viewport.expectedStem + ' must remain under its tracked-byte budget').toBeLessThanOrEqual(viewport.maxBytes);
       await expect(page.getByRole('heading', { level: 1, name: 'Wake up inside Jaisalmer Fort.', exact: true })).toBeVisible();
       await expect(page.locator('.hero-content > .eyebrow')).toContainText('Heritage stay');
-      await expect(page.locator('.hero-content > p:not(.eyebrow)')).toContainText('individually styled heritage room');
+      await expect(page.locator('.hero-content > p:not(.eyebrow, .home-guest-reviews)')).toContainText('individually styled heritage room');
       const primaryCta = page.locator('.hero-content a.button-primary');
-      await expect(primaryCta).toHaveText('Check rooms & rates');
+      await expect(primaryCta).toHaveText('Check availability');
       await expect(primaryCta).toHaveAttribute('href', /asiatech\.in\/booking_engine\/index3\?token=/);
       const secondaryCta = page.locator('.hero-content a.button-light');
-      await expect(secondaryCta).toHaveText('Explore the rooms');
-      await expect(secondaryCta).toHaveAttribute('href', 'room.php');
+      await expect(secondaryCta).toHaveText('View room rates');
+      await expect(secondaryCta).toHaveAttribute('href', 'room.php#room-rates');
+      const reviews = page.locator('.hero-content').getByRole('link', { name: 'Read guest reviews on Tripadvisor' });
+      await expect(reviews).toHaveAttribute('href', /^https:\/\/www\.tripadvisor\.com\/Hotel_Review-g297667-d633869-/);
+      await expect(reviews).toHaveAttribute('rel', /noopener/);
 
       const facts = page.locator('.home-hero-facts');
       await expect(facts).toBeVisible();

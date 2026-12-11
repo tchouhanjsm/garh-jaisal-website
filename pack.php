@@ -8,10 +8,10 @@ $canonical = $siteUrl . '/pack.php';
 $tanotWhatsAppUrl = rtrim((string) $siteConfig['whatsapp_url'], '/') . '?text=' . rawurlencode(
     'Hello, I would like to ask about a trip from Jaisalmer to Tanot Mata Temple. '
     . 'Travel date: [date]. Travellers: [number]. Pickup: [location]. '
-    . 'Please confirm availability, current visitor access, pickup and the total quote.'
+    . 'Please confirm availability, visitor access, pickup and whether the quote is per person or for the group.'
 );
 $visibleExperiences = array_filter($experiences, static function ($item) {
-    return ($item['status'] ?? 'live') === 'live' && ($item['duration_type'] ?? '') !== 'hub';
+    return ($item['status'] ?? 'live') === 'live' && (($item['duration_type'] ?? '') !== 'hub' || ($item['slug'] ?? '') === 'guided-jaisalmer-tour');
 });
 $desertItems = array_keys(array_filter($visibleExperiences, static function ($item) {
     return ($item['category'] ?? '') === 'desert';
@@ -107,6 +107,7 @@ require __DIR__ . '/include/page-head.php';
   <section class="section experience-map-section tour-comparison" id="experience-categories" aria-labelledby="experience-categories-title">
     <div class="site-shell">
       <h2 id="experience-categories-title">Compare popular tours</h2>
+      <p><a class="text-link" href="#stay-safari-packages">See Fort stay and safari packages →</a></p>
       <nav class="package-category-grid" aria-label="Tour categories">
         <a class="package-category-link" href="#desert-options">Desert safaris</a>
         <a class="package-category-link" href="#city-options">City and day tours</a>
@@ -142,6 +143,25 @@ require __DIR__ . '/include/page-head.php';
           endforeach; ?>
         </div>
       </section>
+    </div>
+  </section>
+
+  <section class="section packages-planning" id="stay-safari-packages" aria-labelledby="stay-safari-title">
+    <div class="site-shell">
+      <div class="section-head">
+        <div><h2 id="stay-safari-title">Stay in the Fort and explore the desert</h2><p>Choose how to split your nights. We confirm availability, transport, meals and the total package price for your dates.</p></div>
+      </div>
+      <div class="stay-safari-grid">
+        <?php foreach (require __DIR__ . '/include/stay-safari-packages.php' as $slug => $package): ?>
+          <article class="package-note">
+            <p class="eyebrow"><?= $htmlEscape($package['duration']) ?></p>
+            <h3><?= $htmlEscape($package['title']) ?></h3>
+            <p><?= $htmlEscape($package['nights']) ?></p>
+            <details><summary>Trip outline</summary><p><?= $htmlEscape($package['plan']) ?></p></details>
+            <a class="text-link" href="custom-itinerary.php?idea=<?= rawurlencode($slug) ?>" data-cta-id="stay-safari-<?= $htmlEscape($slug) ?>" data-cta-location="stay-safari-packages">Request a package quote <span class="sr-only">for <?= $htmlEscape($package['title']) ?></span></a>
+          </article>
+        <?php endforeach; ?>
+      </div>
     </div>
   </section>
 
@@ -261,9 +281,9 @@ require __DIR__ . '/include/page-head.php';
       <div class="packages-cta-inner">
         <p class="eyebrow">Need help choosing?</p>
         <h2>Tell us how much time you have in Jaisalmer.</h2>
-        <p>We can help you compare the desert and city experiences available for your dates.</p>
+        <p>Tell us your dates, group size and preferred tour. We’ll confirm what is available and whether the quote is per person or for the group.</p>
         <nav class="actions" aria-label="Related planning pages">
-          <a class="button button-primary" href="contact.php?topic=visit-planning">Ask about your dates</a>
+          <a class="button button-primary" href="contact.php?topic=visit-planning">Request a tour quote</a>
           <a class="button button-secondary" href="custom-itinerary.php?mode=rajasthan">Request a Rajasthan itinerary</a>
           <a class="button button-secondary" href="direction.php">Plan your arrival</a>
         </nav>

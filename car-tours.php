@@ -68,7 +68,7 @@ require __DIR__ . '/include/page-head.php';
       <h1>Explore Jaisalmer and plan your route.</h1>
       <p>Discover Jaisalmer on foot, with a guide or by private car. Plan transfers and longer journeys across Rajasthan and Delhi.</p>
       <div class="actions">
-        <a class="button button-primary" href="guided-jaisalmer-tour.php">Compare guided tours</a>
+        <a class="button button-primary" href="guided-jaisalmer-tour.php">See the free guided walk</a>
         <a class="button button-light" href="contact.php?topic=city-tour">Ask about arrangements</a>
       </div>
     </div>
@@ -82,7 +82,7 @@ require __DIR__ . '/include/page-head.php';
       <div class="car-city-route-grid">
         <a class="car-city-route" href="guided-jaisalmer-tour.php">
           <span class="car-city-route-number">01</span>
-          <span class="car-city-route-copy"><strong>A guided visit around Jaisalmer</strong><span>Compare the existing Fort walk, half-day and full-day options.</span></span>
+          <span class="car-city-route-copy"><strong>A guided visit around Jaisalmer</strong><span>Join the free daily walk at 9 am. Register at the hotel.</span></span>
           <span class="car-city-route-arrow" aria-hidden="true">→</span>
         </a>
         <a class="car-city-route" href="car-rental.php">
@@ -100,7 +100,7 @@ require __DIR__ . '/include/page-head.php';
         <div><p class="eyebrow">Existing pages</p><h2>Explore the current options.</h2></div>
       </div>
       <div class="experience-card-grid">
-        <article class="experience-card"><a href="guided-jaisalmer-tour.php"><div class="experience-card-media"><img src="img/j10.jpg" <?= gj_image_dimension_attributes('img/j10.jpg', '(max-width: 760px) 100vw, (max-width: 900px) 50vw, 33vw') ?> alt="Ornately carved sandstone architecture in Jaisalmer&#x27;s historic centre" loading="lazy" decoding="async"></div><div class="experience-card-copy"><p class="experience-card-kicker">Guided city tours</p><h2>Guided Jaisalmer Tours</h2><p>Compare the existing half-day and full-day guided tour options.</p><span>View guided city tours →</span></div></a></article>
+        <article class="experience-card"><a href="guided-jaisalmer-tour.php"><div class="experience-card-media"><img src="img/j10.jpg" <?= gj_image_dimension_attributes('img/j10.jpg', '(max-width: 760px) 100vw, (max-width: 900px) 50vw, 33vw') ?> alt="Ornately carved sandstone architecture in Jaisalmer&#x27;s historic centre" loading="lazy" decoding="async"></div><div class="experience-card-copy"><p class="experience-card-kicker">Guided city tours</p><h2>Free guided walk in Jaisalmer</h2><p>Starts daily at 9 am. Register at Garh Jaisal Haveli.</p><span>See how to join →</span></div></a></article>
         <article class="experience-card"><a href="city-tour.php"><div class="experience-card-media"><img src="img/j6.jpg" <?= gj_image_dimension_attributes('img/j6.jpg', '(max-width: 760px) 100vw, (max-width: 900px) 50vw, 33vw') ?> alt="A sandstone passageway in Jaisalmer&#x27;s historic centre" loading="lazy" decoding="async"></div><div class="experience-card-copy"><p class="experience-card-kicker">Fort walk</p><h2>A Walk inside Jaisalmer Fort</h2><p>Read about the existing fort walk and ask the hotel to confirm the current arrangements.</p><span>Explore the Fort walk →</span></div></a></article>
         <article class="experience-card"><a href="car-rental.php"><div class="experience-card-media"><img src="img/sleeping_under_stars/tour_3.jpeg" <?= gj_image_dimension_attributes('img/sleeping_under_stars/tour_3.jpeg', '(max-width: 760px) 100vw, (max-width: 900px) 50vw, 33vw') ?> alt="A jeep at a desert stop near Jaisalmer" loading="lazy" decoding="async"></div><div class="experience-card-copy"><p class="experience-card-kicker">Car arrangements</p><h2>Car for Arrival or a Desert Day</h2><p>Contact the hotel to confirm vehicle arrangements, route, availability and current price.</p><span>Ask about car arrangements →</span></div></a></article>
       </div>

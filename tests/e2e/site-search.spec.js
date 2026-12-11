@@ -8,7 +8,7 @@ test('site search returns practical links and works without JavaScript', async (
     await page.goto('/');
     const nav = page.getByRole('navigation', { name: 'Primary navigation' });
     expect(await nav.locator('.nav-link-group--main a').allTextContents()).toEqual([
-      'Rooms', 'The Haveli', 'Dining', 'Experiences', 'Journal',
+      'Rooms', 'The Haveli', 'Dining', 'Experiences', 'Private Transfers', 'Journal',
     ]);
     const header = page.getByRole('search', { name: 'Search the hotel website' });
     await header.getByRole('searchbox', { name: 'Search the site' }).fill('airport pickup');

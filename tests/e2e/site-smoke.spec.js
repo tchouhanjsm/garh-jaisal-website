@@ -243,7 +243,7 @@ test('rooftop menu CTA opens the in-page menu section', async ({ page }, testInf
 });
 
 
-test('experience availability CTAs carry live tour context into the enquiry form', async ({ page }, testInfo) => {
+test('tour quote CTAs carry the selected experience into the enquiry', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop-1280', 'Contextual enquiry journey is checked once');
   const scenarios = [
     {
@@ -252,37 +252,24 @@ test('experience availability CTAs carry live tour context into the enquiry form
       title: 'Sunset Camel Safari in Jaisalmer',
     },
     {
-      route: '/half-day-jaisalmer-tour.php',
-      slug: 'half-day-jaisalmer-tour',
-      title: 'Half-Day Guided Jaisalmer Tour',
+      route: '/cultural-safari.php',
+      slug: 'cultural-safari',
+      title: 'Cultural Desert Safari in Jaisalmer',
     },
   ];
 
   for (const scenario of scenarios) {
     await page.goto(scenario.route, { waitUntil: 'domcontentloaded' });
 
-    if (scenario.slug === 'half-day-jaisalmer-tour') {
-      const quoteLinks = page.getByRole('link', { name: 'Ask on WhatsApp' });
-      await expect(quoteLinks).toHaveCount(3);
-      for (const link of await quoteLinks.all()) {
-        await expect(link).toHaveAttribute('href', /^https:\/\/wa\.me\//);
-        await expect(link).toHaveAttribute('target', '_blank');
-        await expect(link).toHaveAttribute('rel', /noopener/);
-        const message = await link.evaluate(element => new URL(element.href).searchParams.get('text') || '');
-        expect(message).toContain(scenario.title);
-        expect(message).toContain('current price');
-      }
-      continue;
-    }
-
-    await expect(page.locator('.experience-hero').getByRole('link', { name: 'Ask about availability' }))
-      .toHaveAttribute('href', 'contact.php?experience=' + scenario.slug);
-    await expect(page.getByRole('link', { name: 'Contact us' }))
+    const heroQuote = page.locator('.experience-hero').getByRole('link', { name: 'Request a quote' });
+    await expect(heroQuote).toHaveAttribute('href', 'contact.php?experience=' + scenario.slug);
+    await expect(page.locator('.experience-cta').getByRole('link', { name: 'Request a quote' }))
       .toHaveAttribute('href', 'contact.php?experience=' + scenario.slug);
 
-    await page.goto('/contact.php?experience=' + scenario.slug, { waitUntil: 'domcontentloaded' });
+    await heroQuote.click();
     await expect(page.locator('.contact-experience-context')).toContainText(scenario.title);
-    await expect(page.locator('#message')).toHaveValue(new RegExp('about ' + scenario.title));
+    await expect(page.locator('#message')).toHaveValue(new RegExp('quote for ' + scenario.title));
+    await expect(page.locator('#message')).toHaveValue(/Travel date:.*Travellers:.*per person or for the group/);
   }
 });
 

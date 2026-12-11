@@ -10,7 +10,7 @@ test('Rooftop hero prioritises the existing table enquiry journey', async ({ pag
     expect(response.status()).toBeLessThan(400);
 
     const hero = page.locator('main.roof-page .restaurant-hero-copy');
-    const enquiry = hero.getByRole('link', { name: 'Book a table', exact: true });
+    const enquiry = hero.getByRole('link', { name: 'Request a table', exact: true });
     await expect(enquiry).toHaveAttribute('href', '#reserve');
     await expect(enquiry).toHaveAttribute('data-cta-id', 'enquiry-rooftop-table');
     await expect(enquiry).toHaveAttribute('data-cta-location', 'rooftop-dining-hero');
@@ -23,7 +23,7 @@ test('Rooftop hero prioritises the existing table enquiry journey', async ({ pag
 
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/roof.php', { waitUntil: 'domcontentloaded' });
-  await page.getByRole('link', { name: 'Book a table', exact: true }).click();
+  await page.getByRole('link', { name: 'Request a table', exact: true }).click();
   await expect(page).toHaveURL(/\/roof\.php#reserve$/);
   await expect(page.locator('#reserve h2')).toHaveText('Request a table.');
   await expect(page.locator('#reserve .restaurant-policy'))
@@ -34,7 +34,7 @@ test('Rooftop hero prioritises the existing table enquiry journey', async ({ pag
   await expect(time.locator('option').nth(2)).toHaveAttribute('value', '17:30');
   await expect(time.locator('option').last()).toHaveAttribute('value', '22:00');
 
-  const reserveTab = page.getByRole('tab', { name: 'Book a Table' });
+  const reserveTab = page.getByRole('tab', { name: 'Request a table' });
   await expect(reserveTab).toHaveAttribute('aria-selected', 'true');
   await reserveTab.press('ArrowLeft');
   const menuTab = page.getByRole('tab', { name: 'Menu', exact: true });

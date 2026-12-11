@@ -56,7 +56,7 @@ test('Rooms, Rooftop Dining and Car & City preserve the booking/FAQ experience',
 
   await page.goto('/roof.php', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('.restaurant-hero-copy .actions a').filter({ hasText: /^(?:View menu|Ask about the menu)$/ })).toHaveAttribute('href', '#menu');
-  const rooftopEnquiry = page.locator('.restaurant-hero-copy .actions a').filter({ hasText: 'Book a table' });
+  const rooftopEnquiry = page.locator('.restaurant-hero-copy .actions a').filter({ hasText: 'Request a table' });
   await expect(rooftopEnquiry).toHaveAttribute('href', '#reserve');
   await expect(rooftopEnquiry).toHaveAttribute('data-cta-id', 'enquiry-rooftop-table');
 

@@ -12,6 +12,7 @@ return [
         ['label' => 'The Haveli', 'url' => 'about.php', 'active' => ['about', 'gallery']],
         ['label' => 'Dining', 'url' => 'restaurant.php', 'active' => ['dining']],
         ['label' => 'Experiences', 'url' => 'pack.php', 'active' => ['packages']],
+        ['label' => 'Private Transfers', 'url' => 'car-rental.php', 'active' => ['transfers']],
         ['label' => 'Journal', 'url' => 'blog.php', 'active' => ['blog']],
     ],
     'utilities' => [

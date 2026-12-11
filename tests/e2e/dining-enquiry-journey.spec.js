@@ -60,7 +60,7 @@ test('rooftop table request and restaurant contextual enquiry remain distinct, s
   const roofResponse = await page.goto('/roof.php', { waitUntil: 'domcontentloaded' });
   expect(roofResponse).not.toBeNull();
   expect(roofResponse.status()).toBeLessThan(400);
-  const rooftopEnquiry = page.locator('.restaurant-hero-copy').getByRole('link', { name: 'Book a table', exact: true });
+  const rooftopEnquiry = page.locator('.restaurant-hero-copy').getByRole('link', { name: 'Request a table', exact: true });
   await expect(rooftopEnquiry).toHaveAttribute('href', '#reserve');
   await rooftopEnquiry.click();
   await expect(page).toHaveURL(/\/roof\.php#reserve$/);

@@ -1323,3 +1323,22 @@ main.thar-sunset-story--experience > .experience-hero-caption {
   gap: .4rem 1.5rem;
   padding-inline-start: 1.15rem;
 }
+
+.desert-safari-hero .experience-hero-overlay {
+  background: linear-gradient(180deg, transparent 18%, rgb(24 16 11 / 55%) 52%, rgb(24 16 11 / 94%) 100%);
+}
+
+.desert-safari-hero h1 {
+  max-width: 18ch;
+  text-wrap: balance;
+}
+
+@media (max-width: 760px) {
+  .desert-safari-hero .experience-hero-content {
+    padding-bottom: 5rem;
+  }
+  .desert-safari-hero .experience-hero-caption {
+    inset-inline: 1rem auto;
+    max-width: calc(100% - 2rem);
+  }
+}
