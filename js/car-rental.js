@@ -52,11 +52,11 @@
     validateDates();
     if (!form.reportValidity()) return;
     target.searchParams.set('text', [
-      'Hello, I would like a quote for a Rajasthan trip.',
+      'Hello, I would like a quote for a private car or transfer.',
       'Package: ' + value('kind'),
       'Pickup: ' + value('pickup') + ' on ' + value('pickupDate'),
       value('pickupTime') && 'Pickup time (India time): ' + value('pickupTime'),
-      'Drop-off: ' + value('dropoff') + ' on ' + value('dropoffDate'),
+      'Drop-off: ' + value('dropoff') + ' on ' + (value('dropoffDate') || value('pickupDate')),
       'Passengers: ' + value('passengers'),
       'Luggage: ' + (value('luggage') || 'Not specified'),
       value('vehicle') && 'Vehicle preference: ' + value('vehicle'),

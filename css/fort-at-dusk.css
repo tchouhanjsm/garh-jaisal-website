@@ -397,6 +397,17 @@ main.thar-sunset-story--rooms .rooms-hero-summary .at-a-glance__item { border-co
 .nav-link-group { display: flex; align-items: center; gap: clamp(.55rem, 1vw, 1.05rem); }
 .nav-link-group--utilities { border-inline-start: 1px solid var(--line-on-dark); padding-inline-start: 1rem; }
 .site-header .nav-link-group--utilities a { font-size: .79rem; }
+@media (min-width: 1081px) and (max-width: 1240px) {
+  .site-header .nav-inner { gap: .75rem; }
+  .site-header .brand { gap: .5rem; }
+  .site-header .brand img { width: 38px; height: 38px; flex-basis: 38px; }
+  .site-header .brand strong { font-size: 1rem; }
+  .site-header .main-nav { gap: .625rem; }
+  .site-header .nav-link-group { gap: .5rem; }
+  .site-header .nav-link-group--utilities { padding-inline-start: .625rem; }
+  .site-header .header-search { width: 94px; }
+  .site-header .nav-book { padding-inline: .75rem; }
+}
 @media (max-width: 1080px) {
   .nav-link-group { display: grid; gap: 0; }
   .nav-link-group--utilities {

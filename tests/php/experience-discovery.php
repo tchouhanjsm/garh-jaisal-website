@@ -27,9 +27,10 @@ foreach ($required as $path => $ids) {
             $loop = 'foreach ($items as $tourCardSlug)';
             $cardSource = (string) file_get_contents($root . '/include/ui/tour-comparison-card.php');
         }
+        $detailLabel = $path === 'desert-safari.php' ? 'View itinerary →' : 'More details →';
         if (strpos($source, $loop) === false
             || strpos($cardSource, 'experience-card-detail-cta') === false
-            || strpos($source, 'More details →') === false) {
+            || strpos($source, $detailLabel) === false) {
             $errors[] = $path . ': live experiences must be rendered from the registry with an explicit details-page CTA';
         }
         foreach ($ids as $id) {

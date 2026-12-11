@@ -26,11 +26,11 @@ $experiences = [
         'h1' => 'Desert Safari in Jaisalmer',
         'eyebrow' => 'Desert safari',
         'intro' => 'Choose a desert experience based on how much time you have, whether you want to return the same evening, and how you would like to spend the night.',
-        'hero_image' => 'img/desert3.jpg',
-        'hero_width' => 1366,
-        'hero_height' => 768,
-        'hero_alt' => 'Sand dunes in the Thar Desert near Jaisalmer',
-        'hero_caption' => 'A broad sweep of Thar Desert dunes sets the scene for sunset outings and overnight safari options from Jaisalmer.',
+        'hero_image' => 'img/sleeping_under_stars/tour_6.jpeg',
+        'hero_width' => 1280,
+        'hero_height' => 854,
+        'hero_alt' => 'Wind-rippled sand dunes with low desert scrub near Jaisalmer',
+        'hero_caption' => 'Thar Desert dunes near Jaisalmer.',
     ],
 
     'guided-jaisalmer-tour' => [

@@ -321,6 +321,12 @@ main.journal-archive .article-hero { padding-block: clamp(28px, 4.5vw, 58px); }
 .journal-archive .journal-topic-index a { border-radius: 999px; min-height: 44px; }
 .journal-archive .journal-search { margin-block: 0 1.25rem; }
 .journal-archive .blog-card--featured .blog-card-image { min-height: 0; aspect-ratio: 16 / 10; }
+#beyond-jaisalmer .article-next-card h3 { margin: 0 0 .5rem; }
+#beyond-jaisalmer .article-next-card a {
+  color: var(--brown);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
 .article-quick-answer {
   max-width: 64ch;
   padding: .75rem 1rem;

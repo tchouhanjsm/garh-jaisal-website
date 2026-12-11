@@ -17,7 +17,7 @@ test('one Heritage Room booking path and seven optional preferences remain acces
     await expect(cards.locator('.room-book, [data-room-compare-toggle]')).toHaveCount(0);
     await expect(page.locator('[data-room-finder]')).toHaveCount(0);
     await expect(page.getByRole('link', { name: 'View room rates' })).toHaveAttribute('href', '#room-rates');
-    await expect(page.locator('.rooms-hero').getByRole('link', { name: 'Read guest reviews on Tripadvisor' }))
+    await expect(page.locator('#room-rates').getByRole('link', { name: 'Read guest reviews on Tripadvisor' }))
       .toHaveAttribute('href', /^https:\/\/www\.tripadvisor\.com\/Hotel_Review-g297667-d633869-/);
     const rates = page.getByRole('region', { name: 'Heritage Room rates' });
     await expect(rates).toContainText('including taxes');

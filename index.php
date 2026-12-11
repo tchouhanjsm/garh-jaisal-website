@@ -206,6 +206,13 @@ require __DIR__ . '/include/page-head.php';
         </div>
       </article>
     </div>
+    <aside class="home-transfer-feature" aria-labelledby="home-transfer-title">
+      <div>
+        <h3 id="home-transfer-title">Private transfers</h3>
+        <p>Airport &amp; station pickups · Private cars across Rajasthan</p>
+      </div>
+      <a class="button button-secondary" href="car-rental.php#car-travel-quote">Request a transfer quote</a>
+    </aside>
     <nav class="actions home-journey-links" id="start-planning" aria-label="Explore and plan your visit">
       <a class="text-link" href="blog.php">Read the Jaisalmer Journal →</a>
       <a class="text-link" href="rajasthan-tours.php">Explore Rajasthan journeys →</a>

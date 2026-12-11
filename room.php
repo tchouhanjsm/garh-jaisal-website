@@ -95,7 +95,7 @@ require __DIR__ . '/include/page-head.php';
         <p class="eyebrow">Stay inside Jaisalmer Fort</p>
         <h1 id="rooms-page-title">Find your room inside Jaisalmer Fort.</h1>
         <p class="rooms-hero-lede">
-          In the standard setup, each Heritage Room has a king-size bed and sleeps up to <?= (int) $heritageRoom['max_guests'] ?> guests.
+          Each Heritage Room has a king-size bed and sleeps up to <?= (int) $heritageRoom['max_guests'] ?> guests.
         </p>
         <div class="rooms-hero-actions">
           <a class="button button-primary" href="<?= htmlspecialchars($bookingUrl, ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener" data-cta-id="booking-rooms-hero" data-cta-location="rooms-hero">Check availability</a>
@@ -103,8 +103,6 @@ require __DIR__ . '/include/page-head.php';
         </div>
         <p class="rooms-hero-note">Inside Jaisalmer Fort · Ground and first-floor rooms</p>
         <p class="rooms-hero-guide">
-          <a href="<?= htmlspecialchars($siteConfig['hotel_tripadvisor_url'], ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener">Read guest reviews on Tripadvisor <span aria-hidden="true">↗</span></a>
-          <span aria-hidden="true"> · </span>
           <a href="book-rooms-in-jaisalmer.php">How direct booking works <span aria-hidden="true">→</span></a>
           <span aria-hidden="true"> · </span>
           <a href="booking-policy.php#cancellation-policy">Cancellation policy</a>
@@ -181,6 +179,7 @@ require __DIR__ . '/include/page-head.php';
       <div class="room-rate-actions">
         <a class="button button-primary" href="<?= htmlspecialchars($bookingUrl, ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener" data-cta-id="booking-rooms-rates" data-cta-location="rooms-rate-section">Check availability</a>
         <a class="text-link" href="contact.php?topic=stay">Ask about an extra bed <span aria-hidden="true">→</span></a>
+        <a class="text-link" href="<?= htmlspecialchars($siteConfig['hotel_tripadvisor_url'], ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener">Read guest reviews on Tripadvisor <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </section>

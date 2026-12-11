@@ -48,6 +48,13 @@ test.describe('Editorial publication and reader journey', () => {
       await expect(target).toHaveClass(/blog-card/);
       await expect(target.locator(':scope > a[href]')).toHaveCount(1);
     }
+    await expect(topicNav.getByRole('link', { name: 'Plan beyond Jaisalmer' })).toHaveAttribute('href', '#beyond-jaisalmer');
+    const widerPlanning = page.getByRole('region', { name: 'Plan beyond Jaisalmer' });
+    await expect(widerPlanning.getByRole('link', { name: 'Official e-Arrival Card' }))
+      .toHaveAttribute('href', 'https://indianvisaonline.gov.in/earrival/');
+    await expect(widerPlanning.getByRole('link', { name: 'Plan a Rajasthan journey' })).toHaveAttribute('href', 'rajasthan-tours.php');
+    await expect(widerPlanning.getByRole('link', { name: 'Request a transfer quote' }))
+      .toHaveAttribute('href', 'car-rental.php#car-travel-quote');
 
     const guideCards = page.locator('.blog-grid > .blog-card');
     expect(await guideCards.count()).toBeGreaterThanOrEqual(12);

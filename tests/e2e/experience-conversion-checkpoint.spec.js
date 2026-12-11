@@ -105,3 +105,19 @@ test('experience conversion checkpoint stays within viewport and keeps usable ac
     expect(box?.height ?? 0, 'checkpoint actions must meet a 44px touch target').toBeGreaterThanOrEqual(44);
   }
 });
+
+test('the desert safari caption clears both hero actions on small screens', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop-1280', 'The mobile width matrix runs once.');
+
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto('/desert-safari.php', { waitUntil: 'domcontentloaded' });
+    await page.evaluate(() => document.fonts.ready);
+    const hero = page.locator('.desert-safari-hero');
+    const caption = await hero.locator('.experience-hero-caption').boundingBox();
+    const actions = await hero.locator('.experience-hero-actions').boundingBox();
+    expect(caption).not.toBeNull();
+    expect(actions).not.toBeNull();
+    expect(actions.y + actions.height, 'Both actions must clear the caption at ' + width + 'px').toBeLessThanOrEqual(caption.y);
+  }
+});

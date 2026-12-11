@@ -5,7 +5,7 @@ $errors = [];
 $required = [
     'index.php' => ['Wake up inside Jaisalmer Fort.', 'Heritage stay · Inside Jaisalmer Fort', 'home-hero-facts', 'View room rates', 'room.php#room-rates', 'id="arrival-guide"', 'Check availability', 'guided-jaisalmer-tour.php', 'sunset-camel-safari.php', 'booking-home-final'],
     'about.php' => ['The story of Garh Jaisal Haveli.', 'Good hospitality begins before you arrive.', 'conversion-promise'],
-    'desert-safari.php' => ['Find the Jaisalmer desert safari that fits your trip.', 'desert-options', 'conversion-checklist', 'Confirm my safari details'],
+    'desert-safari.php' => ['Sunset on the dunes. A night in the Thar.', 'desert-options', 'conversion-checklist', 'Confirm my safari details'],
     'guided-jaisalmer-tour.php' => ['See Jaisalmer with a guide, at your pace.', 'guided-options', 'Plan my guided tour'],
     'city-tour.php' => ['Guided walk inside Jaisalmer Fort', 'Ask about route, guide'],
     'room.php' => ['Find your room inside Jaisalmer Fort.'],

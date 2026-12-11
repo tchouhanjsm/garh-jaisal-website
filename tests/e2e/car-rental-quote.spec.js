@@ -1,5 +1,45 @@
 const { test, expect } = require('@playwright/test');
 
+test('private transfers are easy to find and fit the desktop and mobile navigation', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop-1280', 'Exercise the navigation breakpoints in one test.');
+
+  for (const width of [320, 1081, 1241, 1280]) {
+    await page.setViewportSize({ width, height: 840 });
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    const menu = page.getByRole('button', { name: 'Open navigation' });
+    if (width === 320) {
+      await menu.click();
+    } else {
+      const bounds = await page.locator('.nav-inner').evaluate(header => [
+        '.brand', '.nav-link-group--main', '.nav-link-group--utilities', '.header-search', '.nav-book',
+      ].map(selector => {
+        const { left, right } = header.querySelector(selector).getBoundingClientRect();
+        return { left, right };
+      }));
+      for (let index = 1; index < bounds.length; index++) {
+        expect(bounds[index].left, 'Adjacent header controls fit at ' + width + 'px')
+          .toBeGreaterThanOrEqual(bounds[index - 1].right - 1);
+      }
+    }
+    const nav = page.getByRole('navigation', { name: 'Primary navigation' });
+    await expect(nav.getByRole('link', { name: 'Private Transfers', exact: true })).toBeVisible();
+    const homeTransfer = page.getByRole('complementary', { name: 'Private transfers' });
+    await expect(homeTransfer).toContainText('Airport & station pickups');
+    await expect(homeTransfer).toContainText('Private cars across Rajasthan');
+    await expect(homeTransfer.getByRole('link', { name: 'Request a transfer quote' }))
+      .toHaveAttribute('href', 'car-rental.php#car-travel-quote');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width + 1);
+  }
+
+  const transferLink = page.getByRole('navigation', { name: 'Primary navigation' })
+    .getByRole('link', { name: 'Private Transfers', exact: true });
+  await transferLink.click();
+  await expect(page).toHaveURL(/\/car-rental\.php$/);
+  await expect(transferLink).toHaveAttribute('aria-current', 'page');
+  await expect(page.getByRole('link', { name: 'Request a transfer quote' }))
+    .toHaveAttribute('href', '#car-travel-quote');
+});
+
 test('prepares a Delhi Airport return quote with the selected package', async ({ page, context, baseURL }, testInfo) => {
   test.skip(!['mobile-320', 'desktop-1280'].includes(testInfo.project.name), 'Check the quote on narrow mobile and desktop.');
   const origin = new URL(baseURL).origin;
@@ -64,13 +104,24 @@ test('prepares a Delhi Airport return quote with the selected package', async ({
   }
 });
 
-test('vehicle-only choice is preselected and direct WhatsApp remains available without JavaScript', async ({ page, browser, baseURL }, testInfo) => {
+test('a same-day vehicle quote needs one date and direct WhatsApp works without JavaScript', async ({ page, browser, baseURL }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop-1280', 'Check the alternate choice and no-script fallback once.');
   const origin = new URL(baseURL).origin;
   await page.route(url => url.origin !== origin, route => route.abort());
   await page.goto('/car-rental.php', { waitUntil: 'domcontentloaded' });
   await page.getByRole('link', { name: 'Enquire about a vehicle' }).click();
   await expect(page.getByLabel('What would you like?')).toHaveValue('Vehicle only');
+  await page.getByLabel('Pickup location').fill('Jaisalmer Airport');
+  await page.getByLabel('Drop-off location').fill('Fort Parking');
+  await page.getByLabel('Pickup date').fill('2099-01-10');
+  await page.getByLabel('Passengers').fill('2');
+  let draft;
+  await page.route('https://wa.me/**', async route => {
+    draft = new URL(route.request().url()).searchParams.get('text');
+    await route.fulfill({ body: 'Synthetic transfer enquiry' });
+  });
+  await page.getByRole('button', { name: 'Continue to WhatsApp' }).click();
+  await expect.poll(() => draft).toContain('Drop-off: Fort Parking on 2099-01-10');
 
   const context = await browser.newContext({ baseURL, javaScriptEnabled: false });
   try {

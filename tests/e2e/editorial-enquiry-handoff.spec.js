@@ -5,7 +5,7 @@ const guideCases = [
   { route: '/how-to-reach-jaisalmer.php', topic: 'arrival', label: 'Arrival arrangements', messageMatch: /check-in date/i, whatsapp: 'how to reach jaisalmer and enter the fort', context: 'arrival' },
   { route: '/jaisalmer-desert-safari-packing-list.php', topic: 'desert-packing', label: 'Desert safari preparation', messageMatch: /packing considerations/i, whatsapp: 'packing for a jaisalmer desert safari' },
   { route: '/jaisalmer-fort-guide.php', topic: 'fort-guide', label: 'Jaisalmer Fort visit', messageMatch: /guide availability/i, whatsapp: 'planning a visit to jaisalmer fort' },
-  { route: '/desert-safari-guide.php', topic: 'desert-safari', label: 'Jaisalmer desert safari', messageMatch: /Preferred style: sunset return or overnight/i, whatsapp: 'choosing a jaisalmer desert safari' },
+  { route: '/desert-safari-guide.php', topic: 'desert-safari', label: 'Jaisalmer desert safari', messageMatch: /Preferred safari:.*per person or for the group/i, whatsapp: 'choosing a jaisalmer desert safari' },
   { route: '/jaisalmer-2-day-itinerary.php', topic: 'two-day-itinerary', label: 'Two-day Jaisalmer itinerary', messageMatch: /two-day visit/i, whatsapp: 'a two-day jaisalmer itinerary' },
   { route: '/jaisalmer-3-day-itinerary.php', topic: 'three-day-itinerary', label: 'Three-day Jaisalmer itinerary', messageMatch: /three-day visit/i, whatsapp: 'a three-day jaisalmer itinerary' },
   { route: '/jaisalmer-honeymoon-guide.php', topic: 'honeymoon', label: 'Couples and honeymoon planning', messageMatch: /this enquiry does not reserve anything/i, whatsapp: 'a couples trip to jaisalmer' },

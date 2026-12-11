@@ -1,9 +1,9 @@
 <?php
-$activePage = 'packages';
+$activePage = 'transfers';
 $siteConfig = require __DIR__ . '/include/site-config.php';
 $whatsappUrl = rtrim($siteConfig['whatsapp_url'], '/');
 $carWhatsAppUrl = $whatsappUrl . '?text=' . rawurlencode(
-    'Hello, I would like a quote for a Rajasthan trip. Package: [car with hotels or vehicle only]. '
+    'Hello, I would like a quote for a private car or transfer. Package: [car with hotels or vehicle only]. '
     . 'Pickup date and location: [add details]. Drop-off date and location: [add details]. '
     . 'Places or route: [add stops]. Travellers: [add number]. Luggage: [add details]. '
     . 'Please confirm availability, what the quote includes and the total price.'
@@ -69,11 +69,11 @@ require __DIR__ . '/include/page-head.php';
   <nav class="section" aria-label="Breadcrumb"><div class="site-shell"><a href="car-tours.php">← Car &amp; City Tours</a></div></nav>
   <section class="page-hero tour-detail-hero car-service-hero">
     <div class="site-shell page-hero-inner">
-      <p class="eyebrow">Pickup and return at Delhi Airport</p>
+      <p class="eyebrow">Private car service</p>
       <h1>Private airport transfers and intercity cars</h1>
-      <p>Ask about pickup from Delhi Airport, Jaisalmer airport or the railway station. Share where you’re going, your travel dates and luggage so we can quote for a suitable car.</p>
+      <p>Request a Jaisalmer airport or railway station pickup, an intercity transfer, or a Delhi Airport return through Rajasthan.</p>
       <div class="actions">
-        <a class="button button-primary" href="#car-travel-quote">Request a travel quote</a>
+        <a class="button button-primary" href="#car-travel-quote">Request a transfer quote</a>
         <a class="button button-outline" href="direction.php">Directions to the haveli</a>
       </div>
     </div>
@@ -131,7 +131,7 @@ require __DIR__ . '/include/page-head.php';
         <label>Pickup location <input name="pickup" type="text" maxlength="120" required placeholder="e.g. Delhi Airport"></label>
         <label>Pickup date <input name="pickupDate" type="date" required></label>
         <label>Drop-off location <input name="dropoff" type="text" maxlength="120" required placeholder="e.g. Delhi Airport"></label>
-        <label>Drop-off date <input name="dropoffDate" type="date" required></label>
+        <label>Drop-off date (if different) <input name="dropoffDate" type="date"></label>
         <label>Passengers <input name="passengers" type="number" min="1" step="1" inputmode="numeric" required></label>
         <label>Luggage (optional) <input name="luggage" type="text" maxlength="120" placeholder="e.g. 2 suitcases"></label>
         <label>Pickup time (optional, India time) <input name="pickupTime" type="time"></label>
