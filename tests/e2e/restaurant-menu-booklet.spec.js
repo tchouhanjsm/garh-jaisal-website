@@ -79,6 +79,25 @@ test('restaurant only publishes approved menu content and keeps the booklet usab
   await search.clear();
   await expect(status).toHaveText('Page 1 of 4 · Breakfast');
 
+  const diet = booklet.getByLabel('Dietary filter');
+  await expect(diet.locator('option')).toHaveText(['Any dietary label', 'Vegetarian', 'Non-vegetarian']);
+  await diet.selectOption('vegetarian');
+  await expect(booklet.locator('[data-menu-diet="Vegetarian"]:visible').first()).toBeVisible();
+  await expect(booklet.locator('.restaurant-dish:not([data-menu-diet="Vegetarian"]):visible')).toHaveCount(0);
+  await search.fill('Ker Sangri');
+  await expect(status).toHaveText('1 dish found');
+  await links.first().click();
+  await expect(status).toHaveText('No dishes found');
+  await expect(links.first()).toHaveAttribute('aria-current', 'location');
+  await booklet.getByRole('button', { name: 'Clear filters' }).click();
+  await expect(diet).toHaveValue('');
+  await expect(search).toHaveValue('');
+  await expect(dishRows.filter({ visible: true })).toHaveCount(38);
+  await diet.selectOption('non-vegetarian');
+  await expect(booklet.locator('[data-menu-diet="Non-vegetarian"]:visible').first()).toBeVisible();
+  await expect(booklet.locator('.restaurant-dish:not([data-menu-diet="Non-vegetarian"]):visible')).toHaveCount(0);
+  await booklet.getByRole('button', { name: 'Clear filters' }).click();
+
   await links.last().click();
   expect(new URL(page.url()).hash).toBe('#chicken-mutton');
   await expect(pages.filter({ visible: true })).toHaveCount(1);
@@ -113,7 +132,8 @@ test('restaurant only publishes approved menu content and keeps the booklet usab
   await expect(dalFry).toContainText('Vegetarian');
   const lalMaas = dishRows.filter({ has: page.getByRole('heading', { name: 'Lal Maas', exact: true, includeHidden: true }) });
   await expect(lalMaas).toContainText('₹700');
-  await expect(lalMaas).toContainText('Non-vegetarian');
+  await expect(lalMaas).toHaveAttribute('data-menu-diet', 'Non-vegetarian');
+  await expect(lalMaas).toContainText('Contains meat');
   const rooftopResponse = await page.goto('/roof.php#drinks-light-bites', { waitUntil: 'domcontentloaded' });
   expect(rooftopResponse.ok()).toBe(true);
   await expect(booklet).toHaveClass(/is-enhanced/);

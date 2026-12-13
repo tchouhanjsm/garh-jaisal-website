@@ -239,8 +239,13 @@ function gj_contact_context_return_url(array $context, string $error = ''): stri
     ) {
         $query[$type === 'topic' ? 'topic' : $type] = $slug;
     }
-    if (in_array($error, ['captcha', 'invalid', 'send', 'config', 'storage', 'retry-later'], true)) {
+    if (in_array($error, ['captcha', 'invalid', 'stay-details', 'send', 'config', 'storage', 'retry-later'], true)) {
         $query['error'] = $error;
     }
     return 'contact.php' . ($query ? '?' . http_build_query($query, '', '&', PHP_QUERY_RFC3986) : '');
+}
+
+function gj_contact_requires_stay_details(string $type, string $slug): bool
+{
+    return in_array($type, ['room', 'rooms'], true) || ($type === 'topic' && $slug === 'stay');
 }

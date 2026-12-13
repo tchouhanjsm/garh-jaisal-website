@@ -35,6 +35,12 @@ test('car service page shows confirmed vehicles, routes, driver languages and fa
   await expect(page.getByRole('heading', { name: 'Car with hotel stays' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Vehicle only' })).toBeVisible();
   await expect(page.locator('main')).toContainText('SUV');
+  const vehicles = page.getByRole('region', { name: 'Choose a vehicle' });
+  for (const model of ['Toyota Etios sedan', 'Toyota Innova Crysta', 'Force Tempo Traveller minibus']) {
+    const photo = vehicles.getByRole('img', { name: model, exact: true });
+    await photo.scrollIntoViewIfNeeded();
+    expect(await photo.evaluate(image => image.decode().then(() => image.naturalWidth))).toBeGreaterThan(0);
+  }
   await expect(page.locator('main')).toContainText('sedan');
   await expect(page.locator('main')).toContainText('Hindi and English');
   await expect(page.locator('.car-route-ideas')).toContainText('These are sample city combinations.');
@@ -59,6 +65,10 @@ test('legacy tours redirect to the free daily guided walk', async ({ page }) => 
   await expect(page.locator('main')).toContainText('9 am every day');
   await expect(page.locator('main')).toContainText('2.5 hours');
   await expect(page.locator('main')).toContainText('English only');
+  await expect(page.locator('#guided-options .heritage-trail h3')).toHaveText([
+    'Garh Jaisal Haveli', 'Jain temples', 'Fort lanes', 'Old-city streets',
+    'Historic havelis', 'Fort Square or Fort Gate',
+  ]);
   await page.getByRole('link', { name: 'How to join' }).click();
   await expect(page.locator('#guided-registration')).toContainText('Sign up in person at Garh Jaisal Haveli');
 

@@ -27,7 +27,7 @@ $faqItems = [
     ['question' => "Can I check the menu before visiting?", 'answer' => $menuOwnerConfirmed
         ? "See the Menu tab and confirm current dishes and prices with the hotel."
         : "Use the Menu tab to ask the hotel about current dishes, prices and dietary options."],
-    ['question' => "How do I check table availability?", 'answer' => "Dinner is served {$dinnerHoursLabel}, with last seating at {$lastSeatingLabel}. Use the Request a table tab to send a request. The hotel must confirm availability. For same-day enquiries, call or WhatsApp the hotel."],
+    ['question' => "How do I check table availability?", 'answer' => "The kitchen is open {$kitchenHoursLabel}, with last orders at {$lastOrderLabel}. Online table requests are for dinner from {$dinnerRequestsFromLabel}. Use the Request a table tab to send an email enquiry or open a WhatsApp draft. Wait for the hotel to confirm your date and time. For same-day enquiries, call or WhatsApp the hotel."],
     ['question' => "Can I request a candlelight dinner inside Jaisalmer Fort?", 'answer' => "Yes. Use the Request a table tab to ask Garh Jaisal’s Kitchen about a rooftop candlelight dinner. The hotel will confirm availability and dinner details for your date."],
 ];
 $page = [
@@ -77,7 +77,7 @@ require __DIR__ . '/include/page-head.php';
         <p class="eyebrow">Rooftop dining · Jaisalmer Fort</p>
         <h1>Garh Jaisal’s Kitchen</h1>
         <p>Candlelight dinners overlooking the sandstone rooftops, palace and lake.</p>
-        <p class="restaurant-hours">Dinner <?= e($dinnerHoursLabel) ?> · Last seating <?= e($lastSeatingLabel) ?></p>
+        <p class="restaurant-hours">Kitchen open <?= e($kitchenHoursLabel) ?> · Last order <?= e($lastOrderLabel) ?></p>
         <div class="actions">
           <a class="button button-primary" href="#menu"><?= $menuOwnerConfirmed ? 'View menu' : 'Ask about the menu' ?></a>
           <a class="button button-light" href="#reserve" data-cta-id="enquiry-rooftop-table" data-cta-location="rooftop-dining-hero">Request a table</a>

@@ -2,15 +2,16 @@
 
 require_once __DIR__ . '/lead-storage.php';
 
-$dinnerHours = (require __DIR__ . '/guest-booking-facts.php')['dinner'];
+$kitchenHours = (require __DIR__ . '/guest-booking-facts.php')['kitchen'];
 $formatDinnerTime = static function (string $time): string {
     return DateTimeImmutable::createFromFormat('!H:i', $time)->format('g:i A');
 };
-$dinnerHoursLabel = $formatDinnerTime($dinnerHours['opens']) . '–' . $formatDinnerTime($dinnerHours['closes']);
-$lastSeatingLabel = $formatDinnerTime($dinnerHours['last_seating']);
+$kitchenHoursLabel = $formatDinnerTime($kitchenHours['opens']) . '–' . $formatDinnerTime($kitchenHours['closes']);
+$lastOrderLabel = $formatDinnerTime($kitchenHours['last_order']);
+$dinnerRequestsFromLabel = $formatDinnerTime($kitchenHours['dinner_requests_from']);
 $dinnerSlots = [];
-$slot = DateTimeImmutable::createFromFormat('!H:i', $dinnerHours['opens']);
-while ($slot->format('H:i') <= $dinnerHours['last_seating']) {
+$slot = DateTimeImmutable::createFromFormat('!H:i', $kitchenHours['dinner_requests_from']);
+while ($slot->format('H:i') <= $kitchenHours['last_order']) {
     $dinnerSlots[] = $slot->format('H:i');
     $slot = $slot->modify('+30 minutes');
 }
@@ -31,10 +32,9 @@ function gj_dining_send_email(string $recipient, string $subject, string $body, 
 }
 
 $waLink = $whatsappUrl . '?text=' . rawurlencode(
-    'Hello, I would like to enquire about a table at ' . $restaurant['name']
-    . '. Preferred date: [add date]. Preferred time: [add time]. Number of guests: [add number].'
-    . ' Please confirm table availability, menu options and prices,'
-    . ' and available dietary options for my preferred date.'
+    'Hello, I’d like to request a table at ' . $restaurant['name'] . ".\n"
+    . "Preferred date: [add date]\nPreferred time: [add time]\nGuests: [add number]\n"
+    . 'Please let me know if you can confirm the table.'
 );
 
 $errors = [];
@@ -44,7 +44,6 @@ $reservationEmailNotified = false;
 $old = [
     'name' => '',
     'email' => '',
-    'whatsapp' => '',
     'date' => '',
     'time' => '',
     'guests' => '2',
@@ -97,7 +96,6 @@ if ($method === 'POST') {
         $errors['form'] = 'Your session expired. Please reload the page and try again.';
     }
 
-    $phone = preg_replace('/[^0-9+]/', '', $old['whatsapp']);
     $timezone = new DateTimeZone('Asia/Kolkata');
     $now = new DateTimeImmutable('now', $timezone);
     $today = $now->format('Y-m-d');
@@ -110,10 +108,7 @@ if ($method === 'POST') {
     if ($old['name'] === '' || $nameLength > 80) {
         $errors['name'] = 'Enter your name.';
     }
-    if (!preg_match('/^\+?[0-9]{10,15}$/', $phone)) {
-        $errors['whatsapp'] = 'Enter a valid WhatsApp number.';
-    }
-    if ($old['email'] !== '' && !filter_var($old['email'], FILTER_VALIDATE_EMAIL)) {
+    if (strlen($old['email']) > 120 || !filter_var($old['email'], FILTER_VALIDATE_EMAIL)) {
         $errors['email'] = 'Enter a valid email address.';
     }
     if (!$validDate || $old['date'] < $today) {
@@ -121,7 +116,7 @@ if ($method === 'POST') {
     }
     $validDinnerSlot = in_array($old['time'], $dinnerSlots, true);
     if (!$validDinnerSlot) {
-        $errors['time'] = 'Choose a dinner time from ' . $formatDinnerTime($dinnerHours['opens']) . ' to ' . $lastSeatingLabel . '.';
+        $errors['time'] = 'Choose a dinner time from ' . $dinnerRequestsFromLabel . ' to ' . $lastOrderLabel . '.';
     }
     if (!preg_match('/^(?:[1-9]|1[0-9]|20)$/D', $old['guests'])) {
         $errors['guests'] = 'Guests must be between 1 and 20.';
@@ -165,7 +160,7 @@ if ($method === 'POST') {
             'restaurant_reservation',
             [
                 'name' => $old['name'],
-                'phone' => $phone,
+                'phone' => '',
                 'email' => $old['email'],
                 'requested_date' => $old['date'],
                 'requested_time' => $old['time'],
@@ -174,13 +169,13 @@ if ($method === 'POST') {
                 'consent' => true,
             ],
             (string) ($_SERVER['REMOTE_ADDR'] ?? ''),
-            $phone,
-            ['max_per_ip' => 8, 'max_per_phone' => 3, 'duplicate_window_seconds' => 300]
+            '',
+            ['max_per_ip' => 8, 'max_per_email' => 3, 'duplicate_window_seconds' => 300]
         );
 
         if (empty($leadResult['ok'])) {
             $errors['form'] = ($leadResult['error'] ?? '') === 'rate_limited'
-                ? 'Too many requests have been received from this connection or number today. Please call or message the hotel.'
+                ? 'Too many requests have been received from this connection or email today. Please call or message the hotel.'
                 : 'We could not securely record the request. Please call or message the hotel so your enquiry is not lost.';
         } else {
             $reservationReference = $leadResult['reference'];
@@ -199,8 +194,7 @@ if ($method === 'POST') {
             $body = "A new restaurant table enquiry was recorded. This is not a confirmed booking.\n\n"
                 . "Reference: {$reservationReference}\n"
                 . "Name: {$old['name']}\n"
-                . "WhatsApp: {$phone}\n"
-                . "Email: " . ($old['email'] ?: '-') . "\n"
+                . "Reply by email: {$old['email']}\n"
                 . "Preferred date: {$old['date']}\n"
                 . "Preferred time: {$old['time']}\n"
                 . "Guests: {$old['guests']}\n"
@@ -218,9 +212,7 @@ if ($method === 'POST') {
             if (filter_var($hotelEmail, FILTER_VALIDATE_EMAIL) !== false && !preg_match('/[\r\n]/', $hotelEmail)) {
                 $headers .= 'From: ' . $hotelEmail . "\r\n";
             }
-            if ($old['email'] !== '' && filter_var($old['email'], FILTER_VALIDATE_EMAIL) !== false) {
-                $headers .= 'Reply-To: ' . str_replace(["\r", "\n"], '', $old['email']) . "\r\n";
-            }
+            $headers .= 'Reply-To: ' . $old['email'] . "\r\n";
 
             foreach ($recipients as $recipient) {
                 if (gj_dining_send_email($recipient, $subject, $body, $headers)) {
@@ -229,11 +221,11 @@ if ($method === 'POST') {
             }
             gj_record_lead_event($reservationReference, $reservationEmailNotified ? 'owner_notification_sent' : 'owner_notification_failed');
 
-            if ($reservationEmailNotified && $old['email'] !== '' && filter_var($old['email'], FILTER_VALIDATE_EMAIL) !== false) {
+            if ($reservationEmailNotified) {
                 $guestSubject = 'We received your table enquiry - ' . $reservationReference;
                 $guestBody = "Thank you for contacting Garh Jaisal's Kitchen.\n\n"
                     . "Your enquiry reference is {$reservationReference}. This is not a confirmed booking. "
-                    . "The hotel must confirm current service hours and availability before the table is reserved.\n\n"
+                    . "Please wait for a separate email from the hotel confirming your date and time.\n\n"
                     . "For urgent confirmation, call {$hotelPhoneDisplay} or contact the hotel on WhatsApp.";
                 $guestHeaders = "MIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\n";
                 if (filter_var($hotelEmail, FILTER_VALIDATE_EMAIL) !== false) {

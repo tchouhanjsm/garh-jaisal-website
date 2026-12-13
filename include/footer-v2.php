@@ -10,7 +10,7 @@ $footerBookingUrl = (string) ($siteConfig['booking_url'] ?? '');
 $footerNavData = require __DIR__ . '/nav-data.php';
 $footerNav = $footerNavData['footer'];
 ?>
-<footer class="site-footer"<?= !empty($isJapanese) ? ' lang="en"' : '' ?>>
+<footer class="site-footer"<?= (!empty($isJapanese) || !empty($isLocalizedJournal)) ? ' lang="en"' : '' ?>>
   <div class="footer-fort-art" aria-hidden="true"></div>
   <div class="site-shell footer-grid">
     <div>
@@ -50,6 +50,8 @@ $footerNav = $footerNavData['footer'];
       <a href="contact.php" data-cta-id="enquiry-footer" data-cta-location="footer-contact">Send an enquiry →</a>
     </div>
   </div>
+
+  <?php require __DIR__ . '/ui/footer-review-award.php'; ?>
 
   <div class="site-shell footer-bottom">
     <span>© <?= date('Y') ?> Hotel Garh Jaisal Haveli</span>

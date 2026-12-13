@@ -23,6 +23,13 @@ const ROUTES_ADDED_AFTER_FROZEN_HEAD_BASELINE = [
   '/how-to-reach-jaisalmer-ja.php',
   '/india-esim-guide.php',
   '/golden-triangle-jaisalmer-guide.php',
+  '/rajasthan-travel-guide.php',
+  '/first-trip-to-india-guide.php',
+  '/jaipur-travel-guide.php',
+  '/jodhpur-travel-guide.php',
+  '/udaipur-travel-guide.php',
+  '/jaisalmer-history-guide.php',
+  '/top-rajasthan-palaces.php',
   '/jaisalmer-desert-safari-packing-list.php',
   '/jaisalmer-havelis-guide.php',
   '/jaisalmer-food-guide.php',
@@ -319,11 +326,13 @@ test('sitemap head output matches the reviewed public-page metadata baseline', a
   // those routes strict against accidental metadata drift; the current 404 status
   // and generic not-found head are asserted below and in seo.spec.js. The artifact
   // still records the current private-route status.
+  const isFrozenRoute = route => !ROUTES_ADDED_AFTER_FROZEN_HEAD_BASELINE.includes(route)
+    && !/-(?:ja|ko|th)\.php$/.test(route);
   const frozenBaseline = {
     ...snapshot,
     draftAndHiddenPages: [],
-    sitemapRoutes: snapshot.sitemapRoutes.filter(route => !ROUTES_ADDED_AFTER_FROZEN_HEAD_BASELINE.includes(route)),
-    pageHeads: snapshot.pageHeads.filter(head => !ROUTES_ADDED_AFTER_FROZEN_HEAD_BASELINE.includes(head.route)),
+    sitemapRoutes: snapshot.sitemapRoutes.filter(isFrozenRoute),
+    pageHeads: snapshot.pageHeads.filter(head => isFrozenRoute(head.route)),
   };
   const expectedBaseline = { ...expected, draftAndHiddenPages: [] };
   const comparable = normalizeSocialImageValues(compactSnapshot(frozenBaseline));

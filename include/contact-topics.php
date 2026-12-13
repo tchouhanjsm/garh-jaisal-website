@@ -3,7 +3,7 @@
 return [
     'stay' => [
         'label' => 'Room details and booking terms',
-        'message' => 'Hello, I am considering a stay at Garh Jaisal Haveli. My travel dates are: [add dates]. Room I am considering: [add room name]. Please confirm the maximum occupancy, bed configuration, room dimensions, bathroom and access details for this room. Please also confirm the current check-in/check-out times, cancellation policy, early-arrival access or luggage-storage options, and the current rate and availability for my dates.',
+        'message' => 'Hello, I’d like to check Heritage Room availability and the total rate for my stay.',
     ],
     'transport-service' => [
         'label' => 'Transport service',

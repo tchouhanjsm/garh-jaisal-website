@@ -33,7 +33,7 @@ test('server-rejected restaurant requests link each validation error to its fiel
 
   // novalidate intentionally sends this synthetic invalid request to the PHP validators.
   await form.locator('#name').fill('');
-  await form.locator('#whatsapp').fill('not-a-phone');
+  await form.locator('#email').fill('not-an-email');
   await form.locator('#date').fill('2020-01-01');
   await form.locator('#time').selectOption('');
   await form.locator('#guests').fill('0');
@@ -41,11 +41,11 @@ test('server-rejected restaurant requests link each validation error to its fiel
   // the PHP validator receives 501 characters and its server-side guard is exercised.
   await form.locator('#note').evaluate(element => element.removeAttribute('maxlength'));
   await form.locator('#note').fill('x'.repeat(501));
-  await form.getByRole('button', { name: 'Request a table' }).click();
+  await form.getByRole('button', { name: 'Send email enquiry' }).click();
 
   const checks = [
     ['name', 'Enter your name.'],
-    ['whatsapp', 'Enter a valid WhatsApp number.'],
+    ['email', 'Enter a valid email address.'],
     ['date', 'Choose today or a future date.'],
     ['time', 'Choose a dinner time from 5:00 PM to 10:00 PM.'],
     ['guests', 'Guests must be between 1 and 20.'],
@@ -63,7 +63,6 @@ test('server-rejected restaurant requests link each validation error to its fiel
   }
   await expect(form.locator('#name')).toBeFocused();
   await expect(form.locator('#name')).toHaveAttribute('autocomplete', 'name');
-  await expect(form.locator('#whatsapp')).toHaveAttribute('autocomplete', 'tel');
   await expect(form.locator('#email')).toHaveAttribute('autocomplete', 'email');
   await expect(form.locator('#time option').nth(1)).toHaveAttribute('value', '17:00');
   await expect(form.locator('#time option').last()).toHaveAttribute('value', '22:00');
@@ -81,7 +80,7 @@ test('restaurant form start and submit attempt events exclude personal fields an
   await expect(form).toBeVisible();
 
   await form.locator('#name').focus();
-  await form.locator('#whatsapp').focus();
+  await form.locator('#email').focus();
   let events = await readTrackedEvents(page);
   const start = expectRoutedOnce(events, 'restaurant_enquiry_start');
   expect(start.utm_source).toBe('google');
@@ -91,7 +90,7 @@ test('restaurant form start and submit attempt events exclude personal fields an
   // Prevent the POST after the delegated listener observes it. This verifies event semantics
   // without delivering synthetic form data or depending on mail() in CI.
   await form.evaluate(element => element.addEventListener('submit', event => event.preventDefault(), { capture: true }));
-  await form.getByRole('button', { name: 'Request a table' }).click();
+  await form.getByRole('button', { name: 'Send email enquiry' }).click();
   events = await readTrackedEvents(page);
   expectRoutedOnce(events, 'restaurant_enquiry_start');
   const attempt = expectRoutedOnce(events, 'restaurant_request_attempt');
@@ -105,7 +104,7 @@ test('restaurant rejects malformed dates and fractional guests without PHP error
   await page.goto('/restaurant.php');
   const token = await page.locator('input[name=csrf]').inputValue();
   for (const date of ['2099-02-30', '2099-01-01\u0000bad', 'tomorrow']) {
-    const response = await page.request.post('/restaurant.php', { form: { csrf: token, name: 'Synthetic validation only', whatsapp: 'invalid', date, time: '22:30', guests: '1.5', consent: '1' } });
+    const response = await page.request.post('/restaurant.php', { form: { csrf: token, name: 'Synthetic validation only', email: 'invalid', date, time: '22:30', guests: '1.5', consent: '1' } });
     expect(response.status()).toBe(200);
     const body = await response.text();
     expect(body).toContain('restaurant-error-date');

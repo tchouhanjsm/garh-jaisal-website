@@ -1,11 +1,16 @@
   <section id="reserve" class="section restaurant-reserve">
     <div class="site-shell restaurant-reserve-grid">
-      <div>
+      <div class="restaurant-enquiry-channels">
         <p class="eyebrow eyebrow-light">Table enquiry</p>
         <h2>Request a table.</h2>
-        <p>Dinner <?= e($dinnerHoursLabel) ?> · Last seating <?= e($lastSeatingLabel) ?>.</p>
-        <p>For same-day enquiries, call <a href="tel:<?= e($hotelPhone) ?>"><?= e($hotelPhoneDisplay) ?></a> or message us on WhatsApp.</p>
-        <a class="button button-light" href="<?= e($waLink) ?>" target="_blank" rel="noopener" data-cta-id="whatsapp-restaurant-reserve" data-cta-location="restaurant-reservation">Message on WhatsApp</a>
+        <p>Kitchen open <?= e($kitchenHoursLabel) ?> · Last order <?= e($lastOrderLabel) ?>.</p>
+        <p>Choose email or WhatsApp. Your table is reserved once the hotel confirms your date and time.</p>
+        <div class="restaurant-enquiry-whatsapp">
+          <h3>Request by WhatsApp</h3>
+          <p>Open a draft, add your date, time and party size, then send it to the hotel.</p>
+          <a class="button button-light" href="<?= e($waLink) ?>" target="_blank" rel="noopener" data-cta-id="whatsapp-restaurant-reserve" data-cta-location="restaurant-reservation">Open WhatsApp draft <span aria-hidden="true">↗</span></a>
+        </div>
+        <p>For daytime or same-day enquiries, call <a href="tel:<?= e($hotelPhone) ?>"><?= e($hotelPhoneDisplay) ?></a> or message the hotel on WhatsApp.</p>
       </div>
 
       <div class="restaurant-form-card">
@@ -14,9 +19,9 @@
             <h3>Request recorded.</h3>
             <p>Your table enquiry reference is <strong><?= e($reservationReference) ?></strong>. This is not a confirmed booking; the hotel must confirm table availability.</p>
             <?php if ($reservationEmailNotified): ?>
-              <p>The hotel was notified by email. For urgent confirmation, call or message us on WhatsApp.</p>
+              <p>Wait for an email from the hotel confirming your date and time. For urgent requests, call or use WhatsApp.</p>
             <?php else: ?>
-              <p>Automated email notification could not be confirmed. Please call <a href="tel:<?= e($hotelPhone) ?>"><?= e($hotelPhoneDisplay) ?></a> or message the hotel on WhatsApp and quote your reference to make sure the request is seen.</p>
+              <p>Automated email notification could not be confirmed. Please <a href="mailto:<?= e($hotelEmail) ?>">email the hotel directly</a>, call or use WhatsApp. Include your enquiry reference.</p>
             <?php endif; ?>
           </div>
         <?php elseif (!$showReservationForm): ?>
@@ -30,6 +35,8 @@
             </div>
           </div>
         <?php else: ?>
+          <h3 class="restaurant-email-title">Request by email</h3>
+          <p class="restaurant-email-note">Online requests are for dinner from <?= e($dinnerRequestsFromLabel) ?>. The hotel replies to the email you enter.</p>
           <?php if (isset($errors['form'])): ?>
             <p class="restaurant-error" role="alert"><?= e($errors['form']) ?></p>
           <?php endif; ?>
@@ -41,8 +48,7 @@
             <?php
             $fields = [
                 ['name', 'Name *', 'text', 'required autocomplete="name"'],
-                ['whatsapp', 'WhatsApp number *', 'tel', 'required autocomplete="tel" inputmode="tel"'],
-                ['email', 'Email', 'email', 'autocomplete="email"'],
+                ['email', 'Email *', 'email', 'required maxlength="120" autocomplete="email"'],
                 ['date', 'Date *', 'date', 'required min="' . (new DateTimeImmutable('now', new DateTimeZone('Asia/Kolkata')))->format('Y-m-d') . '" autocomplete="off"'],
                 ['time', 'Preferred time *', 'select', 'required'],
                 ['guests', 'Guests *', 'number', 'required min="1" max="20" inputmode="numeric" autocomplete="off"'],
@@ -77,7 +83,7 @@
             <?php endforeach; ?>
 
             <div class="restaurant-field <?= isset($errors['note']) ? 'has-error' : '' ?>">
-              <label for="note">Special note (optional)</label>
+              <label for="note">Dietary or other requests (optional)</label>
               <textarea id="note" name="note" maxlength="500" rows="3" <?= isset($errors['note']) ? 'aria-invalid="true" aria-describedby="restaurant-error-note"' : 'aria-describedby="restaurant-note-help"' ?>><?= e($old['note']) ?></textarea>
               <?php if (isset($errors['note'])): ?><small id="restaurant-error-note"><?= e($errors['note']) ?></small><?php else: ?><small id="restaurant-note-help">Up to 500 characters. Please do not include payment details.</small><?php endif; ?>
             </div>
@@ -90,8 +96,8 @@
               <?php if (isset($errors['consent'])): ?><small id="restaurant-error-consent"><?= e($errors['consent']) ?></small><?php endif; ?>
             </div>
 
-            <p class="restaurant-policy">Your request is not a confirmed booking. The hotel must confirm availability before a table is reserved. If you need an immediate answer, call or message the hotel.</p>
-            <button class="button button-primary" type="submit">Request a table</button>
+            <p class="restaurant-policy">This is a table enquiry, not a confirmed booking. Please wait for the hotel to confirm your date and time.</p>
+            <button class="button button-primary" type="submit">Send email enquiry</button>
           </form>
         <?php endif; ?>
       </div>

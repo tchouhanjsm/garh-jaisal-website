@@ -47,6 +47,7 @@ $experienceRendererSource = $readFile($root . '/include/experience-page.php');
 $rendererUsesSharedHead = strpos($experienceRendererSource, 'page-head.php') !== false;
 $editorialGuideRendererSource = $readFile($root . '/include/editorial-guide-page.php');
 $editorialGuideRendererUsesSharedHead = strpos($editorialGuideRendererSource, 'page-head.php') !== false;
+$editorialArchiveRendererUsesSharedHead = strpos($readFile($root . '/include/editorial-archive-page.php'), 'page-head.php') !== false;
 
 // 1. Basic SEO tags. Pages using the shared renderer are validated through
 // their configuration contract and rendered-browser regression tests.
@@ -54,7 +55,8 @@ foreach ($public as $file) {
     $name = basename($file);
     $source = $readFile($file);
     $usesExperienceRenderer = strpos($source, 'experience-page.php') !== false && $rendererUsesSharedHead;
-    $usesEditorialGuideRenderer = strpos($source, 'editorial-guide-page.php') !== false && $editorialGuideRendererUsesSharedHead;
+    $usesEditorialGuideRenderer = (strpos($source, 'editorial-guide-page.php') !== false && $editorialGuideRendererUsesSharedHead)
+        || (strpos($source, 'editorial-archive-page.php') !== false && $editorialArchiveRendererUsesSharedHead);
     $usesSharedHead = strpos($source, 'include/page-head.php') !== false || $usesExperienceRenderer || $usesEditorialGuideRenderer;
     $missing = [];
 
@@ -95,7 +97,8 @@ foreach ($public as $file) {
     if (!$usesSharedHead && strpos($source, 'experience-page.php') !== false && $rendererUsesSharedHead) {
         $usesSharedHead = true;
     }
-    if (!$usesSharedHead && strpos($source, 'editorial-guide-page.php') !== false && $editorialGuideRendererUsesSharedHead) {
+    if (!$usesSharedHead && ((strpos($source, 'editorial-guide-page.php') !== false && $editorialGuideRendererUsesSharedHead)
+        || (strpos($source, 'editorial-archive-page.php') !== false && $editorialArchiveRendererUsesSharedHead))) {
         $usesSharedHead = true;
     }
 

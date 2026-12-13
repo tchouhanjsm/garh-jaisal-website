@@ -47,6 +47,12 @@ for (const route of routes) {
     await expect(footerBooking).toHaveAttribute('target', '_blank');
     await expect(footerBooking).toHaveAttribute('rel', /noopener/);
 
+    const reviews = page.locator('.site-footer #guest-reviews');
+    await expect(reviews.getByRole('img', { name: /Traveller Review Awards 2026/ })).toHaveCount(1);
+    await expect(reviews.getByText('Booking.com Traveller Review Awards 2026 · 9.6/10')).toBeVisible();
+    await expect(reviews.locator('iframe[title="Tripadvisor guest ratings"]')).toHaveCount(1);
+    await expect(reviews.getByRole('link', { name: 'Read reviews on Tripadvisor' })).toHaveAttribute('href', /tripadvisor/);
+
     const dimensions = await page.evaluate(() => ({
       viewport: document.documentElement.clientWidth,
       document: document.documentElement.scrollWidth,

@@ -74,7 +74,7 @@ require __DIR__ . '/include/page-head.php';
     <div class="site-shell page-hero-inner">
       <p class="eyebrow">Guided Fort walk</p>
       <h1>Guided walk inside Jaisalmer Fort</h1>
-      <p>Explore the living Fort on foot, with a route that may include Jain temples, the Palace Museum and heritage streets subject to current access and opening rules. Confirm the guide, route and any entry fees before you set out.</p>
+      <p>Follow a private guide through the Fort lanes, with planned stops at the Jain temples and Palace Museum. Entry depends on opening hours and visitor rules.</p>
       <div class="actions">
         <a class="button button-primary" href="<?= htmlspecialchars($walkWhatsAppUrl, ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener">Ask about route, guide &amp; price on WhatsApp</a>
         <a class="button button-outline" href="guided-jaisalmer-tour.php">See the free daily walk</a>
@@ -85,8 +85,8 @@ require __DIR__ . '/include/page-head.php';
   <section class="section tour-service-section" aria-labelledby="fort-walk-stops-title">
     <div class="site-shell">
       <div class="section-head">
-        <div><p class="eyebrow">The planned route</p><h2 id="fort-walk-stops-title">Three ways to experience the Fort.</h2></div>
-        <p>The order, entry access and any admission charges should be confirmed against opening hours and visitor rules for your date.</p>
+        <div><p class="eyebrow">The planned route</p><h2 id="fort-walk-stops-title">What you’ll see on the private walk</h2></div>
+        <p>The planned route starts with the Jain temples, continues to the Palace Museum and finishes in the Fort lanes.</p>
       </div>
       <div class="tour-service-grid">
         <article class="tour-service-card">
@@ -97,7 +97,7 @@ require __DIR__ . '/include/page-head.php';
         <article class="tour-service-card">
           <span class="tour-service-index" aria-hidden="true">02</span>
           <h3>Palace Museum</h3>
-          <p>Include the Palace Museum in the planned heritage walk; confirm opening hours, access and any admission fee before the visit.</p>
+          <p>Continue to the Palace Museum inside the Fort. When open, look for the carved stonework and views across the old city.</p>
         </article>
         <article class="tour-service-card">
           <span class="tour-service-index" aria-hidden="true">03</span>

@@ -124,14 +124,49 @@ require __DIR__ . '/include/page-head.php';
     </div>
   </section>
 
-  <section class="section transfer-vehicles" aria-labelledby="transfer-vehicles-title">
+  <section id="vehicles" class="section transfer-vehicles" aria-labelledby="transfer-vehicles-title">
     <div class="site-shell">
-      <div class="section-head"><div><h2 id="transfer-vehicles-title">Choose a vehicle</h2><p>Share your passenger count and luggage so we can confirm a suitable vehicle.</p></div></div>
-      <div class="transfer-vehicle-grid">
-        <article class="car-offer"><h3>Sedan</h3><p>For airport pickups and private transfers with light luggage.</p><a class="text-link" href="#car-travel-quote" data-car-vehicle="Sedan">Request a sedan →</a></article>
-        <article class="car-offer"><h3>SUV</h3><p>For travellers who want more luggage room on longer drives.</p><a class="text-link" href="#car-travel-quote" data-car-vehicle="SUV">Request an SUV →</a></article>
-        <article class="car-offer"><h3>Minivan, Tempo Traveller or Urbania</h3><p>Ask about a larger vehicle for your group. Seats, luggage space and model depend on availability.</p><a class="text-link" href="#car-travel-quote" data-car-vehicle="Minivan, Tempo Traveller or Urbania">Request a group vehicle →</a></article>
+      <div class="section-head">
+        <div>
+          <h2 id="transfer-vehicles-title">Choose a vehicle</h2>
+          <p>Photos show example models. Share your passenger count and luggage so we can confirm a suitable vehicle.</p>
+        </div>
       </div>
+      <div class="transfer-vehicle-grid">
+        <article class="car-offer transfer-vehicle">
+          <img src="img/transport/toyota-etios.webp" <?= gj_image_dimension_attributes('img/transport/toyota-etios.webp', '(max-width: 760px) 100vw, 33vw') ?> alt="Toyota Etios sedan" loading="lazy" decoding="async">
+          <div class="transfer-vehicle-copy">
+            <h3>Sedan</h3>
+            <p><strong>Toyota Etios or similar.</strong> For airport pickups and private transfers with light luggage.</p>
+            <a class="text-link" href="#car-travel-quote" data-car-vehicle="Sedan">Request a sedan →</a>
+          </div>
+        </article>
+        <article class="car-offer transfer-vehicle">
+          <img src="img/transport/toyota-innova-crysta.webp" <?= gj_image_dimension_attributes('img/transport/toyota-innova-crysta.webp', '(max-width: 760px) 100vw, 33vw') ?> alt="Toyota Innova Crysta" loading="lazy" decoding="async">
+          <div class="transfer-vehicle-copy">
+            <h3>SUV</h3>
+            <p><strong>Toyota Innova or similar.</strong> For travellers who want more luggage room on longer drives.</p>
+            <a class="text-link" href="#car-travel-quote" data-car-vehicle="SUV">Request an SUV →</a>
+          </div>
+        </article>
+        <article class="car-offer transfer-vehicle">
+          <img src="img/transport/force-traveller.webp" <?= gj_image_dimension_attributes('img/transport/force-traveller.webp', '(max-width: 760px) 100vw, 33vw') ?> alt="Force Tempo Traveller minibus" loading="lazy" decoding="async">
+          <div class="transfer-vehicle-copy">
+            <h3>Minivan, Tempo Traveller or Urbania</h3>
+            <p>For groups. Seats, luggage space and model depend on availability.</p>
+            <a class="text-link" href="#car-travel-quote" data-car-vehicle="Minivan, Tempo Traveller or Urbania">Request a group vehicle →</a>
+          </div>
+        </article>
+      </div>
+      <details class="transfer-photo-credits">
+        <summary>Vehicle photo credits</summary>
+        <ul>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Toyota_Etios_top_left_front.jpg">Toyota Etios</a> by Lingeswaran Marimuthukumar, edited by Mr.choppers. <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Toyota_Innova_Crysta_2.4_Z_front_right.jpg">Toyota Innova Crysta</a> by Premnath Kudva. <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Force_Traveller_Luxury.jpg">Force Traveller Luxury</a> by वंपायर, edited by Mr.choppers. <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>.</li>
+        </ul>
+        <p>Photos resized for the web.</p>
+      </details>
     </div>
   </section>
 

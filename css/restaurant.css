@@ -307,8 +307,6 @@
 .restaurant-mark.is-vegetarian{ color:#28652b; }
 .restaurant-mark.is-non-vegetarian{ color:#8a382c; }
 .restaurant-mark.is-non-vegetarian::after{ border-radius:0; clip-path:polygon(50% 0,100% 100%,0 100%); }
-.restaurant-mark.is-vegan{ color:#1c5b47; }
-.restaurant-mark.is-vegan::after{ border-radius:7px 0 7px 0; transform:rotate(-12deg); }
 
 .restaurant-dish :is(h4,h5){
   margin:0 0 4px;
@@ -617,9 +615,19 @@
 .restaurant-instagram-panel > p:not(.eyebrow):not(.restaurant-instagram-wordmark) { color:var(--muted); line-height:1.65; }
 .restaurant-instagram-panel .button { min-height:46px; max-width:100%; white-space:normal; text-align:center; }
 .restaurant-instagram-note { margin:18px 0 0; font-size:.8rem; }
-.restaurant-menu-search { max-width:26rem; margin-block:1rem; color:var(--ink); }
+.restaurant-menu-search:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 22rem) minmax(0, 13rem) auto;
+  justify-content: start;
+  align-items: end;
+  gap: .75rem;
+  margin-block: 1rem;
+  color: var(--ink);
+}
+
+.restaurant-menu-search [hidden] { display: none; }
 .restaurant-menu-search label { display:block; margin-bottom:.35rem; font-weight:650; }
-.restaurant-menu-search input {
+.restaurant-menu-search :is(input, select) {
   width:100%; min-height:44px; padding:.55rem .75rem; border:1px solid #a69374;
   border-radius:6px; background:#fffaf0; color:inherit; font:inherit;
 }
@@ -675,6 +683,19 @@
 .restaurant-map-qr-card a { min-height:44px; display:inline-flex; align-items:center; justify-content:center; line-height:1.4; }
 @media (max-width:900px) { .restaurant-gallery-social,.restaurant-find-grid { grid-template-columns:minmax(0,1fr); } .restaurant-instagram-panel { min-height:240px; } }
 @media (max-width:600px) {
+  .restaurant-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .restaurant-tabs a {
+    justify-content: center;
+    padding-inline: .55rem;
+    text-align: center;
+  }
+  .restaurant-menu-search:not([hidden]) {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .restaurant-menu-search > div:first-child { grid-column: 1 / -1; }
   .restaurant-booklet-turn[data-menu-top]{ width:100%; }
   .restaurant-booklet-turn [data-menu-page-status]{ flex:1; text-align:center; }
   .restaurant-menu-booklet button{ padding-inline:9px; }
@@ -832,3 +853,143 @@
 @media (prefers-reduced-motion: reduce) {
   .restaurant-trip-planner * { scroll-behavior: auto; transition: none !important; animation: none !important; }
 }
+
+.restaurant-signatures {
+  display: grid;
+  margin-block: 1.25rem clamp(2rem, 5vw, 3.5rem);
+  border-block: 1px solid var(--line);
+  padding-block: clamp(1rem, 3vw, 2rem);
+}
+
+.restaurant-signatures-intro h3,
+.restaurant-full-menu h3 {
+  margin: 0;
+  font-size: clamp(1.55rem, 3vw, 2.25rem);
+}
+
+.restaurant-signatures-intro p {
+  margin: .35rem 0 .65rem;
+  color: var(--muted);
+}
+
+.restaurant-signature-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-content: start;
+  column-gap: clamp(1rem, 3vw, 2rem);
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.restaurant-signature-list > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .5rem;
+  align-items: baseline;
+  padding-block: .8rem;
+  border-block-start: 1px solid var(--line);
+}
+
+.restaurant-signature-list h4 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.restaurant-signature-list p {
+  margin: .2rem 0;
+  color: var(--muted);
+}
+
+.restaurant-signature-list .restaurant-diet-badge {
+  margin-top: .25rem;
+}
+
+.restaurant-signatures,
+.restaurant-full-menu {
+  scroll-margin-top: 7rem;
+}
+
+.restaurant-full-menu .restaurant-diet-key {
+  margin-top: .6rem;
+}
+
+.restaurant-diet-icon {
+  display: inline-block;
+  width: 1.05rem;
+  height: 1.05rem;
+  flex: none;
+  background: currentColor;
+  mask: var(--diet-icon) center / contain no-repeat;
+}
+
+.restaurant-diet-icon.is-vegetarian {
+  color: #28652b;
+  --diet-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20c0-4 3-7 8-9M6 16C2 8 12 7 19 3c2 10-2 16-9 16-2 0-3-1-4-3Z'/%3E%3C/svg%3E");
+}
+
+.restaurant-diet-icon.is-vegan {
+  color: #1c5b47;
+  --diet-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21V10m0 4C6 14 4 10 4 7c6 0 8 3 8 7Zm0-4c0-5 3-7 8-7 0 5-3 7-8 7ZM8 21h8'/%3E%3C/svg%3E");
+}
+
+.restaurant-diet-icon.is-meat {
+  color: #8a382c;
+  --diet-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 15 6 18a2 2 0 1 1-2 2 2 2 0 1 1 2-3l2-3c-1-2 0-5 2-7 3-4 8-5 10-2 2 3 0 7-3 9-3 2-5 2-8 1Z'/%3E%3C/svg%3E");
+}
+
+.restaurant-signature-photo {
+  grid-column: 1 / -1;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 60%;
+}
+
+.restaurant-food-caption {
+  font-size: .85rem;
+}
+
+.restaurant-moments {
+  padding-block: clamp(1.5rem, 4vw, 3rem);
+}
+
+.restaurant-moments-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.restaurant-moments-grid li {
+  padding-block: .85rem;
+  border-top: 1px solid var(--line);
+}
+
+.restaurant-moments-grid h3,
+.restaurant-moments-grid p { margin: 0; }
+.restaurant-moments-grid p { margin: .35rem 0 .55rem; color: var(--muted); }
+
+@media (max-width: 680px) {
+  .restaurant-signature-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.restaurant-enquiry-whatsapp {
+  margin-block: 1.25rem;
+  padding-block: 1rem;
+  border-block: 1px solid currentColor;
+}
+
+.restaurant-enquiry-whatsapp h3,
+.restaurant-email-title { margin: 0; font-size: 1.45rem; }
+
+.restaurant-enquiry-whatsapp p,
+.restaurant-reserve .restaurant-email-note { margin: .35rem 0 .9rem; }
+
+.restaurant-reserve .restaurant-email-note { color: var(--muted); }
+.restaurant-reserve .restaurant-notice a[href^="mailto:"] { color: var(--ink); }

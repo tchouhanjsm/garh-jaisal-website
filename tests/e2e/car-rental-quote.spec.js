@@ -5,6 +5,7 @@ test('private transfers are easy to find and fit the desktop and mobile navigati
 
   for (const width of [320, 1081, 1241, 1280]) {
     await page.setViewportSize({ width, height: 840 });
+    await page.mouse.move(3, 110);
     await page.goto('/', { waitUntil: 'domcontentloaded' });
     const menu = page.getByRole('button', { name: 'Open navigation' });
     if (width === 320) {
@@ -22,7 +23,19 @@ test('private transfers are easy to find and fit the desktop and mobile navigati
       }
     }
     const nav = page.getByRole('navigation', { name: 'Primary navigation' });
-    await expect(nav.getByRole('link', { name: 'Private Transfers', exact: true })).toBeVisible();
+    const experiences = nav.getByRole('link', { name: 'Experiences', exact: true });
+    const submenu = nav.getByRole('button', { name: 'Experiences submenu' });
+    await expect(experiences).toBeVisible();
+    if (width === 320) {
+      await submenu.click();
+    } else {
+      await experiences.hover();
+    }
+    await expect(submenu).toHaveAttribute('aria-expanded', 'true');
+    await expect(nav.getByRole('link', { name: 'Private transport', exact: true })).toHaveAttribute('href', 'car-rental.php');
+    await expect(nav.getByRole('link', { name: 'Journal', exact: true })).toHaveAttribute('href', 'blog.php');
+    await page.keyboard.press('Escape');
+    await expect(submenu).toHaveAttribute('aria-expanded', 'false');
     const homeTransfer = page.getByRole('complementary', { name: 'Private transfers' });
     await expect(homeTransfer).toContainText('Airport & station pickups');
     await expect(homeTransfer).toContainText('Private cars across Rajasthan');
@@ -32,10 +45,12 @@ test('private transfers are easy to find and fit the desktop and mobile navigati
   }
 
   const transferLink = page.getByRole('navigation', { name: 'Primary navigation' })
-    .getByRole('link', { name: 'Private Transfers', exact: true });
+    .getByRole('link', { name: 'Experiences', exact: true });
   await transferLink.click();
+  const categories = page.getByRole('navigation', { name: 'Tour categories' });
+  await expect(categories.getByRole('link', { name: 'Travel journal' })).toHaveAttribute('href', 'blog.php');
+  await categories.getByRole('link', { name: 'Private transfers' }).click();
   await expect(page).toHaveURL(/\/car-rental\.php$/);
-  await expect(transferLink).toHaveAttribute('aria-current', 'page');
   await expect(page.getByRole('link', { name: 'Request a transfer quote' }))
     .toHaveAttribute('href', '#car-travel-quote');
 });

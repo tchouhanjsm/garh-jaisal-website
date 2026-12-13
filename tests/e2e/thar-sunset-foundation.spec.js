@@ -47,7 +47,7 @@ test('Fort at Dusk tokens, CTA contrast and responsive navigation remain usable'
     await navToggle.click();
     await expect(nav).toBeVisible();
     await expect(nav.getByRole('link', { name: 'Rooms', exact: true })).toHaveAttribute('href', 'room.php');
-    await expect(nav.getByRole('link', { name: 'Journal', exact: true })).toHaveAttribute('href', 'blog.php');
+    await expect(nav.getByRole('link', { name: 'Experiences', exact: true })).toHaveAttribute('href', 'pack.php');
     await expect(nav.locator('.nav-sub-toggle')).toHaveCount(0);
   } else {
     await expect(navToggle).toBeHidden();

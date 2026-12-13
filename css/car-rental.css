@@ -93,3 +93,33 @@
 .transfer-vehicle-grid { grid-template-columns: minmax(0, 1fr); }
   .transfer-estimate .button { justify-self: start; }
 }
+
+.transfer-vehicles { scroll-margin-top: 7rem; }
+
+.transfer-vehicle {
+  align-content: stretch;
+  grid-template-rows: auto 1fr;
+  gap: 0;
+  padding: 0;
+}
+
+.transfer-vehicle img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.transfer-vehicle-copy {
+  display: grid;
+  align-content: start;
+  gap: .6rem;
+  min-width: 0;
+  padding: clamp(1rem, 2.5vw, 1.6rem);
+}
+
+.transfer-photo-credits {
+  margin-top: 1rem;
+  font-size: .85rem;
+}

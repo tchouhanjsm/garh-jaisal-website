@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/include/session.php';
+require_once __DIR__ . '/include/enquiry-context.php';
 
 $activePage = 'contact';
 $siteConfig = require __DIR__ . '/include/site-config.php';
@@ -17,7 +18,8 @@ if (!is_string($errorKey)) {
 $errorMessages = [
     'retry-later' => 'Please wait 30 seconds before trying again.',
     'captcha' => 'The security check did not pass. Please complete it and try again.',
-    'invalid' => 'Please check your name, email, and message, then try again.',
+    'invalid' => 'Please check the required fields, including your phone number, then try again.',
+    'stay-details' => 'Enter valid check-in and check-out dates and the number of rooms. Check-out must be after check-in.',
     'send' => 'We could not send your message. Please call or email the hotel instead.',
     'config' => 'The contact form is temporarily unavailable. Please call or email the hotel instead.',
     'storage' => 'We could not securely record this enquiry. Please call or message the hotel instead.',
@@ -177,6 +179,11 @@ if ($contactExperience !== null) {
     $contactContextType = 'topic';
     $contactContextSlug = $contactTopicKey;
 }
+
+$requiresStayDetails = gj_contact_requires_stay_details($contactContextType, $contactContextSlug);
+$showStayDetails = $requiresStayDetails || $contactContextType === 'general';
+$maxRoomCount = $showStayDetails ? count(require __DIR__ . '/include/rooms-data.php') : 0;
+$todayInJaisalmer = (new DateTimeImmutable('now', new DateTimeZone('Asia/Kolkata')))->format('Y-m-d');
 
 $prefilledMessage = '';
 if ($contactExperience !== null) {
@@ -363,18 +370,18 @@ require __DIR__ . '/include/page-head.php';
           <?php if ($contactExperience !== null): ?>
             <p class="contact-experience-context" data-experience-slug="<?= htmlspecialchars((string) $contactExperience['slug'], ENT_QUOTES, 'UTF-8') ?>">Quote request for <strong><?= htmlspecialchars($contactExperience['h1'], ENT_QUOTES, 'UTF-8') ?></strong>. Add your travel date and group size. We’ll confirm whether the price is per person or for the group.</p>
           <?php elseif ($contactRooms !== []): ?>
-            <p class="contact-rooms-context" data-room-slugs="<?= htmlspecialchars(implode(',', $contactRoomSlugs), ENT_QUOTES, 'UTF-8') ?>">Room shortlist enquiry: <strong><?= htmlspecialchars(implode(', ', $contactRoomNames), ENT_QUOTES, 'UTF-8') ?></strong>. Review the draft message below and add your travel dates or any specific questions. The hotel will confirm current availability and rates.</p>
+            <p class="contact-rooms-context" data-room-slugs="<?= htmlspecialchars(implode(',', $contactRoomSlugs), ENT_QUOTES, 'UTF-8') ?>">Room shortlist enquiry: <strong><?= htmlspecialchars(implode(', ', $contactRoomNames), ENT_QUOTES, 'UTF-8') ?></strong>. Choose your dates and room count below, then add any room preferences. The hotel will confirm current availability and rates.</p>
           <?php elseif ($contactTrip !== []): ?>
             <p class="contact-trip-context" data-trip-ids="<?= htmlspecialchars(implode(',', $contactTripIds), ENT_QUOTES, 'UTF-8') ?>">Trip shortlist: <strong><?= htmlspecialchars(implode(', ', array_column($contactTrip, 'label')), ENT_QUOTES, 'UTF-8') ?></strong>. Review the selected options in the draft message and add your travel dates or specific questions. The hotel will confirm current rates and arrangements; this form does not reserve anything.</p>
           <?php elseif ($contactRoom !== null): ?>
-            <p class="contact-room-context" data-room-slug="<?= htmlspecialchars((string) $requestedRoom, ENT_QUOTES, 'UTF-8') ?>">Room enquiry: <strong><?= htmlspecialchars($contactRoom['name'], ENT_QUOTES, 'UTF-8') ?></strong>. Review the draft message below and add your travel dates or any specific questions.</p>
+            <p class="contact-room-context" data-room-slug="<?= htmlspecialchars((string) $requestedRoom, ENT_QUOTES, 'UTF-8') ?>">Room enquiry: <strong><?= htmlspecialchars($contactRoom['name'], ENT_QUOTES, 'UTF-8') ?></strong>. Choose your dates and room count below, then add any room preferences.</p>
           <?php elseif ($contactTopic !== null): ?>
             <?php if ($contactTopicKey === 'arrival'): ?>
               <p class="contact-topic-context">Enquiry topic: <strong><?= htmlspecialchars($contactTopic['label'], ENT_QUOTES, 'UTF-8') ?></strong>. Add your check-in date and expected arrival time to the draft message so the hotel can advise what may be arranged. Do not rely on meet-and-assist or luggage assistance until the hotel confirms it.</p>
             <?php elseif ($contactTopicKey === 'dining'): ?>
               <p class="contact-topic-context">Enquiry topic: <strong><?= htmlspecialchars($contactTopic['label'], ENT_QUOTES, 'UTF-8') ?></strong>. Add your preferred date, time and number of guests. This enquiry does not confirm a table; wait for the hotel to confirm service hours and availability.</p>
             <?php elseif ($contactTopicKey === 'stay'): ?>
-              <p class="contact-topic-context">Enquiry topic: <strong><?= htmlspecialchars($contactTopic['label'], ENT_QUOTES, 'UTF-8') ?></strong>. Add your travel dates and the room you are considering. Ask the hotel to confirm the selected room's occupancy, bed setup, dimensions, access requirements, current check-in/check-out times and cancellation terms.</p>
+              <p class="contact-topic-context">Enquiry topic: <strong><?= htmlspecialchars($contactTopic['label'], ENT_QUOTES, 'UTF-8') ?></strong>. Choose your dates and room count. Tell us if you have a preferred room, subject to availability.</p>
             <?php else: ?>
               <p class="contact-topic-context">Enquiry topic: <strong><?= htmlspecialchars($contactTopic['label'], ENT_QUOTES, 'UTF-8') ?></strong>. Review the draft message below and add your date or any specific questions.</p>
             <?php endif; ?>
@@ -393,9 +400,26 @@ require __DIR__ . '/include/page-head.php';
             <input type="email" id="email" name="email" value="<?= $retryValue('email') ?>" maxlength="120" autocomplete="email" required>
           </div>
           <div class="contact-field">
-            <label for="phone">Phone</label>
-            <input type="text" id="phone" name="phone" value="<?= $retryValue('phone') ?>" maxlength="20" autocomplete="tel" inputmode="tel">
+            <label for="phone">Phone number</label>
+            <input type="tel" id="phone" name="phone" value="<?= $retryValue('phone') ?>" maxlength="20" autocomplete="tel" inputmode="tel" required>
           </div>
+          <?php if ($showStayDetails): ?>
+            <fieldset class="contact-stay-fields">
+              <legend>Stay dates and rooms<?= $requiresStayDetails ? '' : ' (if you’re enquiring about a stay)' ?></legend>
+              <div class="contact-field">
+                <label for="stay-check-in">Check-in</label>
+                <input type="date" id="stay-check-in" name="stay_check_in" value="<?= $retryValue('stay_check_in') ?>" min="<?= $todayInJaisalmer ?>"<?= $requiresStayDetails ? ' required' : '' ?>>
+              </div>
+              <div class="contact-field">
+                <label for="stay-check-out">Check-out</label>
+                <input type="date" id="stay-check-out" name="stay_check_out" value="<?= $retryValue('stay_check_out') ?>" min="<?= $todayInJaisalmer ?>"<?= $requiresStayDetails ? ' required' : '' ?>>
+              </div>
+              <div class="contact-field">
+                <label for="stay-room-count">Number of rooms</label>
+                <input type="number" id="stay-room-count" name="stay_room_count" value="<?= $retryValue('stay_room_count', $requiresStayDetails ? '1' : '') ?>" min="1" max="<?= $maxRoomCount ?>" inputmode="numeric"<?= $requiresStayDetails ? ' required' : '' ?>>
+              </div>
+            </fieldset>
+          <?php endif; ?>
           <div class="contact-field">
             <label for="message">Message</label>
             <textarea id="message" name="message" maxlength="2000" rows="6" required><?= $retryValue('message', $prefilledMessage) ?></textarea>

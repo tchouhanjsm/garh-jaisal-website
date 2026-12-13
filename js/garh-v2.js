@@ -1044,7 +1044,30 @@ document.addEventListener('DOMContentLoaded', () => {
   const nav = document.querySelector('.main-nav');
   if (!button || !nav) return;
 
+  const desktopNav = window.matchMedia('(min-width: 1081px)');
+  const disclosures = [...nav.querySelectorAll('[data-nav-disclosure]')].map(item => {
+    const toggle = item.querySelector('.nav-sub-toggle');
+    const setOpen = open => {
+      item.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+    };
+
+    item.classList.add('is-enhanced');
+    toggle.addEventListener('click', () => setOpen(!item.classList.contains('is-open')));
+    item.addEventListener('pointerenter', event => {
+      if (desktopNav.matches && event.pointerType === 'mouse') setOpen(true);
+    });
+    item.addEventListener('pointerleave', () => {
+      if (desktopNav.matches && !item.contains(document.activeElement)) setOpen(false);
+    });
+    item.addEventListener('focusout', event => {
+      if (!item.contains(event.relatedTarget)) setOpen(false);
+    });
+    return { item, toggle, setOpen };
+  });
+
   const setMenu = (open) => {
+    if (!open) disclosures.forEach(({ setOpen }) => setOpen(false));
     nav.classList.toggle('is-open', open);
     button.setAttribute('aria-expanded', String(open));
     button.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
@@ -1056,9 +1079,17 @@ document.addEventListener('DOMContentLoaded', () => {
     link.addEventListener('click', () => setMenu(false));
   });
   document.addEventListener('keydown', event => {
-    if (event.defaultPrevented || event.key !== 'Escape' || !nav.classList.contains('is-open')) return;
-    setMenu(false);
-    button.focus();
+    if (event.defaultPrevented || event.key !== 'Escape') return;
+    const open = disclosures.find(({ item }) => item.classList.contains('is-open'));
+    if (open) {
+      open.setOpen(false);
+      if (open.item.contains(document.activeElement)) open.toggle.focus();
+    } else if (nav.classList.contains('is-open')) {
+      setMenu(false);
+      button.focus();
+    } else {
+      return;
+    }
     event.preventDefault();
   });
   document.addEventListener('click', event => {
@@ -1194,7 +1225,7 @@ document.addEventListener('DOMContentLoaded', () => {
           const link = document.createElement('a');
           const title = document.createElement('span');
           const description = document.createElement('small');
-          const language = result.language === 'ja' ? 'ja' : 'en';
+          const language = ['ja', 'ko', 'th'].includes(result.language) ? result.language : 'en';
           link.href = result.href;
           link.lang = language;
           link.hreflang = language;

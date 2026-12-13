@@ -113,6 +113,7 @@ require __DIR__ . '/include/page-head.php';
         <a class="package-category-link" href="#city-options">City and day tours</a>
         <a class="package-category-link" href="rajasthan-tours.php">Rajasthan journeys</a>
         <a class="package-category-link" href="car-rental.php">Private transfers</a>
+        <a class="package-category-link" href="blog.php">Travel journal</a>
       </nav>
 
       <section class="tour-comparison-group" id="desert-options" aria-labelledby="desert-options-title">

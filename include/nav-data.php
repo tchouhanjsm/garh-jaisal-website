@@ -11,9 +11,15 @@ return [
         ['label' => 'Rooms', 'url' => 'room.php', 'active' => ['rooms']],
         ['label' => 'The Haveli', 'url' => 'about.php', 'active' => ['about', 'gallery']],
         ['label' => 'Dining', 'url' => 'restaurant.php', 'active' => ['dining']],
-        ['label' => 'Experiences', 'url' => 'pack.php', 'active' => ['packages']],
-        ['label' => 'Private Transfers', 'url' => 'car-rental.php', 'active' => ['transfers']],
-        ['label' => 'Journal', 'url' => 'blog.php', 'active' => ['blog']],
+        [
+            'label' => 'Experiences',
+            'url' => 'pack.php',
+            'active' => ['packages', 'transfers', 'blog'],
+            'children' => [
+                ['label' => 'Private transport', 'url' => 'car-rental.php'],
+                ['label' => 'Journal', 'url' => 'blog.php'],
+            ],
+        ],
     ],
     'utilities' => [
         ['label' => 'Getting Here', 'url' => 'direction.php', 'active' => ['directions']],

@@ -105,7 +105,7 @@ return [
                 'heading' => 'Can you add Jaisalmer to the Golden Triangle?',
                 'paragraphs' => [
                     'Yes. Instead of returning straight to Delhi, travel from Jaipur to Jodhpur and spend time in the old city before continuing to Jaisalmer. Treat each leg as a separate travel day. Check your exact pickup and drop-off points against the [transfer planner](car-rental.php#transfer-routes).',
-                    'If you want a longer Rajasthan trip, compare including Udaipur with finishing in Jaisalmer. Choose the final city around your onward connections. You can ask Garh Jaisal Haveli about a Delhi Airport pickup, a private car with or without accommodation, and an airport return.',
+                    'For a longer trip, compare Jaipur, Jodhpur, Udaipur and Jaisalmer in our [Rajasthan travel guide](rajasthan-travel-guide.php). Choose the final city around your onward connections. You can ask Garh Jaisal Haveli about a Delhi Airport pickup, a private car with or without accommodation, and an airport return.',
                 ],
             ],
             [

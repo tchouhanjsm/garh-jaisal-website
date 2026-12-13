@@ -28,7 +28,7 @@ test('Rooftop hero prioritises the existing table enquiry journey', async ({ pag
   await expect(page.locator('#reserve h2')).toHaveText('Request a table.');
   await expect(page.locator('#reserve .restaurant-policy'))
     .toContainText('not a confirmed booking');
-  await expect(page.locator('#reserve button[type="submit"]')).toHaveText('Request a table');
+  await expect(page.locator('#reserve button[type="submit"]')).toHaveText('Send email enquiry');
   const time = page.locator('#reserve select[name="time"]');
   await expect(time.locator('option')).toHaveCount(12);
   await expect(time.locator('option').nth(2)).toHaveAttribute('value', '17:30');
@@ -51,9 +51,9 @@ test('Rooftop hero prioritises the existing table enquiry journey', async ({ pag
   await time.selectOption('18:30');
   await page.locator('#reserve button[type="submit"]').click();
   await expect(page).toHaveURL(/\/roof\.php#reserve$/);
-  await expect(page.locator('#reserve #whatsapp')).toHaveAttribute('aria-invalid', 'true');
+  await expect(page.locator('#reserve #email')).toHaveAttribute('aria-invalid', 'true');
   await expect(time).toHaveValue('18:30');
-  await expect(page.locator('#reserve #whatsapp')).toBeFocused();
+  await expect(page.locator('#reserve #email')).toBeFocused();
 });
 
 test('Rooftop links and the form work without JavaScript', async ({ browser }, testInfo) => {

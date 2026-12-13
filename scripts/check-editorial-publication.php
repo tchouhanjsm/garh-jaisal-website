@@ -55,11 +55,14 @@ foreach ($registry as $slug => $guide) {
     foreach (['title', 'description', 'h1', 'lede', 'hero_image', 'hero_alt', 'hero_caption', 'date_published', 'date_modified', 'date_display'] as $field) {
         $assert(is_string($guide[$field] ?? null) && trim($guide[$field]) !== '', 'Missing required ' . $field . ': ' . $slug);
     }
+    $length = static function (string $value): int {
+        return preg_match_all('/./us', $value) ?: 0;
+    };
     $title = trim((string) ($guide['title'] ?? ''));
     $description = trim((string) ($guide['description'] ?? ''));
     if ($status === 'live') {
-        $assert($title !== '' && strlen($title) <= 90, 'Live article title must be concise and unique: ' . $slug);
-        $assert($description !== '' && strlen($description) <= 180, 'Live description must be concise: ' . $slug);
+        $assert($title !== '' && $length($title) <= 90, 'Live article title must be concise and unique: ' . $slug);
+        $assert($description !== '' && $length($description) <= 180, 'Live description must be concise: ' . $slug);
         $assert(!isset($seenTitles[$title]), 'Duplicate live SEO title: ' . $title);
         $assert(!isset($seenDescriptions[$description]), 'Duplicate live meta description: ' . $slug);
         $seenTitles[$title] = $slug;

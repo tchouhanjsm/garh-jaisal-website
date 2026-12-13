@@ -220,3 +220,15 @@
   .contact-experience-context,
   .contact-topic-context{padding:12px 13px}
 }
+
+.contact-stay-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  margin: 0;
+  min-inline-size: 0;
+  gap: .75rem;
+  padding: .8rem;
+  border: 1px solid var(--line);
+}
+.contact-stay-fields legend { padding-inline: .3rem; font-weight: 700; }
+.contact-stay-fields input { min-inline-size: 0; }

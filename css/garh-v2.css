@@ -1645,7 +1645,7 @@ p{
 }
 
 .nav-item.is-open > .nav-sub-toggle span,
-.nav-item.has-sub:hover > .nav-sub-toggle span{
+.nav-item.has-sub:not(.is-enhanced):hover > .nav-sub-toggle span{
   transform:translateY(1px) rotate(225deg);
 }
 
@@ -1669,8 +1669,8 @@ p{
   width:min(580px,100%);
 }
 
-.nav-item.has-sub:hover > .nav-sub,
-.nav-item.has-sub:focus-within > .nav-sub,
+.nav-item.has-sub:not(.is-enhanced):hover > .nav-sub,
+.nav-item.has-sub:not(.is-enhanced):focus-within > .nav-sub,
 .nav-item.has-sub.is-open > .nav-sub{
   display:block;
 }
@@ -1773,8 +1773,8 @@ p{
     box-shadow:none;
   }
 
-  .nav-item.has-sub:hover > .nav-sub,
-  .nav-item.has-sub:focus-within > .nav-sub{
+  .nav-item.has-sub:not(.is-enhanced):hover > .nav-sub,
+  .nav-item.has-sub:not(.is-enhanced):focus-within > .nav-sub{
     display:none;
   }
 
@@ -1782,7 +1782,7 @@ p{
     display:block;
   }
 
-  .nav-item.has-sub:hover > .nav-sub-toggle span{
+  .nav-item.has-sub:not(.is-enhanced):hover > .nav-sub-toggle span{
     transform:translateY(-2px) rotate(45deg);
   }
 

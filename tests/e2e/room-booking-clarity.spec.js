@@ -5,7 +5,10 @@ test('one Heritage Room booking path and seven optional preferences remain acces
   const context = await browser.newContext({ baseURL, javaScriptEnabled: false });
   try {
     const page = await context.newPage();
-    await page.goto('/room.php', { waitUntil: 'domcontentloaded' });
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await page.locator('.hero-content').getByRole('link', { name: 'View room rates' }).click();
+    await expect(page).toHaveURL(/room\.php#room-rates$/);
+    await expect(page.locator('.rooms-hero-note')).toContainText('subject to availability');
     const hero = page.locator('.rooms-hero-actions .button-primary');
     await expect(hero).toHaveText('Check availability');
     await expect(hero).toHaveAttribute('href', /https:\/\/asiatech\.in\/booking_engine\/index3/);
@@ -17,10 +20,15 @@ test('one Heritage Room booking path and seven optional preferences remain acces
     await expect(cards.locator('.room-book, [data-room-compare-toggle]')).toHaveCount(0);
     await expect(page.locator('[data-room-finder]')).toHaveCount(0);
     await expect(page.getByRole('link', { name: 'View room rates' })).toHaveAttribute('href', '#room-rates');
+    await expect(page.locator('#room-rates .guest-review')).toContainText('Sarah');
+    await expect(page.locator('#room-rates .guest-review a[href*="booking.com"]')).toHaveCount(1);
     await expect(page.locator('#room-rates').getByRole('link', { name: 'Read guest reviews on Tripadvisor' }))
       .toHaveAttribute('href', /^https:\/\/www\.tripadvisor\.com\/Hotel_Review-g297667-d633869-/);
     const rates = page.getByRole('region', { name: 'Heritage Room rates' });
     await expect(rates).toContainText('including taxes');
+    await expect(rates.locator('#before-you-book')).toHaveCount(0);
+    await expect(page.getByRole('link', { name: 'Payment and cancellation', exact: true }))
+      .toHaveAttribute('href', 'booking-policy.php#cancellation-policy');
     const periods = rates.locator('.room-rate-card');
     await expect(periods).toHaveCount(2);
     for (const [i, details] of [
@@ -34,7 +42,9 @@ test('one Heritage Room booking path and seven optional preferences remain acces
     await expect(extra).toContainText('2 guests in total, including children');
     await expect(extra).toContainText('₹1,800');
     await expect(extra).toContainText('₹1,500');
-    await expect(rates.getByRole('link', { name: 'Check availability' })).toHaveAttribute('href', await hero.getAttribute('href'));
+    const availability = rates.getByRole('link', { name: 'Check availability' });
+    await expect(availability).toHaveAttribute('href', await hero.getAttribute('href'));
+    expect(new URL(await availability.getAttribute('href')).searchParams.get('token')).toBe('NjA2Ng==');
     const taggedRooms = await cards.filter({ hasText: 'Extra bed on request' }).locator('h3').allTextContents();
     expect(taggedRooms.sort()).toEqual(['Green Room', 'Opium Room', 'Rising Sun Room', 'Sweet Purple Room']);
     for (const card of await cards.all()) {

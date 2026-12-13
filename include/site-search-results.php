@@ -15,7 +15,7 @@ function gj_search_results(string $query, int $limit = 7): array {
     $entries = [
         ['room.php', 'Heritage Rooms', 'Seven interiors, room photos and one Heritage Room category.', 'hotel stay accommodation room king size floor occupancy bed book rates ジャイサルメールの客室 ジャイサルメールホテル 宿泊 部屋 ヘリテージルーム'],
         ['restaurant.php#menu', 'Rooftop menu', 'See dishes, prices and dietary notes at Garh Jaisal’s Kitchen.', 'dinner breakfast vegetarian vegan restaurant food'],
-        ['restaurant.php#reserve', 'Request a table', 'Check rooftop service hours and ask about a table or candlelight dinner.', 'restaurant reservation dinner last seating'],
+        ['restaurant.php#reserve', 'Request a table', 'Check rooftop service hours and ask about a table or candlelight dinner.', 'restaurant reservation kitchen hours dinner last order'],
         ['direction.php', 'Getting Here', 'Steep, uneven cobbles from Fort Parking, with walking directions and driver instructions.', 'arrival parking luggage baggage access accessible accessibility mobility wheelchair directions route walking stairs steps steep uphill slope uneven cobbles cobblestones'],
         ['booking-policy.php#cancellation-policy', 'Booking terms and cancellations', 'Read the payment, refund and cancellation terms for your stay.', 'refund cancellation policy deposit rules checkout'],
         ['car-rental.php', 'Private transfers', 'Airport and station pickups, intercity cars and luggage details.', 'vehicle Jaisalmer Delhi Jodhpur airport railway station pickup pickups transport train car transfer'],
@@ -43,9 +43,15 @@ function gj_search_results(string $query, int $limit = 7): array {
     $guideSearchAliases = [
         'how-to-reach-jaisalmer-ja' => 'Japanese 日本語 アクセス 交通 ジャイサルメール空港 鉄道 列車 電車 駅 バス 駐車場',
     ];
+    require_once __DIR__ . '/journal-locales.php';
+    $archivePaths = gj_journal_archive_paths();
+    foreach (gj_journal_locales() as $locale => $copy) {
+        if ($locale === 'en') continue;
+        $entries[] = [$archivePaths[$locale], $copy['archive_title'], $copy['archive_description'], $copy['name'], $locale];
+    }
     foreach (require __DIR__ . '/editorial-guides-data.php' as $slug => $guide) {
         if (($guide['status'] ?? 'live') === 'live' && is_file(dirname(__DIR__) . '/' . $slug . '.php')) {
-            $entries[] = [$slug . '.php', $guide['h1'], $guide['description'], $guideSearchAliases[$slug] ?? '', $guide['language'] ?? 'en'];
+            $entries[] = [$slug . '.php', $guide['h1'], $guide['description'], trim(($guideSearchAliases[$slug] ?? '') . ' ' . implode(' ', (array) ($guide['search_aliases'] ?? []))), $guide['language'] ?? 'en'];
         }
     }
 
@@ -54,8 +60,8 @@ function gj_search_results(string $query, int $limit = 7): array {
         $termPatterns = [];
         foreach ($terms as $term) {
             $escapedTerm = preg_quote($term, '/');
-            // Japanese words can be written without spaces between them.
-            $termPatterns[] = preg_match('/[\p{Han}\p{Hiragana}\p{Katakana}]/u', $term)
+            // Match terms inside unspaced Japanese and Thai compounds or before Korean particles.
+            $termPatterns[] = preg_match('/[\p{Han}\p{Hiragana}\p{Katakana}\p{Hangul}\p{Thai}]/u', $term)
                 ? '/' . $escapedTerm . '/iu'
                 : '/(?<![\p{L}\p{M}\p{N}])' . $escapedTerm . '(?![\p{L}\p{M}\p{N}])/iu';
         }

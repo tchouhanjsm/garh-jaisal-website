@@ -53,9 +53,9 @@ $restaurantEntity = [
     'acceptsReservations' => true,
     'openingHoursSpecification' => [
         '@type' => 'OpeningHoursSpecification',
-        'description' => 'Dinner service',
-        'opens' => $dinnerHours['opens'],
-        'closes' => $dinnerHours['closes'],
+        'description' => 'Kitchen hours',
+        'opens' => $kitchenHours['opens'],
+        'closes' => $kitchenHours['closes'],
     ],
 ];
 if ($menuOwnerConfirmed) {
@@ -74,7 +74,7 @@ $faqItems = [
     ['question' => "Where can I see the menu and prices?", 'answer' => $menuOwnerConfirmed
         ? "Open our menu to see breakfast, drinks, Rajasthani dishes and prices in Indian rupees. Select View all dishes to read the full menu at once."
         : "Contact the hotel for the current menu and prices."],
-    ['question' => "How do I request a table?", 'answer' => "Dinner is served {$dinnerHoursLabel}, with last seating at {$lastSeatingLabel}. Use the table enquiry form or contact the hotel by phone or WhatsApp. A request is not confirmed until the hotel replies. Availability can vary, especially for larger groups."],
+    ['question' => "How do I request a table?", 'answer' => "The kitchen is open {$kitchenHoursLabel}, with last orders at {$lastOrderLabel}. Online table requests are for dinner from {$dinnerRequestsFromLabel}. Use the email form or send a WhatsApp message. Your table is reserved once the hotel confirms your date and time. Availability can vary, especially for larger groups."],
     ['question' => "Can I ask about dietary requirements?", 'answer' => "Ask the hotel about current vegetarian, vegan, Jain and allergy options before confirming your meal."],
 ];
 $page = [
@@ -123,8 +123,8 @@ require __DIR__ . '/include/page-head.php';
       <div class="restaurant-hero-copy">
         <p class="eyebrow">Rooftop dining · Jaisalmer Fort</p>
         <h1>Garh Jaisal’s Kitchen</h1>
-        <p>Dinner above the sandstone rooftops.</p>
-        <p class="restaurant-hours">Dinner <?= e($dinnerHoursLabel) ?> · Last seating <?= e($lastSeatingLabel) ?></p>
+        <p>Rajasthani cooking above the sandstone rooftops of Jaisalmer Fort.</p>
+        <p class="restaurant-hours">Kitchen open <?= e($kitchenHoursLabel) ?> · Last order <?= e($lastOrderLabel) ?></p>
         <div class="actions">
           <a class="button button-primary" href="#menu"><?= $menuOwnerConfirmed ? 'View menu' : 'Ask about the menu' ?></a>
           <a class="button button-light" href="#reserve" data-cta-id="enquiry-restaurant-table" data-cta-location="restaurant-hero">Request a table</a>
@@ -153,6 +153,29 @@ require __DIR__ . '/include/page-head.php';
     <?php require __DIR__ . '/include/ui/dining-menu.php'; ?>
     <?php require __DIR__ . '/include/ui/dining-reservation.php'; ?>
   </div>
+
+  <section class="section restaurant-moments" aria-labelledby="restaurant-moments-title">
+    <div class="site-shell">
+      <h2 id="restaurant-moments-title">From breakfast to candlelight</h2>
+      <ul class="restaurant-moments-grid" role="list">
+        <li>
+          <h3>Breakfast Above the Golden City</h3>
+          <p>Take your time over breakfast while the city wakes below.</p>
+          <?php if ($menuOwnerConfirmed): ?><a class="text-link" href="#breakfast">Browse breakfast</a><?php endif; ?>
+        </li>
+        <li>
+          <h3>Sunset at Garh Jaisal</h3>
+          <p>Order a refreshment and bring your camera for the last light over the Fort.</p>
+          <?php if ($menuOwnerConfirmed): ?><a class="text-link" href="#drinks-light-bites">Browse drinks and light bites</a><?php endif; ?>
+        </li>
+        <li>
+          <h3>Dinner Under the Stars</h3>
+          <p>Request a candlelit rooftop table for an evening overlooking Jaisalmer.</p>
+          <a class="text-link" href="#reserve">Request a rooftop table</a>
+        </li>
+      </ul>
+    </div>
+  </section>
 
   <section class="section restaurant-intro">
     <div class="site-shell section-head">

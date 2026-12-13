@@ -1,0 +1,158 @@
+<?php
+
+$section = static function (string $id, string $heading, string ...$paragraphs): array {
+    return ['id' => $id, 'heading' => $heading, 'paragraphs' => $paragraphs];
+};
+
+return [
+    'rajasthan-travel-guide' => [
+        'topic' => 'itineraries',
+        'hero_image' => 'img/v2/rooftop-dusk.jpg',
+        'sources' => [
+            ['url' => 'https://www.tourism.rajasthan.gov.in/suggested-itineraries.html', 'label' => 'Rajasthan Tourism suggested itineraries', 'note' => 'Official examples of how Rajasthan’s cities can be combined by road.'],
+            ['url' => 'https://whc.unesco.org/en/list/247/', 'label' => 'UNESCO: Hill Forts of Rajasthan', 'note' => 'Historical and architectural background on six forts, including Amber and Jaisalmer.'],
+            ['url' => 'https://www.incredibleindia.gov.in/en/uttar-pradesh/agra', 'label' => 'Incredible India: Agra and the Golden Triangle', 'note' => 'India’s Ministry of Tourism connects Agra with Delhi and Jaipur on the Golden Triangle.'],
+        ],
+        'editions' => [
+            'en' => [
+                'title' => 'Where to Go in Rajasthan: Four Cities and Route Ideas',
+                'description' => 'Compare Jaipur, Jodhpur, Udaipur and Jaisalmer. Choose a first Rajasthan itinerary and see how to add the Thar Desert to a Golden Triangle trip.',
+                'lede' => 'Rajasthan has several distinct landscapes and traditions. Decide whether you want a palace-focused trip, a desert extension, or enough time to connect both.',
+                'quick_answer' => 'Choose Jaipur for palaces and the Golden Triangle, Jodhpur for Mehrangarh and its old city, Udaipur for lakes, and Jaisalmer for a living fort and the Thar Desert.',
+                'hero_alt' => 'Golden sandstone rooftops of Jaisalmer Fort at dusk',
+                'hero_caption' => 'Jaisalmer Fort is a western stop to consider on a route through Rajasthan.',
+                'search_aliases' => 'Rajasthan places to visit first Rajasthan trip Rajasthan travel itinerary Jaipur Jodhpur Udaipur Jaisalmer Rajasthan tour',
+                'sections' => [
+                    $section('rajasthan-at-a-glance', 'About Rajasthan', 'Rajasthan stretches from the Aravalli hills and lake country to the Thar Desert. The region’s historic courts developed distinct traditions of building forts, palaces and temples. UNESCO’s group of six hill forts includes Amber near Jaipur and the desert fort at Jaisalmer.'),
+                    $section('jaipur-and-jodhpur', 'Jaipur and Jodhpur for forts and old cities', 'In [Jaipur](jaipur-travel-guide.php), pair Amber Fort with a separate walk around the old city’s City Palace and Hawa Mahal. In [Jodhpur](jodhpur-travel-guide.php), make Mehrangarh Fort the main stop and allow time around the Clock Tower market below. Jaipur fits the [Delhi–Agra–Jaipur Golden Triangle](golden-triangle-jaisalmer-guide.php). Jodhpur is a useful stop on the way west.'),
+                    $section('udaipur-and-jaisalmer', 'Udaipur for lakes, Jaisalmer for the desert', 'In [Udaipur](udaipur-travel-guide.php), visit the City Palace and spend time around Lake Pichola. In Jaisalmer, pair a walk through the [living fort](jaisalmer-fort-guide.php) with a visit to the havelis below. Read the [history of Jaisalmer](jaisalmer-history-guide.php) before your walk, or compare [five Rajasthan palaces](top-rajasthan-palaces.php) if architecture is your main interest. If you want a desert evening or overnight stay, give it a separate block of time and compare [safari options](desert-safari-guide.php).'),
+                    $section('choose-a-route', 'Build a route around the time you have', 'For a short trip, choose two bases. Select Jaipur and Jodhpur for architecture, or Jodhpur and Jaisalmer if a desert stop matters most. With more time, consider Jaipur → Jodhpur → Jaisalmer, then add Udaipur if your departure plans allow another long road leg. The [Rajasthan tours page](rajasthan-tours.php) compares sample routes and explains how to request a tailored quote.'),
+                    $section('plan-the-transfers', 'Plan transfers and the final walk', 'Check the route against your arrival and departure points before booking hotels. For a private car, ask about luggage, stops, tolls and one-way or round-trip costs on the [transport page](car-rental.php). For a stay at Garh Jaisal Haveli, send your driver the [Fort Parking instructions](direction.php) and plan for the final uphill walk.'),
+                ],
+            ],
+            'ja' => [
+                'title' => 'ラージャスターン観光ガイド：4都市の見どころと周遊ルート',
+                'description' => 'ジャイプール、ジョードプル、ウダイプル、ジャイサルメールを比較。ラージャスターン周遊やゴールデントライアングルから砂漠へ足を延ばす旅に。',
+                'lede' => '宮殿や旧市街をじっくり見る旅、タール砂漠を訪ねる旅。見たいものと移動に使える日数から、周遊の順番を決めましょう。',
+                'quick_answer' => '宮殿とゴールデントライアングルならジャイプール、城塞と旧市街ならジョードプル、湖ならウダイプル、城内の暮らしと砂漠ならジャイサルメールが候補です。',
+                'hero_alt' => '夕暮れのジャイサルメール城塞に広がる砂岩の屋根',
+                'hero_caption' => 'ラージャスターン州西部にあるジャイサルメール城塞。',
+                'search_aliases' => 'ラジャスタン 観光 ラージャスターン 周遊 モデルコース ジャイプル ウダイプル ジョードプル ジャイサルメール',
+                'sections' => [
+                    $section('rajasthan-at-a-glance', 'ラージャスターンはどんなところ？', 'アラーヴァリー山地や湖のある地域からタール砂漠まで、景色は都市ごとに変わります。各地の王侯が築いた城塞や宮殿、寺院には、それぞれの土地に合わせた工夫が残ります。アンベール城とジャイサルメール城塞は、ユネスコ世界遺産「ラージャスターンの丘陵城塞群」の一部です。'),
+                    $section('jaipur-and-jodhpur', 'ジャイプールとジョードプルの城塞・旧市街', '[ジャイプール](jaipur-travel-guide.php)ではアンベール城と、旧市街のシティ・パレスや風の宮殿を別の時間帯に見て回ると余裕ができます。[ジョードプル](jodhpur-travel-guide.php)ではメヘラーンガル城を中心に、城下の時計塔周辺も歩いてみましょう。ジャイプールは[デリー・アグラを結ぶゴールデントライアングル](golden-triangle-jaisalmer-guide.php)に組み込めます。'),
+                    $section('udaipur-and-jaisalmer', 'ウダイプルの湖、ジャイサルメールの砂漠', '[ウダイプル](udaipur-travel-guide.php)ではシティ・パレスとピチョーラー湖畔が旅の中心になります。ジャイサルメールでは[今も人が暮らす城塞](jaisalmer-fort-guide.php)と城下のハヴェリを歩いて見学。[ジャイサルメールの歴史](jaisalmer-history-guide.php)や[ラージャスターンの宮殿5選](top-rajasthan-palaces.php)も参考にしてください。砂漠で夕日を見たり一晩過ごしたりするなら、別枠で時間を取り、[サファリの種類](desert-safari-guide.php)を比べましょう。'),
+                    $section('choose-a-route', '日数に合わせた周遊ルート', '短い旅なら拠点は2都市に。建築を中心に見るならジャイプールとジョードプル、砂漠を優先するならジョードプルとジャイサルメールが候補です。長めの旅ではジャイプールからジョードプル、ジャイサルメールへ。長距離移動をもう一度組めるならウダイプルを加えます。[ラージャスターン周遊ツアー](rajasthan-tours.php)ではルート例と見積もりの頼み方を紹介しています。'),
+                    $section('plan-the-transfers', '都市間の移動と城内へのアクセス', '出発・到着地を先に決め、ホテルを予約する前に交通手段を確かめましょう。[専用車の案内](car-rental.php)では荷物、途中の立ち寄り、高速料金、片道・往復の見積もりを相談できます。ガル・ジャイサル・ハヴェリに泊まる場合は、運転手に[フォート・パーキングの案内](direction.php)を送り、最後の上り坂を徒歩で進む時間を取ってください。'),
+                ],
+            ],
+            'ko' => [
+                'title' => '라자스탄 여행 가이드: 가볼 만한 도시 4곳과 추천 동선',
+                'description' => '자이푸르, 조드푸르, 우다이푸르, 자이살메르의 볼거리를 비교하고 골든 트라이앵글에서 타르 사막까지 이어지는 여행 동선을 살펴보세요.',
+                'lede' => '라자스탄에서 무엇을 보고 싶은지 먼저 정해 보세요. 궁전과 구시가지에 집중할 수도 있고, 타르 사막까지 여유 있게 이어서 둘러볼 수도 있습니다.',
+                'quick_answer' => '궁전과 골든 트라이앵글은 자이푸르, 메헤랑가르 요새와 구시가지는 조드푸르, 호수는 우다이푸르, 사람이 사는 요새와 사막은 자이살메르가 대표적입니다.',
+                'hero_alt' => '해 질 무렵 자이살메르 요새의 황금빛 사암 지붕',
+                'hero_caption' => '라자스탄 서쪽 동선에 넣을 수 있는 자이살메르 요새.',
+                'search_aliases' => '라자스탄 가볼 만한 곳 라자스탄 여행 코스 라자스탄 투어 자이푸르 조드푸르 우다이푸르 자이살메르',
+                'sections' => [
+                    $section('rajasthan-at-a-glance', '라자스탄은 어떤 곳인가요?', '라자스탄에는 아라발리 산지와 호수 지역, 타르 사막이 함께 있습니다. 도시마다 옛 왕국이 남긴 요새와 궁전, 사원의 모습도 다릅니다. 자이푸르 근교의 암베르 요새와 자이살메르 요새는 유네스코 세계유산에 등재된 라자스탄 언덕 요새 6곳에 포함됩니다.'),
+                    $section('jaipur-and-jodhpur', '자이푸르와 조드푸르의 요새와 구시가지', '[자이푸르](jaipur-travel-guide.php)에서는 암베르 요새를 본 뒤 구시가지의 시티 팰리스와 하와 마할을 따로 둘러보면 일정이 여유롭습니다. [조드푸르](jodhpur-travel-guide.php)에서는 메헤랑가르 요새를 중심으로 시간을 잡고, 아래쪽 시계탑 시장도 걸어 보세요. 자이푸르는 [델리·아그라를 잇는 골든 트라이앵글](golden-triangle-jaisalmer-guide.php)의 한 도시입니다.'),
+                    $section('udaipur-and-jaisalmer', '우다이푸르의 호수와 자이살메르의 사막', '[우다이푸르](udaipur-travel-guide.php)에서는 시티 팰리스와 피촐라 호수 주변을 둘러보세요. 자이살메르에서는 [지금도 사람들이 사는 요새](jaisalmer-fort-guide.php)와 성 아래 하벨리를 걸어서 살펴볼 수 있습니다. [자이살메르의 역사](jaisalmer-history-guide.php)와 [라자스탄의 궁전 5곳](top-rajasthan-palaces.php)도 참고하세요. 사막 일몰이나 하룻밤을 원한다면 이동일과 분리해서 시간을 확보하고 [사막 사파리 유형](desert-safari-guide.php)을 비교하세요.'),
+                    $section('choose-a-route', '여행 기간에 맞는 코스 짜기', '짧은 일정이라면 두 도시만 거점으로 삼으세요. 건축물이 중심이라면 자이푸르와 조드푸르, 사막이 목적이라면 조드푸르와 자이살메르 조합이 좋습니다. 시간이 더 있다면 자이푸르 → 조드푸르 → 자이살메르를 기본으로 하고, 장거리 이동을 한 번 더 할 수 있을 때 우다이푸르를 추가하세요. [라자스탄 투어](rajasthan-tours.php)에는 예시 코스와 맞춤 견적을 받는 방법이 있습니다.'),
+                    $section('plan-the-transfers', '도시 간 이동과 호텔 찾아오기', '숙소를 정하기 전에 첫 도착지와 마지막 출발지를 기준으로 이동편을 짜세요. [전용 차량 안내](car-rental.php)에서 짐, 중간 정차, 통행료, 편도와 왕복 견적을 문의할 수 있습니다. 가르 자이살 하벨리에 오신다면 기사에게 [포트 주차장 안내](direction.php)를 전달하고, 마지막 오르막길을 걸어갈 시간을 남겨 두세요.'),
+                ],
+            ],
+            'th' => [
+                'title' => 'เที่ยวราชสถานไปไหนดี? เทียบ 4 เมืองและจัดเส้นทาง',
+                'description' => 'เปรียบเทียบชัยปุระ โชธปุระ อุทัยปุระ และไจซัลเมอร์ พร้อมแนวทางวางแผนเที่ยวราชสถานและต่อจากสามเหลี่ยมทองคำไปทะเลทรายธาร์',
+                'lede' => 'เริ่มจากสิ่งที่อยากเห็นก่อน จะเน้นพระราชวังและย่านเมืองเก่า หรืออยากมีเวลาเที่ยวทั้งเมืองและทะเลทราย แล้วค่อยจัดลำดับเมืองให้เหมาะกับวันเดินทาง',
+                'quick_answer' => 'เลือกชัยปุระสำหรับพระราชวังและสามเหลี่ยมทองคำ โชธปุระสำหรับป้อมเมห์รานการ์ห์ อุทัยปุระสำหรับทะเลสาบ และไจซัลเมอร์สำหรับป้อมที่ยังมีคนอาศัยกับทะเลทรายธาร์',
+                'hero_alt' => 'หลังคาหินทรายของป้อมไจซัลเมอร์ยามพลบค่ำ',
+                'hero_caption' => 'ป้อมไจซัลเมอร์ จุดแวะฝั่งตะวันตกของราชสถาน',
+                'search_aliases' => 'ราชสถาน ที่เที่ยว เที่ยวราชสถาน route ราชสถาน ทัวร์ราชสถาน ชัยปุระ โชธปุระ อุทัยปุระ ไจซัลเมอร์',
+                'sections' => [
+                    $section('rajasthan-at-a-glance', 'ราชสถานเป็นอย่างไร', 'รัฐราชสถานมีทั้งเทือกเขาอาราวัลลี พื้นที่รอบทะเลสาบ และทะเลทรายธาร์ ป้อม พระราชวัง และวัดที่ผู้ปกครองแต่ละเมืองสร้างไว้สะท้อนภูมิประเทศที่ต่างกัน ป้อมอาเมร์ใกล้ชัยปุระและป้อมไจซัลเมอร์เป็นสองแห่งในกลุ่มป้อมบนเนินเขาหกแห่งที่ยูเนสโกขึ้นทะเบียนร่วมกัน'),
+                    $section('jaipur-and-jodhpur', 'ชัยปุระและโชธปุระ เมืองเก่าและป้อมปราการ', 'ที่[ชัยปุระ](jaipur-travel-guide.php) แยกเวลาเที่ยวป้อมอาเมร์ออกจากช่วงเดินชมซิตี้พาเลซและฮาวามาฮาลในเมืองเก่า ที่[โชธปุระ](jodhpur-travel-guide.php) ให้ป้อมเมห์รานการ์ห์เป็นจุดหลัก แล้วเผื่อเวลาเดินตลาดแถวหอนาฬิกาด้านล่าง ชัยปุระอยู่ใน[เส้นทางสามเหลี่ยมทองคำ เดลี–อัครา–ชัยปุระ](golden-triangle-jaisalmer-guide.php) ส่วนโชธปุระเป็นจุดแวะระหว่างเดินทางไปทางตะวันตก'),
+                    $section('udaipur-and-jaisalmer', 'ทะเลสาบอุทัยปุระและทะเลทรายไจซัลเมอร์', 'ที่[อุทัยปุระ](udaipur-travel-guide.php) เที่ยวซิตี้พาเลซและเดินเล่นริมทะเลสาบพิโชลา ที่ไจซัลเมอร์ เดินชม[ป้อมที่ยังมีคนอาศัยอยู่](jaisalmer-fort-guide.php) และคฤหาสน์ฮาเวลีในเมืองด้านล่าง อ่าน[ประวัติไจซัลเมอร์](jaisalmer-history-guide.php) หรือดู[พระราชวังน่าเที่ยว 5 แห่งในราชสถาน](top-rajasthan-palaces.php) เพิ่มเติมได้ ถ้าอยากชมพระอาทิตย์ตกหรือค้างคืนในทะเลทราย ให้จัดเวลาแยกจากวันย้ายเมืองและเทียบ[ซาฟารีแต่ละแบบ](desert-safari-guide.php)'),
+                    $section('choose-a-route', 'จัดเส้นทางตามจำนวนวัน', 'ถ้ามีเวลาไม่มาก ให้เลือกพักสองเมือง ชัยปุระกับโชธปุระเหมาะกับคนชอบสถาปัตยกรรม ส่วนโชธปุระกับไจซัลเมอร์เหมาะกับคนอยากเที่ยวทะเลทราย ถ้ามีเวลามากขึ้น ลองชัยปุระ → โชธปุระ → ไจซัลเมอร์ และค่อยเพิ่มอุทัยปุระหากเผื่อเวลานั่งรถไกลอีกช่วงได้ ดูตัวอย่างและขอใบเสนอราคาที่หน้า[ทัวร์ราชสถาน](rajasthan-tours.php)'),
+                    $section('plan-the-transfers', 'วางแผนรถระหว่างเมืองและทางขึ้นป้อม', 'เช็กเมืองต้นทางและเมืองที่จะออกเดินทางต่อก่อนจองโรงแรม หากต้องการรถส่วนตัว สอบถามเรื่องสัมภาระ จุดแวะ ค่าทางด่วน และราคาเที่ยวเดียวหรือไปกลับในหน้า[บริการรถ](car-rental.php) ก่อนมาที่ Garh Jaisal Haveli ให้ส่ง[ข้อมูลจุดจอดรถหน้าป้อม](direction.php) ให้คนขับและเผื่อเวลาเดินขึ้นเนินช่วงสุดท้าย'),
+                ],
+            ],
+        ],
+    ],
+    'first-trip-to-india-guide' => [
+        'topic' => 'trip-planning',
+        'hero_image' => 'img/4.webp',
+        'sources' => [
+            ['url' => 'https://www.incredibleindia.gov.in/en/faqs', 'label' => 'Incredible India: travel FAQs', 'note' => 'India’s Ministry of Tourism covers transport, money, holidays and visitor information.'],
+            ['url' => 'https://indianvisaonline.gov.in/evisa/', 'label' => 'Government of India: official e-Visa portal', 'note' => 'Check current document and entry requirements for your passport and trip.'],
+            ['url' => 'https://indianrail.gov.in/enquiry/StaticPages/StaticEnquiry.jsp?StaticPage=lobby.jsp&locale=en', 'label' => 'Indian Railways passenger reservation enquiry', 'note' => 'Official information on tickets, trains and schedules.'],
+        ],
+        'editions' => [
+            'en' => [
+                'title' => 'First Trip to India: Travel Checklist and Rajasthan Route',
+                'description' => 'Plan a first trip to India. Check official entry information, organise money and mobile data, and choose a route from Delhi to Rajasthan.',
+                'lede' => 'A few choices before you fly make the first day easier. Decide where you will land, how you will reach your first hotel, and which details to save offline.',
+                'quick_answer' => 'Check official entry requirements for your passport, save your hotel and pickup details offline, and leave room for delays before your first long journey.',
+                'hero_alt' => 'A rooftop terrace overlooking the sandstone buildings of Jaisalmer',
+                'hero_caption' => 'Jaisalmer is one possible stop on a first northern India trip.',
+                'search_aliases' => 'first trip to India India travel checklist India travel tips first time from Delhi India travel Rajasthan planning',
+                'sections' => [
+                    $section('before-you-fly', 'Check documents and save your bookings', 'Review the Government of India’s official entry information for your passport and purpose of travel. Use the official portal or consular guidance for the current requirements and timing. Save copies of your flight, first stay and onward journey where you can open them without an internet connection.'),
+                    $section('data-and-money', 'Have a plan for data and payments', 'Compare roaming, a travel eSIM or a local SIM before you leave. Check whether the plan covers calls and texts if you need them. Our [India eSIM guide](india-esim-guide.php) explains the trade-offs. Prices are in Indian rupees. Keep a backup way to pay and check with your bank and hotel about cards, fees and any currency conversion.'),
+                    $section('first-arrival', 'Arrange the first pickup and onward travel', 'Save the airport terminal, hotel name and pickup contact. For a train journey, use the official railway booking information to check your station, journey date and ticket. If you prefer a car, use the [private transport page](car-rental.php) to discuss pickup at Delhi Airport and get a quote based on the route, group and luggage.'),
+                    $section('north-india-route', 'Pick one region for the first trip', 'A classic north India introduction is [Delhi → Agra → Jaipur](golden-triangle-jaisalmer-guide.php). With more nights, choose a [Rajasthan extension](rajasthan-travel-guide.php) based on your interests. Jodhpur and Jaisalmer work as a westward extension if you want forts and the desert. Allow time between cities. If you want an arranged car and route, compare our [private Rajasthan tours](rajasthan-tours.php).'),
+                    $section('jaisalmer-arrival', 'Prepare for a stay inside Jaisalmer Fort', 'In Jaisalmer, save both the vehicle drop-off and the last walking route. Cars stop at Fort Parking for arrivals at Garh Jaisal Haveli, and the final approach is uphill over uneven cobbles. Read the [hotel directions](direction.php) and ask the hotel in advance about luggage assistance if you need it.'),
+                ],
+            ],
+            'ja' => [
+                'title' => '初めてのインド旅行：準備チェックリストとラージャスターンの旅',
+                'description' => '初めてのインド旅行で確認したい入国手続き、通信、支払い、空港送迎。デリーからラージャスターンへ向かう北インドの旅程も紹介。',
+                'lede' => '到着空港と最初の宿までの行き方を決め、通信がなくても見られるように情報を保存しておくと、到着日の移動が楽になります。',
+                'quick_answer' => 'パスポートに合う入国要件を公式情報で確認し、宿と送迎の詳細をオフラインで保存。到着直後の長距離移動には余裕を持たせましょう。',
+                'hero_alt' => 'ジャイサルメールの砂岩の建物を見渡す屋上テラス',
+                'hero_caption' => '北インドの初旅行に組み込めるジャイサルメール。',
+                'search_aliases' => '初めてのインド旅行 持ち物 インド旅行準備 デリー 空港 送迎 インド eSIM 北インド 観光',
+                'sections' => [
+                    $section('before-you-fly', '出発前に書類と予約を確認', '使うパスポートと渡航目的に応じた入国要件を、インド政府の公式サイトや領事案内で確認してください。必要な提出書類や手続きにかかる期間は最新情報を参照します。航空券、最初の宿、次の移動の控えは通信がなくても開ける場所に保存しましょう。'),
+                    $section('data-and-money', '通信手段と支払いを準備', '出発前にローミング、旅行用eSIM、現地SIMを比較し、通話やSMSが必要なら対応を確認します。[インドのeSIMガイド](india-esim-guide.php)も参考にしてください。現地の通貨はインドルピーです。予備の支払い手段を用意し、カードの利用可否や手数料はカード会社と宿に確認しましょう。'),
+                    $section('first-arrival', '到着時の送迎とその後の移動', '到着ターミナル、ホテル名、送迎の連絡先を控えます。鉄道なら公式予約情報で駅名、乗車日、チケットを確認。デリー空港から車で移動する場合は、[送迎・専用車](car-rental.php)でルートや人数、荷物を伝えて見積もりを相談できます。'),
+                    $section('north-india-route', '初旅行はひとつの地域に絞る', '北インドから始めるなら[デリー → アグラ → ジャイプール](golden-triangle-jaisalmer-guide.php)が定番です。日程に余裕があれば、見たい景色に合わせて[ラージャスターン周遊](rajasthan-travel-guide.php)を追加。城塞と砂漠を見たいなら西へ向かい、ジョードプルとジャイサルメールを候補に。移動日は観光を詰めすぎず、専用車や旅程を手配したい場合は[ラージャスターン周遊ツアー](rajasthan-tours.php)をご覧ください。'),
+                    $section('jaisalmer-arrival', 'ジャイサルメール城内の宿に到着するには', 'ガル・ジャイサル・ハヴェリへは車をフォート・パーキングで降り、凹凸のある石畳の坂を歩きます。車を降りる場所と徒歩ルートの両方を[ホテルへの行き方](direction.php)で確認し、荷物の手助けが必要な場合は事前にホテルへお問い合わせください。'),
+                ],
+            ],
+            'ko' => [
+                'title' => '첫 인도 여행 준비: 체크리스트와 라자스탄 코스',
+                'description' => '인도 첫 여행 전 공식 입국 안내, 결제와 eSIM, 공항 픽업을 확인하세요. 델리에서 라자스탄까지 이어지는 북인도 일정도 살펴보세요.',
+                'lede' => '도착할 공항과 첫 숙소까지 갈 방법을 미리 정하고, 인터넷 연결 없이도 열 수 있게 관련 정보를 저장해 두세요.',
+                'quick_answer' => '여권에 맞는 입국 요건을 공식 안내에서 확인하고 숙소와 픽업 정보를 오프라인으로 저장하세요. 첫 장거리 이동 전에는 여유를 두세요.',
+                'hero_alt' => '자이살메르의 사암 건물들이 내려다보이는 루프탑 테라스',
+                'hero_caption' => '첫 북인도 여행에 넣어 볼 수 있는 자이살메르.',
+                'search_aliases' => '첫 인도 여행 인도 여행 준비 체크리스트 인도 자유여행 초보 델리 공항 픽업 인도 eSIM 라자스탄 코스',
+                'sections' => [
+                    $section('before-you-fly', '출발 전 입국 서류와 예약을 확인하세요', '여권과 방문 목적에 맞는 입국 요건을 인도 정부의 공식 사이트나 영사 안내로 확인하세요. 신청할 서류와 처리 기간은 최신 안내를 따르세요. 항공편, 첫 숙소, 다음 이동편 예약 내역은 인터넷이 없어도 확인할 수 있게 저장하세요.'),
+                    $section('data-and-money', '휴대폰 데이터와 결제 준비', '로밍, 여행용 eSIM, 현지 SIM을 비교하고 통화와 문자 수신이 필요한지 확인하세요. 자세한 차이는 [인도 eSIM 가이드](india-esim-guide.php)에 있습니다. 현지 통화는 인도 루피입니다. 예비 결제수단을 준비하고 카드 사용 여부, 수수료, 환전 조건은 이용할 은행과 숙소에 확인하세요.'),
+                    $section('first-arrival', '공항 픽업과 다음 이동편', '도착 터미널, 숙소 이름, 픽업 연락처를 저장하세요. 기차를 탄다면 공식 철도 예약 안내에서 역과 탑승일, 표를 확인하세요. 델리 공항에서 차량을 원한다면 [전용 차량 서비스](car-rental.php)에 동선, 인원, 짐을 알려 주고 견적을 받아 보세요.'),
+                    $section('north-india-route', '첫 여행은 한 지역에 집중하세요', '북인도 첫 일정으로는 [델리 → 아그라 → 자이푸르](golden-triangle-jaisalmer-guide.php)가 대표적입니다. 여유가 있다면 관심사에 맞춰 [라자스탄 코스](rajasthan-travel-guide.php)를 이어 보세요. 요새와 사막을 보고 싶다면 조드푸르와 자이살메르가 좋습니다. 이동일에는 관광 일정을 빡빡하게 잡지 마세요. 차량과 일정을 함께 준비하려면 [라자스탄 전용차 투어](rajasthan-tours.php)를 살펴보세요.'),
+                    $section('jaisalmer-arrival', '자이살메르 요새 안 숙소에 도착하는 법', '가르 자이살 하벨리에 올 때 차량은 포트 주차장에 멈추고, 마지막 구간은 울퉁불퉁한 돌길을 걸어 올라갑니다. [호텔 찾아오는 길](direction.php)에서 하차 지점과 도보 경로를 모두 저장하세요. 짐을 옮기는 데 도움이 필요하다면 미리 호텔에 문의하세요.'),
+                ],
+            ],
+            'th' => [
+                'title' => 'เที่ยวอินเดียครั้งแรก: เช็กลิสต์และเส้นทางราชสถาน',
+                'description' => 'เตรียมเที่ยวอินเดียครั้งแรก ตั้งแต่ข้อมูลเข้าประเทศทางการ การจ่ายเงิน eSIM และรถรับสนามบิน ไปจนถึงเส้นทางจากเดลีสู่ราชสถาน',
+                'lede' => 'ตัดสินใจก่อนลงเครื่องว่าจะออกจากสนามบินอย่างไร ไปพักที่ไหน และต้องบันทึกข้อมูลอะไรไว้ให้เปิดได้แม้ไม่มีอินเทอร์เน็ต',
+                'quick_answer' => 'ตรวจสอบข้อกำหนดเข้าประเทศตามหนังสือเดินทาง บันทึกข้อมูลโรงแรมและจุดนัดรับแบบออฟไลน์ และเผื่อเวลาก่อนเริ่มเดินทางไกลครั้งแรก',
+                'hero_alt' => 'ดาดฟ้าที่มองเห็นอาคารหินทรายของเมืองไจซัลเมอร์',
+                'hero_caption' => 'ไจซัลเมอร์เป็นหนึ่งในจุดแวะของทริปอินเดียเหนือครั้งแรก',
+                'search_aliases' => 'เที่ยวอินเดียครั้งแรก เตรียมตัวไปอินเดีย เช็กลิสต์อินเดีย รถรับสนามบินเดลี eSIM อินเดีย เที่ยวอินเดียเหนือ ราชสถาน',
+                'sections' => [
+                    $section('before-you-fly', 'ตรวจเอกสารและบันทึกการจองก่อนบิน', 'อ่านข้อมูลทางการจากรัฐบาลอินเดียหรือสถานกงสุลตามหนังสือเดินทางและจุดประสงค์ของคุณ เอกสารที่ต้องใช้และระยะเวลาดำเนินการให้ยึดตามข้อมูลล่าสุด บันทึกรายละเอียดเที่ยวบิน ที่พักคืนแรก และการเดินทางต่อไว้ในที่ที่เปิดได้โดยไม่ต้องต่ออินเทอร์เน็ต'),
+                    $section('data-and-money', 'เตรียมอินเทอร์เน็ตและวิธีจ่ายเงิน', 'เปรียบเทียบโรมมิ่ง eSIM สำหรับเดินทาง หรือซิมท้องถิ่น หากต้องใช้สายโทรศัพท์หรือ SMS ให้ตรวจว่าแพ็กเกจรองรับ ดูรายละเอียดใน[คู่มือ eSIM อินเดีย](india-esim-guide.php) สกุลเงินที่ใช้คือรูปีอินเดีย ควรมีวิธีจ่ายสำรองและตรวจเรื่องบัตร ค่าธรรมเนียม และอัตราแลกเปลี่ยนกับธนาคารและที่พัก'),
+                    $section('first-arrival', 'รถรับจากสนามบินและการเดินทางต่อ', 'บันทึกอาคารผู้โดยสาร ชื่อโรงแรม และเบอร์ติดต่อจุดนัดรับ ถ้าขึ้นรถไฟให้ใช้ข้อมูลจองรถไฟทางการตรวจชื่อสถานี วันเดินทาง และตั๋ว หากอยากใช้รถส่วนตัวจากสนามบินเดลี สอบถาม[บริการรถรับส่ง](car-rental.php) พร้อมแจ้งเส้นทาง จำนวนคน และสัมภาระเพื่อขอใบเสนอราคา'),
+                    $section('north-india-route', 'ทริปแรกควรเลือกเที่ยวทีละภูมิภาค', 'เส้นทางคลาสสิกของอินเดียเหนือคือ[เดลี → อัครา → ชัยปุระ](golden-triangle-jaisalmer-guide.php) หากมีเวลาเพิ่มให้เลือก[เส้นทางต่อในราชสถาน](rajasthan-travel-guide.php) ตามสิ่งที่สนใจ ถ้าอยากเห็นป้อมและทะเลทราย ลองเดินทางต่อไปโชธปุระและไจซัลเมอร์ และเผื่อเวลาเดินทางระหว่างเมืองไว้ต่างหากจากเวลาเที่ยว หากต้องการรถพร้อมวางแผนเส้นทาง ดู[ทัวร์ส่วนตัวในราชสถาน](rajasthan-tours.php)'),
+                    $section('jaisalmer-arrival', 'เตรียมตัวเข้าที่พักในป้อมไจซัลเมอร์', 'สำหรับ Garh Jaisal Haveli รถจะจอดที่ลานจอดหน้าป้อม ช่วงสุดท้ายต้องเดินขึ้นเนินบนพื้นหินไม่เรียบ บันทึกทั้งจุดลงรถและเส้นทางเดินจากหน้า[วิธีเดินทางไปโรงแรม](direction.php) หากต้องการความช่วยเหลือเรื่องสัมภาระ ให้สอบถามโรงแรมล่วงหน้า'),
+                ],
+            ],
+        ],
+    ],
+];

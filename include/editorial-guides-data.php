@@ -1883,5 +1883,9 @@ $translations = json_decode((string) file_get_contents(__DIR__ . '/editorial-tra
 if (!is_array($translations) || array_intersect_key($editorialGuides, $translations)) {
     throw new RuntimeException('Invalid or conflicting Journal translation records.');
 }
-return $editorialGuides + $translations;
+$localizedGuides = require __DIR__ . '/editorial-locales/build.php';
+if (array_intersect_key($editorialGuides + $translations, $localizedGuides)) {
+    throw new RuntimeException('Conflicting localized Journal guide.');
+}
+return $editorialGuides + $translations + $localizedGuides;
 

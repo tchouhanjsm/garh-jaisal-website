@@ -31,7 +31,6 @@ const responsiveSlots = [
   { route: '/desert-safari.php', selector: '.experience-card-grid img[src="img/desert7.jpg"]', sizes: CARD_SIZES },
   { route: '/desert-safari.php', selector: '.experience-card-grid img[src="img/desert10.jpg"]', sizes: CARD_SIZES },
   { route: '/guided-jaisalmer-tour.php', selector: '.experience-hero-media img[src="img/j5.jpg"]', sizes: '100vw' },
-  { route: '/guided-jaisalmer-tour.php', selector: '.experience-card-grid--two img[src="img/j2.jpg"]', sizes: '(max-width: 760px) 100vw, 50vw' },
   { route: '/restaurant.php', selector: '.restaurant-hero-media img[src="img/rest2.jpg"]', sizes: '(max-width: 760px) 100vw, 45vw' },
   { route: '/roof.php', selector: '.restaurant-hero-media img[src="img/roofslide.webp"]', sizes: '(max-width: 760px) 100vw, 45vw' },
   { route: '/roof.php', selector: '.roof-banner img[src="img/rest3.jpg"]', sizes: '(max-width: 1000px) 100vw, 1000px' },
@@ -64,15 +63,15 @@ const galleryResponsiveSources = [
   'img/Desert_Camp/Tentout.jpeg',
 ];
 
-test('half-day tour card uses a full-resolution responsive source', async ({ page }, testInfo) => {
+test('Heritage Walk hero uses a full-resolution responsive source', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop-1280', 'Responsive source-fit contract runs once.');
   await page.goto('/guided-jaisalmer-tour.php', { waitUntil: 'domcontentloaded' });
-  const cardImage = page.locator('.experience-card-grid--two img[src="img/j5.jpg"]');
-  await expect(cardImage).toHaveCount(1);
-  await expect(cardImage).toHaveAttribute('width', '1366');
-  await expect(cardImage).toHaveAttribute('height', '768');
-  await expect(cardImage).toHaveAttribute('sizes', '(max-width: 760px) 100vw, 50vw');
-  const srcset = await cardImage.getAttribute('srcset');
+  const heroImage = page.locator('.experience-hero-media img[src="img/j5.jpg"]');
+  await expect(heroImage).toHaveCount(1);
+  await expect(heroImage).toHaveAttribute('width', '1366');
+  await expect(heroImage).toHaveAttribute('height', '768');
+  await expect(heroImage).toHaveAttribute('sizes', '100vw');
+  const srcset = await heroImage.getAttribute('srcset');
   expect(srcset || '').toContain('/img/responsive/j5-480.webp');
   expect(srcset || '').toContain('/img/responsive/j5-800.webp');
   expect(srcset || '').toContain('/img/responsive/j5-1200.webp');

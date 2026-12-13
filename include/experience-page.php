@@ -241,6 +241,9 @@ require __DIR__ . '/page-head.php';
         <p><?= htmlspecialchars($experience['timeline_note'], ENT_QUOTES, 'UTF-8') ?></p>
       </div>
 
+      <?php if ($experienceSlug === 'rajasthan-tours'): ?>
+        <p><a class="text-link" href="rajasthan-travel-guide.php">Compare destinations in our Rajasthan guide <span aria-hidden="true">→</span></a></p>
+      <?php endif; ?>
       <?php if ($sampleRoutes): ?>
         <div class="sample-route-list">
           <?php foreach ($sampleRoutes as $routeKey => $route): ?>

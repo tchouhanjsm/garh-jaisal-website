@@ -2,13 +2,19 @@
 $activePage = 'blog';
 $siteConfig = require __DIR__ . '/include/site-config.php';
 $siteUrl = rtrim($siteConfig['site_url'], '/');
+require_once __DIR__ . '/include/journal-locales.php';
+$journalLocales = gj_journal_locales();
+$guideLanguage = 'en';
+$localeCopy = $journalLocales[$guideLanguage];
+$languagePaths = gj_journal_archive_paths();
 $pageTitle = 'Jaisalmer Travel Guides | Garh Jaisal Haveli';
 $pageDescription = 'Explore practical Jaisalmer travel guides for the Fort, desert safaris, 2- and 3-day itineraries, honeymoon planning and arrival at Garh Jaisal Haveli.';
 $canonical = $siteUrl . '/blog.php';
 $editorialGuides = require __DIR__ . '/include/editorial-guides-data.php';
 $editorialTopicTaxonomy = require __DIR__ . '/include/editorial-topic-taxonomy.php';
 $archiveGuides = array_filter($editorialGuides, static function ($guide) {
-    return is_array($guide) && ($guide['status'] ?? 'live') === 'live';
+    return is_array($guide) && ($guide['status'] ?? 'live') === 'live'
+        && (($guide['language'] ?? 'en') === 'en' || ($guide['slug'] ?? '') === 'how-to-reach-jaisalmer-ja');
 });
 // Keep the Fort guide first so the archive has a single featured entry.
 $featuredGuide = $archiveGuides['jaisalmer-fort-guide'] ?? null;
@@ -45,6 +51,7 @@ $page = [
     'title' => $pageTitle,
     'description' => $pageDescription,
     'path' => '/blog.php',
+    'language_alternates' => gj_journal_language_alternates($languagePaths, $siteUrl),
     'preload' => $featuredPreload ? [$featuredPreload] : [],
     'og_type' => 'website',
     'og_title' => $pageTitle,
@@ -80,6 +87,7 @@ require __DIR__ . '/include/page-head.php';
       <p class="eyebrow">The Garh Jaisal Journal</p>
       <h1>Plan your time in Jaisalmer.</h1>
       <p class="lede">Start with arrival, explore the living Fort or choose a night in the desert.</p>
+      <?php require __DIR__ . '/include/ui/journal-language-links.php'; ?>
     </div>
   </section>
   <section class="section journal-browse" aria-labelledby="journal-browse-title">
@@ -206,6 +214,7 @@ require __DIR__ . '/include/page-head.php';
         <article class="article-next-card">
           <h3>Arriving in India</h3>
           <p>Check visa and arrival instructions on the Government of India portals before travel. The e-Arrival Card records arrival information. Visa authorization is a separate process.</p>
+          <p><a href="first-trip-to-india-guide.php">Read the first-trip India guide</a></p>
           <p><a href="https://indianvisaonline.gov.in/">India Visa Online</a> · <a href="https://indianvisaonline.gov.in/earrival/">Official e-Arrival Card</a></p>
         </article>
         <article class="article-next-card">
@@ -216,7 +225,7 @@ require __DIR__ . '/include/page-head.php';
         <article class="article-next-card">
           <h3>Rajasthan and the Golden Triangle</h3>
           <p>Compare Delhi, Agra and Jaipur with a longer Rajasthan trip. Plan time for each city and verify current opening days and travel connections.</p>
-          <p><a href="golden-triangle-jaisalmer-guide.php">Read the Golden Triangle itinerary →</a></p>
+          <p><a href="rajasthan-travel-guide.php">Where to go in Rajasthan</a> · <a href="golden-triangle-jaisalmer-guide.php">Golden Triangle itinerary</a></p>
           <p><a href="rajasthan-tours.php">Plan a Rajasthan journey</a> · <a href="car-rental.php#car-travel-quote">Request a transfer quote</a></p>
         </article>
       </div>

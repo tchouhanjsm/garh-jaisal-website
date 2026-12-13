@@ -13,7 +13,7 @@ $isQuickEnquiry = ($_POST['form_variant'] ?? '') === 'quick';
 $invalidUrl = $isQuickEnquiry ? 'contact.php?view=quick&error=invalid' : 'contact.php?error=invalid';
 
 // Reject malformed form values before casting, validating or calling CAPTCHA.
-foreach (['csrf_token', 'enquiry_context_token', 'website', 'name', 'email', 'phone', 'message', 'consent', 'g-recaptcha-response', 'form_variant', 'quick_topic'] as $field) {
+foreach (['csrf_token', 'enquiry_context_token', 'website', 'name', 'email', 'phone', 'message', 'stay_check_in', 'stay_check_out', 'stay_room_count', 'consent', 'g-recaptcha-response', 'form_variant', 'quick_topic'] as $field) {
     if (array_key_exists($field, $_POST) && !is_string($_POST[$field])) {
         header('Location: ' . $invalidUrl, true, 303);
         exit;
@@ -72,6 +72,9 @@ $returnUrl = static function (string $error, bool $keepDraft = true) use (
             'name' => substr($_POST['name'] ?? '', 0, 320),
             'email' => substr($_POST['email'] ?? '', 0, 120),
             'phone' => substr($_POST['phone'] ?? '', 0, 20),
+            'stay_check_in' => substr($_POST['stay_check_in'] ?? '', 0, 10),
+            'stay_check_out' => substr($_POST['stay_check_out'] ?? '', 0, 10),
+            'stay_room_count' => substr($_POST['stay_room_count'] ?? '', 0, 3),
             'message' => substr($_POST['message'] ?? '', 0, 8000),
             'consent' => ($_POST['consent'] ?? '') === '1',
         ];
@@ -120,7 +123,7 @@ $valid = $name !== ''
     && !preg_match('/[\r\n]/', $email)
     && filter_var($email, FILTER_VALIDATE_EMAIL) !== false
     && strlen($phone) <= 20
-    && ($phone === '' || preg_match('/^[0-9 +\-]+$/', $phone))
+    && ($isQuickEnquiry ? $phone === '' : preg_match('/^\+?[0-9 ().\-]+$/D', $phone) && strlen(preg_replace('/\D/', '', $phone)) >= 7)
     && $message !== ''
     && $messageLength <= 2000
     && $consent === '1'
@@ -129,6 +132,32 @@ $valid = $name !== ''
 if (!$valid) {
     header('Location: ' . $returnUrl('invalid'));
     exit;
+}
+
+$stayDetails = [];
+if (!$isQuickEnquiry) {
+    $checkIn = trim($_POST['stay_check_in'] ?? '');
+    $checkOut = trim($_POST['stay_check_out'] ?? '');
+    $roomCount = trim($_POST['stay_room_count'] ?? '');
+    $requiresStay = gj_contact_requires_stay_details($enquiryContext['type'], $enquiryContext['slug']);
+    if ($requiresStay || $checkIn !== '' || $checkOut !== '' || $roomCount !== '') {
+        $timezone = new DateTimeZone('Asia/Kolkata');
+        $isDate = static function (string $value) use ($timezone): bool {
+            if (!preg_match('/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/D', $value)) {
+                return false;
+            }
+            $date = DateTimeImmutable::createFromFormat('!Y-m-d', $value, $timezone);
+            return $date !== false && $date->format('Y-m-d') === $value;
+        };
+        $today = (new DateTimeImmutable('now', $timezone))->format('Y-m-d');
+        $maxRoomCount = count(require __DIR__ . '/include/rooms-data.php');
+        if (!$isDate($checkIn) || !$isDate($checkOut) || $checkIn < $today || $checkOut <= $checkIn
+            || !preg_match('/^[1-9][0-9]?$/D', $roomCount) || (int) $roomCount > $maxRoomCount) {
+            header('Location: ' . $returnUrl('stay-details'));
+            exit;
+        }
+        $stayDetails = ['check_in' => $checkIn, 'check_out' => $checkOut, 'room_count' => (int) $roomCount];
+    }
 }
 
 $now = time();
@@ -209,7 +238,7 @@ $leadResult = gj_store_lead(
             'slug' => $enquiryContext['slug'],
             'label' => $enquiryContext['label'],
         ],
-    ],
+    ] + ($stayDetails === [] ? [] : ['stay' => $stayDetails]),
     (string) ($_SERVER['REMOTE_ADDR'] ?? ''),
     $phone,
     ['max_per_ip' => 10, 'max_per_phone' => 5, 'duplicate_window_seconds' => 300]
@@ -278,6 +307,11 @@ $body .= '<tr><td style="padding:5px;">Email</td><td style="padding:5px;">'
     . htmlspecialchars($email, ENT_QUOTES, 'UTF-8') . '</td></tr>';
 $body .= '<tr><td style="padding:5px;">Phone</td><td style="padding:5px;">'
     . htmlspecialchars($phone !== '' ? $phone : 'Not provided', ENT_QUOTES, 'UTF-8') . '</td></tr>';
+if ($stayDetails !== []) {
+    $body .= '<tr><td style="padding:5px;">Stay dates and rooms</td><td style="padding:5px;">'
+        . htmlspecialchars($stayDetails['check_in'] . ' to ' . $stayDetails['check_out'], ENT_QUOTES, 'UTF-8')
+        . ' · ' . $stayDetails['room_count'] . ' room(s)</td></tr>';
+}
 $body .= '<tr><td style="padding:5px;">Message</td><td style="padding:5px;">'
     . nl2br(htmlspecialchars($message, ENT_QUOTES, 'UTF-8')) . '</td></tr>';
 $body .= '</table>';

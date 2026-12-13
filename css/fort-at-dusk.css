@@ -291,7 +291,7 @@ main.thar-sunset-story--home .hero-content .actions .button {
   padding-inline: 1rem;
 }
 
-main.thar-sunset-story--home .hero-content .home-rooms-link {
+main.thar-sunset-story--home .hero-content .home-availability-link {
   color: var(--parchment);
   border: 0;
   text-decoration: underline;
@@ -350,6 +350,7 @@ main.thar-sunset-story--home .home-place-story .image-panel img { min-height: 0;
 @media (max-width: 360px) {
   main.thar-sunset-story--home .hero-content .actions { gap: .4rem; }
   main.thar-sunset-story--home .hero-content .actions .button { padding-inline: .6rem; }
+  main.thar-sunset-story--home .hero-content .actions .home-availability-link { padding-inline: .25rem; }
 }
 
 /* Keep arrival and contact information close to the top of their pages. */
@@ -417,3 +418,65 @@ main.thar-sunset-story--rooms .rooms-hero-summary .at-a-glance__item { border-co
   }
   .site-header .nav-link-group--utilities a { font-size: .875rem; }
 }
+
+.guest-review {
+  max-width: 42rem;
+  margin-block: .9rem 0;
+  padding-inline-start: .9rem;
+  border-inline-start: 2px solid var(--gold);
+}
+
+.guest-review p {
+  margin: 0;
+  font-size: .9rem;
+}
+
+.guest-review .guest-review-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem 1rem;
+  margin-block-start: .3rem;
+  font-size: .8rem;
+}
+
+.guest-review a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.stay-offer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .35rem 1rem;
+  margin-block: 1rem;
+  padding: .7rem 1rem;
+  border-inline-start: 3px solid var(--gold-ink);
+  background: var(--surface-raised);
+  color: var(--ink);
+}
+
+.stay-offer p { margin: 0; }
+
+.footer-review-award {
+  padding-block: 1.2rem 1.4rem;
+  border-block-start: 1px solid var(--line-on-dark);
+  scroll-margin-top: 7rem;
+}
+
+.footer-review-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem clamp(1.2rem, 4vw, 3rem);
+  align-items: start;
+}
+
+.footer-review-items > div { min-inline-size: min(100%, 15rem); }
+
+.footer-review-award figure { margin: 0; }
+.footer-review-award img { display: block; width: 9rem; height: auto; }
+.footer-review-award figcaption { margin-top: .35rem; font-size: .85rem; }
+.footer-tripadvisor summary { cursor: pointer; font-weight: 700; }
+.footer-tripadvisor iframe { display: block; width: min(100%, 260px); height: 140px; border: 0; }

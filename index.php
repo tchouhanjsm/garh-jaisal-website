@@ -93,8 +93,9 @@ require __DIR__ . '/include/page-head.php';
     </p>
 
     <div class="actions">
+      <a class="button button-primary" href="room.php#room-rates">View room rates</a>
       <a
-        class="button button-primary"
+        class="button button-light home-availability-link"
         href="<?= htmlspecialchars($bookingUrl, ENT_QUOTES, 'UTF-8') ?>"
         target="_blank"
         rel="noopener"
@@ -102,14 +103,12 @@ require __DIR__ . '/include/page-head.php';
         data-cta-location="home-hero">
         Check availability
       </a>
-
-      <a class="button button-light home-rooms-link" href="room.php#room-rates">
-        View room rates
-      </a>
     </div>
-    <p class="home-guest-reviews">
-      <a href="<?= htmlspecialchars($siteConfig['hotel_tripadvisor_url'], ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener">Read guest reviews on Tripadvisor <span aria-hidden="true">↗</span></a>
-    </p>
+    <p class="home-checkout-link"><a href="booking-policy.php">Payment and booking terms</a></p>
+    <?php
+    $guestReviewPlacement = 'home';
+    require __DIR__ . '/include/ui/guest-review.php';
+    ?>
 
     <?php
     $atAGlance = [
@@ -131,12 +130,13 @@ require __DIR__ . '/include/page-head.php';
     ?>
     <div class="site-shell">
       <div class="section-head">
-        <div><p class="eyebrow">Stay</p><h2 id="rooms-preview-title">Find your room inside the Fort.</h2></div>
+        <div><p class="eyebrow">Stay</p><h2 id="rooms-preview-title">Seven rooms, one Heritage Room category.</h2></div>
         <div class="home-room-section-intro">
-          <p>One Heritage Room category, seven interiors. Each room has a king-size bed for up to two guests.</p>
+          <p>Each room has a king-size bed for up to two guests. Preferred rooms are subject to availability.</p>
 
         </div>
       </div>
+      <?php require __DIR__ . '/include/ui/stay-offer.php'; ?>
       <div class="cards home-room-cards">
         <?php foreach ($featuredRooms as $room): ?>
           <?php $roomAnchor = 'room-' . trim(preg_replace('/[^a-z0-9]+/i', '-', strtolower($room['name'])), '-'); ?>
