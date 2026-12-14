@@ -59,6 +59,7 @@ $staticPages = [
     ['path' => '/car-rental.php', 'priority' => '0.5'],
     ['path' => '/city-tour.php', 'priority' => '0.5'],
     ['path' => '/car-tours.php', 'priority' => '0.8'],
+    ['path' => '/heritage-rickshaw-tours.php', 'priority' => '0.8'],
     ['path' => '/custom-itinerary.php', 'priority' => '0.7'],
 ];
 
@@ -219,6 +220,8 @@ foreach ($urls as $path => $priority) {
         $sourceFiles[] = 'include/editorial-guides-data.php';
     } elseif ($path === '/gallery.php') {
         $sourceFiles[] = 'include/gallery-data.php';
+    } elseif ($path === '/heritage-rickshaw-tours.php') {
+        $sourceFiles[] = 'include/heritage-rickshaw-data.php';
     } elseif ($path === '/privacy.php') {
         $sourceFiles[] = 'include/ui/privacy-policy-content.php';
     } elseif ($path === '/booking-policy.php') {

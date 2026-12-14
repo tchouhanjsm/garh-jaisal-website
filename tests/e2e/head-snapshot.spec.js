@@ -35,6 +35,7 @@ const ROUTES_ADDED_AFTER_FROZEN_HEAD_BASELINE = [
   '/jaisalmer-food-guide.php',
   '/jaisalmer-beyond-the-fort-guide.php',
   '/jaisalmer-markets-and-crafts-guide.php',
+  '/heritage-rickshaw-tours.php',
 ];
 
 async function captureHead(page, route, expectedStatus = 'success') {

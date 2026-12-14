@@ -1,0 +1,111 @@
+.heritage-rickshaw .package-hero-content h1 {
+  max-width: 16ch;
+}
+
+.heritage-rickshaw .package-hero-media img {
+  object-position: center 48%;
+}
+
+.heritage-rickshaw .package-hero-overlay {
+  background: linear-gradient(90deg, rgba(18, 31, 43, .86), rgba(18, 31, 43, .18) 80%),
+              linear-gradient(0deg, rgba(18, 31, 43, .52), transparent 70%);
+}
+
+.heritage-rickshaw :is(#rickshaw-routes, .rickshaw-route, .rickshaw-stop) {
+  scroll-margin-top: 7rem;
+}
+
+.rickshaw-route-grid,
+.rickshaw-stop-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5vw, 2rem);
+}
+
+.rickshaw-route {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border-top: 1px solid currentColor;
+  padding: clamp(1.1rem, 2.5vw, 1.8rem) 0;
+}
+
+.rickshaw-route-facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .3rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.rickshaw-route-facts strong {
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.rickshaw-route h3,
+.rickshaw-stop h3 {
+  margin: 0 0 .5rem;
+}
+
+.rickshaw-route ol {
+  margin: .35rem 0 1rem;
+  padding-inline-start: 1.35rem;
+}
+
+.rickshaw-route li + li {
+  margin-top: .25rem;
+}
+
+.rickshaw-route ol a,
+.rickshaw-credit a {
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+.rickshaw-route p {
+  margin-bottom: 1rem;
+}
+
+.rickshaw-enquiry {
+  margin-top: auto;
+}
+
+.heritage-rickshaw .rickshaw-stops {
+  padding-top: clamp(1rem, 4vw, 2.5rem);
+}
+
+.rickshaw-stop img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  margin-bottom: 1rem;
+}
+
+.rickshaw-stop p {
+  margin: 0 0 .5rem;
+}
+
+.rickshaw-credit {
+  font-size: .85rem;
+}
+
+@media (max-width: 900px) {
+  .rickshaw-stop-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .rickshaw-route-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .rickshaw-stop-grid {
+    grid-template-columns: 1fr;
+  }
+}

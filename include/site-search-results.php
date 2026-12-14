@@ -19,6 +19,7 @@ function gj_search_results(string $query, int $limit = 7): array {
         ['direction.php', 'Getting Here', 'Steep, uneven cobbles from Fort Parking, with walking directions and driver instructions.', 'arrival parking luggage baggage access accessible accessibility mobility wheelchair directions route walking stairs steps steep uphill slope uneven cobbles cobblestones'],
         ['booking-policy.php#cancellation-policy', 'Booking terms and cancellations', 'Read the payment, refund and cancellation terms for your stay.', 'refund cancellation policy deposit rules checkout'],
         ['car-rental.php', 'Private transfers', 'Airport and station pickups, intercity cars and luggage details.', 'vehicle Jaisalmer Delhi Jodhpur airport railway station pickup pickups transport train car transfer'],
+        ['heritage-rickshaw-tours.php', 'Heritage Rickshaw Tours', 'Three Jaisalmer sightseeing routes by auto-rickshaw, including sunset and Bada Bagh.', 'tuk tuk tuktuk auto taxi city tour gadisar lake vyas chhatri patwon ki haveli bada bagh cenotaphs sightseeing'],
         ['pack.php', 'Experiences', 'Desert safaris, guided city tours and Rajasthan journeys.', 'camel tour activities itinerary day trip ジャイサルメール ツアー 市内観光'],
         ['about.php', 'The Haveli', 'The Chouhan family and the restored sandstone haveli.', 'history hosts heritage fort architecture'],
         ['gallery.php', 'Photo gallery', 'See the haveli, rooms, rooftop and desert.', 'pictures interior scenery photos'],
