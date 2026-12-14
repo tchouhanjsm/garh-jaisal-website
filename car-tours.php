@@ -69,6 +69,7 @@ require __DIR__ . '/include/page-head.php';
       <p>Discover Jaisalmer on foot, with a guide or by private car. Plan transfers and longer journeys across Rajasthan and Delhi.</p>
       <div class="actions">
         <a class="button button-primary" href="guided-jaisalmer-tour.php">See the free guided walk</a>
+        <a class="button button-light" href="heritage-rickshaw-tours.php">Compare rickshaw tours</a>
         <a class="button button-light" href="contact.php?topic=city-tour">Ask about arrangements</a>
       </div>
     </div>

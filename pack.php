@@ -135,7 +135,10 @@ require __DIR__ . '/include/page-head.php';
       <section class="tour-comparison-group" id="city-options" aria-labelledby="city-options-title">
         <div class="section-head">
           <h2 id="city-options-title">City and regional tours</h2>
-          <a class="text-link" href="car-tours.php">More Car &amp; City Tours →</a>
+          <div class="actions">
+            <a class="text-link" href="heritage-rickshaw-tours.php">Heritage rickshaw tours →</a>
+            <a class="text-link" href="car-tours.php">More Car &amp; City Tours →</a>
+          </div>
         </div>
         <div class="experience-card-grid">
           <?php foreach ($guideItems as $tourCardSlug):

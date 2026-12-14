@@ -69,7 +69,10 @@ require __DIR__ . '/include/page-head.php';
 <?php include __DIR__ . '/include/header-v2.php'; ?>
 
 <main id="main-content" class="car-rental-page" tabindex="-1">
-  <nav class="section" aria-label="Breadcrumb"><div class="site-shell"><a href="car-tours.php">← Car &amp; City Tours</a></div></nav>
+  <nav class="section" aria-label="Related transport options"><div class="site-shell actions">
+    <a class="text-link" href="car-tours.php">← Car &amp; City Tours</a>
+    <a class="text-link" href="heritage-rickshaw-tours.php">Jaisalmer rickshaw sightseeing →</a>
+  </div></nav>
   <section class="page-hero tour-detail-hero car-service-hero">
     <div class="site-shell page-hero-inner">
       <p class="eyebrow">Private car service</p>
