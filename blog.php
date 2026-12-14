@@ -46,13 +46,11 @@ $breadcrumbs = [
     ['label' => 'Blog'],
 ];
 $breadcrumbSchema = gj_schema_breadcrumb_list($siteUrl, '/blog.php', $breadcrumbs);
-$featuredPreload = $featuredGuide ? gj_image_responsive_preload_descriptor($featuredImage, $featuredImageSizes) : null;
 $page = [
     'title' => $pageTitle,
     'description' => $pageDescription,
     'path' => '/blog.php',
     'language_alternates' => gj_journal_language_alternates($languagePaths, $siteUrl),
-    'preload' => $featuredPreload ? [$featuredPreload] : [],
     'og_type' => 'website',
     'og_title' => $pageTitle,
     'og_description' => $pageDescription,
@@ -190,7 +188,7 @@ require __DIR__ . '/include/page-head.php';
             <a href="<?= htmlspecialchars($slug . '.php', ENT_QUOTES, 'UTF-8') ?>">
               <?php if ($cardImage !== ''): ?>
                 <?php $cardImageSizes = $isFeatured ? $featuredImageSizes : '(max-width: 760px) 100vw, (max-width: 900px) 50vw, 33vw'; ?>
-                <div class="blog-card-image"><img src="<?= htmlspecialchars($cardImage, ENT_QUOTES, 'UTF-8') ?>" <?= gj_image_dimension_attributes($cardImage, $cardImageSizes) ?> alt="<?= htmlspecialchars($cardImageAlt, ENT_QUOTES, 'UTF-8') ?>" <?= $isFeatured ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"' ?> decoding="async"></div>
+                <div class="blog-card-image"><img src="<?= htmlspecialchars($cardImage, ENT_QUOTES, 'UTF-8') ?>" <?= gj_image_dimension_attributes($cardImage, $cardImageSizes) ?> alt="<?= htmlspecialchars($cardImageAlt, ENT_QUOTES, 'UTF-8') ?>" loading="lazy" decoding="async"></div>
               <?php endif; ?>
               <div class="blog-card-body">
                 <p class="blog-card-meta"><?= htmlspecialchars($cardCategory, ENT_QUOTES, 'UTF-8') ?></p>

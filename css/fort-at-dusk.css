@@ -248,7 +248,7 @@ main.thar-sunset-story--home > .hero::after {
 main.thar-sunset-story--home .hero-content {
   width: min(88%, 1240px);
   max-width: none;
-  padding: clamp(2rem, 6vw, 4.75rem) 0 clamp(1.5rem, 4vw, 3.2rem);
+  padding: clamp(2rem, 6vw, 3.35rem) 0 clamp(1.5rem, 4vw, 3.2rem);
   margin-inline: auto;
 }
 

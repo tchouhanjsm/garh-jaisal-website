@@ -15,7 +15,7 @@ return [
         ],
         'editions' => [
             'en' => [
-                'title' => 'Where to Go in Rajasthan: Four Cities and Route Ideas',
+                'title' => 'Where to Go in Rajasthan: 4 Cities',
                 'description' => 'Compare Jaipur, Jodhpur, Udaipur and Jaisalmer. Choose a first Rajasthan itinerary and see how to add the Thar Desert to a Golden Triangle trip.',
                 'lede' => 'Rajasthan has several distinct landscapes and traditions. Decide whether you want a palace-focused trip, a desert extension, or enough time to connect both.',
                 'quick_answer' => 'Choose Jaipur for palaces and the Golden Triangle, Jodhpur for Mehrangarh and its old city, Udaipur for lakes, and Jaisalmer for a living fort and the Thar Desert.',
@@ -63,7 +63,7 @@ return [
                 ],
             ],
             'th' => [
-                'title' => 'เที่ยวราชสถานไปไหนดี? เทียบ 4 เมืองและจัดเส้นทาง',
+                'title' => 'เที่ยวราชสถาน: 4 เมืองและเส้นทางแนะนำ',
                 'description' => 'เปรียบเทียบชัยปุระ โชธปุระ อุทัยปุระ และไจซัลเมอร์ พร้อมแนวทางวางแผนเที่ยวราชสถานและต่อจากสามเหลี่ยมทองคำไปทะเลทรายธาร์',
                 'lede' => 'เริ่มจากสิ่งที่อยากเห็นก่อน จะเน้นพระราชวังและย่านเมืองเก่า หรืออยากมีเวลาเที่ยวทั้งเมืองและทะเลทราย แล้วค่อยจัดลำดับเมืองให้เหมาะกับวันเดินทาง',
                 'quick_answer' => 'เลือกชัยปุระสำหรับพระราชวังและสามเหลี่ยมทองคำ โชธปุระสำหรับป้อมเมห์รานการ์ห์ อุทัยปุระสำหรับทะเลสาบ และไจซัลเมอร์สำหรับป้อมที่ยังมีคนอาศัยกับทะเลทรายธาร์',
@@ -90,7 +90,7 @@ return [
         ],
         'editions' => [
             'en' => [
-                'title' => 'First Trip to India: Travel Checklist and Rajasthan Route',
+                'title' => 'First Trip to India: Travel Checklist',
                 'description' => 'Plan a first trip to India. Check official entry information, organise money and mobile data, and choose a route from Delhi to Rajasthan.',
                 'lede' => 'A few choices before you fly make the first day easier. Decide where you will land, how you will reach your first hotel, and which details to save offline.',
                 'quick_answer' => 'Check official entry requirements for your passport, save your hotel and pickup details offline, and leave room for delays before your first long journey.',

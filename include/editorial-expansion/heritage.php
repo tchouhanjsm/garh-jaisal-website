@@ -52,7 +52,7 @@ return [
         ],
         'editions' => [
             'en' => $edition(
-                'A Short History of Jaisalmer, the Golden City',
+                'A Short History of Jaisalmer',
                 'Discover Jaisalmer’s 1156 founding, the living Golden Fort, Jain temples and merchant havelis. See where to read that history on a walk.',
                 'The palace square, carved merchants’ homes and water structures tell three different parts of Jaisalmer’s story. Here is what to look for as you walk.',
                 'Rajasthan Tourism dates Jaisalmer’s founding by Rawal Jaisal to 1156. Look inside the living fort for its palace and Jain temples, then visit the merchant havelis below the walls.',
@@ -180,7 +180,7 @@ return [
         ],
         'editions' => [
             'en' => $edition(
-                'Five Rajasthan Palaces Worth Making Time For',
+                'Five Rajasthan Palaces to Visit',
                 'Compare five palaces in Jaipur, Udaipur, Jodhpur and Jaisalmer, from Amber’s hilltop courtyards to the palace precinct of the Golden Fort.',
                 'Two palaces in the same city can tell different stories. This shortlist separates Jaipur’s walled-city court from Amber on the hills, then takes you to the lakes, Jodhpur and the Thar.',
                 'Start with Jaipur City Palace and Amber Palace. Add Udaipur City Palace for Lake Pichola, Umaid Bhawan for Art Deco architecture, and the palace precinct inside Jaisalmer Fort for a desert hill-fort setting.',

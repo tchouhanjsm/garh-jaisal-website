@@ -228,6 +228,7 @@ test('wide rooftop and city-tour hero slots select source-appropriate desktop ca
     const image = page.locator(item.selector);
     await expect(image).toHaveCount(1);
     await expect(image).toHaveAttribute('srcset', /[1-9][0-9]*w/);
+    await image.scrollIntoViewIfNeeded();
     await expect.poll(() => image.evaluate(img => img.complete && img.naturalWidth > 0), { timeout: 15_000 }).toBe(true);
 
     const selected = await image.evaluate(img => {

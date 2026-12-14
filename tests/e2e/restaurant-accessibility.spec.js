@@ -30,7 +30,7 @@ test('restaurant menu controls or pending-menu fallback are accessible and respo
   await expect(firstTab).toHaveAttribute('aria-current', 'location');
   await expect(status).toHaveAttribute('role', 'status');
   await expect(status).toHaveAttribute('aria-atomic', 'true');
-  const controls = page.locator('[data-menu-booklet]').locator('a:visible, button:visible');
+  const controls = page.locator('[data-menu-booklet]').locator('a:visible, button:visible, input:visible, select:visible');
   for (const control of await controls.all()) {
     const box = await control.boundingBox();
     expect(box.width).toBeGreaterThanOrEqual(44);
@@ -50,6 +50,11 @@ test('restaurant menu controls or pending-menu fallback are accessible and respo
 
   await tabs.last().focus();
   await page.keyboard.press('Tab');
+  await expect(page.getByRole('searchbox', { name: 'Find a dish' })).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('combobox', { name: 'Dietary filter' })).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('button', { name: /Next/ }).first()).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(toggle).toBeFocused();
   expect(await focusStyle(toggle)).toEqual({ width: '3px', color: 'rgb(40, 91, 187)' });

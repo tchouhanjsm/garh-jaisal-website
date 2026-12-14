@@ -13,6 +13,7 @@ function getSitemapRoutes() {
 }
 
 const routes = getSitemapRoutes();
+const BASE_URL = 'http://127.0.0.1:8080';
 const LARGE_RESOURCE_BYTES = 250 * 1024;
 const LARGE_DOCUMENT_BYTES = 500 * 1024;
 
@@ -21,9 +22,11 @@ test('write rendered performance and asset baseline for sitemap routes', async (
   test.setTimeout(180_000);
 
   const context = await browser.newContext({
-    baseURL: 'http://127.0.0.1:8080',
+    baseURL: BASE_URL,
     viewport: { width: 1280, height: 800 },
   });
+  // Measure first-party resources and keep QA traffic out of production analytics.
+  await context.route(url => url.origin !== BASE_URL, route => route.abort());
   const page = await context.newPage();
   const routeReports = [];
 
@@ -199,7 +202,7 @@ test('write rendered performance and asset baseline for sitemap routes', async (
   const reportPath = path.join(reportDir, 'rendered-performance-baseline.json');
   fs.writeFileSync(reportPath, JSON.stringify({
     generatedAt: new Date().toISOString(),
-    source: 'local PHP site rendered by Playwright in Chromium; not a production measurement',
+    source: 'Local PHP rendered in Chromium with third-party requests blocked and HTTP cache disabled.',
     viewport: { width: 1280, height: 800 },
     thresholds: {
       largeResourceBytes: LARGE_RESOURCE_BYTES,

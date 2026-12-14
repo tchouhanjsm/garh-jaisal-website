@@ -25,7 +25,7 @@ return [
         ],
         'editions' => [
             'en' => $cityEdition(
-                'Jaipur Travel Guide: Amber Fort and the Pink City',
+                'Jaipur Travel Guide: Amber Fort',
                 'Plan one or two days in Jaipur with Amber Fort, Hawa Mahal, City Palace and Jantar Mantar. See how to continue to Jaisalmer.',
                 'Jaipur separates neatly into two days: one for the lanes of the Pink City and one for Amber, the hilltop palace complex outside the centre. The old city was laid out by Sawai Jai Singh II in 1727, and its orderly streets are still part of the experience.',
                 'Use one day for Jaipur’s walled city and another for Amber Fort. With only one day, start at Amber, then choose two stops around City Palace.',
@@ -95,7 +95,7 @@ return [
         ],
         'editions' => [
             'en' => $cityEdition(
-                'Jodhpur Travel Guide: Mehrangarh Fort and the Blue City',
+                'Jodhpur Travel Guide: Mehrangarh Fort',
                 'Plan a day in Jodhpur around Mehrangarh Fort, Jaswant Thada, the clock tower and old-city lanes. See how to continue to Jaisalmer.',
                 'Jodhpur makes a useful stop between eastern Rajasthan and Jaisalmer. Its hilltop fort tells the story of Marwar, while the old city below is best seen at a slower pace on foot.',
                 'Spend the morning at Mehrangarh Fort and Jaswant Thada. Keep the afternoon for the clock tower, market and a short walk through the Blue City lanes.',
@@ -166,7 +166,7 @@ return [
         ],
         'editions' => [
             'en' => $cityEdition(
-                'Udaipur Travel Guide: City Palace, Pichola and the Old Town',
+                'Udaipur Travel Guide: Palace and Lake',
                 'Plan one or two days in Udaipur with City Palace Museum, Jagdish Temple and Lake Pichola. Compare ways to continue to Jaisalmer.',
                 'Udaipur brings the story of Mewar to the shores of Lake Pichola. The City Palace on the eastern bank grew from the royal residence begun in the sixteenth century. From there it is easy to plan an unhurried day in the old town.',
                 'Visit the City Palace Museum and nearby Jagdish Temple, then leave the late afternoon for Lake Pichola. With a second day, choose a garden or a second lake.',
@@ -211,7 +211,7 @@ return [
                 ]
             ),
             'th' => $cityEdition(
-                'เที่ยวอุทัยปุระ: ซิตี้พาเลซ ทะเลสาบพิโชลา และเมืองเก่า',
+                'เที่ยวอุทัยปุระ: ซิตี้พาเลซและทะเลสาบพิโชลา',
                 'เที่ยวอุทัยปุระ 1–2 วัน ชมซิตี้พาเลซ วัดจักดิช และทะเลสาบพิโชลา แล้วเลือกเส้นทางต่อไปไจซัลเมอร์',
                 'เรื่องราวของราชวงศ์เมวาร์อยู่ริมทะเลสาบพิโชลา ซิตี้พาเลซฝั่งตะวันออกเริ่มสร้างในคริสต์ศตวรรษที่ 16 และต่อเติมโดยผู้ปกครองรุ่นถัดมา ใช้พระราชวังเป็นจุดเริ่มต้นแล้วเดินเที่ยวเมืองเก่าและริมทะเลสาบในวันเดียวได้',
                 'ชมพิพิธภัณฑ์ซิตี้พาเลซและวัดจักดิช แล้วไปทะเลสาบพิโชลาช่วงบ่ายแก่ ๆ ถ้ามีสองวันค่อยเพิ่มสวนหรือทะเลสาบอีกแห่ง',
