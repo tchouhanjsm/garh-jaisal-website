@@ -21,7 +21,7 @@ if (!is_array($registry)) {
 }
 
 $requiredResponsiveHeroSources = [
-    'half-day-jaisalmer-tour' => 'img/j5.jpg',
+    'guided-jaisalmer-tour' => 'img/j5.jpg',
     'sleep-under-the-stars' => 'img/sleeping_under_stars/tour_9.jpeg',
 ];
 $responsiveManifestPath = $root . '/scripts/responsive-image-assets-manifest.json';

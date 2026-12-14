@@ -8,7 +8,6 @@ $registry = require $root . '/include/experience-data.php';
 $errors = [];
 $required = [
     'desert-safari.php' => ['sunset-camel-safari', 'cultural-safari', 'sleep-under-the-stars', 'swiss-tent-safari'],
-    'guided-jaisalmer-tour.php' => ['half-day-jaisalmer-tour', 'full-day-jaisalmer-tour'],
     'car-tours.php' => ['guided-jaisalmer-tour', 'city-tour', 'car-rental'],
 ];
 foreach ($required as $path => $ids) {
@@ -27,9 +26,10 @@ foreach ($required as $path => $ids) {
             $loop = 'foreach ($items as $tourCardSlug)';
             $cardSource = (string) file_get_contents($root . '/include/ui/tour-comparison-card.php');
         }
+        $detailLabel = $path === 'desert-safari.php' ? 'View itinerary →' : 'More details →';
         if (strpos($source, $loop) === false
             || strpos($cardSource, 'experience-card-detail-cta') === false
-            || strpos($source, 'More details →') === false) {
+            || strpos($source, $detailLabel) === false) {
             $errors[] = $path . ': live experiences must be rendered from the registry with an explicit details-page CTA';
         }
         foreach ($ids as $id) {

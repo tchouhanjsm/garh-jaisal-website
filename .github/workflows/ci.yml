@@ -66,15 +66,17 @@ jobs:
       - name: Content Studio pack evals (golden packs and bad packs)
         run: node tests/node/content-pack.test.js
 
-      - name: Content Studio route snapshot (existing pages unchanged when content changes)
+      - name: Content Studio route snapshot (verify changes to public routes)
         if: github.event_name == 'pull_request'
         shell: bash
         run: |
           base="origin/${{ github.base_ref }}"
-          if git diff --name-only "$base"...HEAD | grep -qE '^(content/(experiences|editorial|gallery|pages)/|img/(tours|journal|gallery)/)'; then
+          if git diff --quiet "$base"...HEAD -- content/experiences/ content/editorial/ content/gallery/ content/pages/ img/tours/ img/journal/ img/gallery/; then
+            echo "No Content Studio content changed; snapshot not needed."
+          elif git diff --quiet "$base"...HEAD -- tests/fixtures/route-snapshot.json; then
             node scripts/studio/route-snapshot.js --against "$base" --debug-diff
           else
-            echo "No Content Studio content changed; snapshot not needed."
+            node scripts/studio/route-snapshot.js --exact
           fi
 
       - name: Lint PHP files

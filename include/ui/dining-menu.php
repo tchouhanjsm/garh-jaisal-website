@@ -8,6 +8,24 @@ $dietLabels = [
     'vegetarian' => 'Vegetarian',
     'non-vegetarian' => 'Non-vegetarian',
 ];
+$renderDietBadge = static function (string $type, string $label, string $link = ''): void {
+    $icon = $type === 'non-vegetarian' ? ($label === 'Contains meat' ? 'meat' : '') : $type;
+    ?>
+    <span class="restaurant-diet-badge">
+      <?php if ($type !== 'vegan'): ?>
+        <span class="restaurant-mark is-<?= e($type) ?>" aria-hidden="true"></span>
+      <?php endif; ?>
+      <?php if ($icon !== ''): ?>
+        <span class="restaurant-diet-icon is-<?= e($icon) ?>" aria-hidden="true"></span>
+      <?php endif; ?>
+      <?php if ($link !== ''): ?>
+        <a href="<?= e($link) ?>"><?= e($label) ?></a>
+      <?php else: ?>
+        <?= e($label) ?>
+      <?php endif; ?>
+    </span>
+    <?php
+};
 ?>
 <?php if ($menuOwnerConfirmed && $menu !== []): ?>
   <section id="menu" class="section restaurant-menu" aria-labelledby="menu-heading">
@@ -18,30 +36,46 @@ $dietLabels = [
           <h2 id="menu-heading">Our menu</h2>
         </div>
       </div>
-      <ul class="restaurant-diet-key" aria-label="Dietary symbols">
-        <?php foreach ($dietLabels as $diet => $label): ?>
-          <li class="restaurant-diet-badge">
-            <span class="restaurant-mark is-<?= e($diet) ?>" aria-hidden="true"></span>
-            <?php if ($diet === 'vegan'): ?>
-              <a href="contact.php?topic=dining">Ask about vegan options</a>
-            <?php else: ?>
-              <?= e($label) ?>
-            <?php endif; ?>
-          </li>
-        <?php endforeach; ?>
-      </ul>
-      <p class="restaurant-diet-note">Please tell us about Jain dietary needs or allergies.</p>
+      <?php require __DIR__ . '/dining-signatures.php'; ?>
+
+      <div id="full-menu" class="restaurant-full-menu">
+        <h3>Full menu</h3>
+        <ul class="restaurant-diet-key" aria-label="Dietary symbols">
+          <?php foreach ($dietLabels as $diet => $label): ?>
+            <li>
+              <?php if ($diet === 'vegan'): ?>
+                <?php $renderDietBadge($diet, 'Ask about vegan options', 'contact.php?topic=dining'); ?>
+              <?php else: ?>
+                <?php $renderDietBadge($diet, $label); ?>
+              <?php endif; ?>
+            </li>
+          <?php endforeach; ?>
+        </ul>
+        <p class="restaurant-diet-note">For Jain, vegan or allergy needs, ask our team about ingredients and cross-contact before ordering.</p>
+      </div>
 
       <div class="restaurant-menu-booklet" data-menu-booklet>
-        <div class="restaurant-menu-search" data-menu-search-wrap hidden>
-          <label for="menu-search">Find a dish</label>
-          <input type="search" id="menu-search" data-menu-search aria-controls="all-dishes" placeholder="e.g. pancake or chai">
-        </div>
         <nav class="restaurant-tabs" aria-label="Menu sections">
           <?php foreach ($menuCategories as $category): ?>
             <a href="#<?= e(gj_dining_menu_slug($category)) ?>" data-menu-tab><?= e($category) ?></a>
           <?php endforeach; ?>
         </nav>
+        <div class="restaurant-menu-search" data-menu-search-wrap hidden>
+          <div>
+            <label for="menu-search">Find a dish</label>
+            <input type="search" id="menu-search" data-menu-search aria-controls="all-dishes" placeholder="e.g. pancake or chai">
+          </div>
+          <div data-menu-diet-controls hidden>
+            <label for="menu-diet-filter">Dietary filter</label>
+            <select id="menu-diet-filter" data-menu-diet-filter aria-controls="all-dishes">
+              <option value="">Any dietary label</option>
+              <?php foreach ($dietLabels as $label): ?>
+                <option value="<?= e(strtolower($label)) ?>"><?= e($label) ?></option>
+              <?php endforeach; ?>
+            </select>
+          </div>
+          <button class="text-link" type="button" data-menu-clear hidden>Clear filters</button>
+        </div>
         <div class="restaurant-booklet-controls" hidden>
           <div class="restaurant-booklet-turn" data-menu-top role="group" aria-label="Turn menu pages">
             <button type="button" data-menu-turn="-1" disabled>← Previous</button>
@@ -82,9 +116,7 @@ $dietLabels = [
                           <<?= $dishHeading ?>><?= e($dish['n']) ?></<?= $dishHeading ?>>
                           <?php if (!empty($dish['d'])): ?><p><?= e($dish['d']) ?></p><?php endif; ?>
                           <?php if ($dietLabel !== null): ?>
-                            <span class="restaurant-diet-badge">
-                              <span class="restaurant-mark is-<?= e($dishDiet) ?>" aria-hidden="true"></span><?= e($dietLabel) ?>
-                            </span>
+                            <?php $renderDietBadge($dishDiet, $dish['food_label'] ?? $dietLabel); ?>
                           <?php endif; ?>
                         </div>
                         <span class="restaurant-price">₹<?= number_format($dish['p']) ?></span>

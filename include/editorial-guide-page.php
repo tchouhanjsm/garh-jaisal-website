@@ -3,6 +3,8 @@
  * Data-driven renderer for the newer Journal guides.
  * Route files only select a reviewed guide slug; all output is escaped here.
  */
+require_once __DIR__ . '/journal-locales.php';
+$activePage = 'blog';
 $siteConfig = require __DIR__ . '/site-config.php';
 $editorialGuides = require __DIR__ . '/editorial-guides-data.php';
 $editorialTopicTaxonomy = require __DIR__ . '/editorial-topic-taxonomy.php';
@@ -69,26 +71,32 @@ $guideHeroImageObject = gj_schema_image_object($siteUrl, $guide['hero_image'], $
 $escapeGuide = static function ($value) {
     return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 };
-$isJapanese = ($guide['language'] ?? '') === 'ja';
-$guideLanguage = $isJapanese ? 'ja' : 'en';
+$journalLocales = gj_journal_locales();
+$guideLanguage = array_key_exists($guide['language'] ?? 'en', $journalLocales) ? ($guide['language'] ?? 'en') : 'en';
+$localeCopy = $journalLocales[$guideLanguage];
+$isLocalizedJournal = $guideLanguage !== 'en';
+$schemaLanguage = $isLocalizedJournal ? $guideLanguage : 'en-IN';
 $guideQuickAnswer = trim((string) ($guide['quick_answer'] ?? ''));
 $sourceSlug = $guide['translation_of'] ?? $guide['slug'];
-$languageAlternates = [];
-if (($guide['status'] ?? 'live') === 'live') {
-    if (isset($editorialGuides[$sourceSlug]) && ($editorialGuides[$sourceSlug]['status'] ?? 'live') === 'live') {
-        foreach ($editorialGuides as $slug => $candidate) {
-            if (($candidate['status'] ?? 'live') === 'live' && ($candidate['translation_of'] ?? $slug) === $sourceSlug) {
-                $language = ($candidate['language'] ?? '') === 'ja' ? 'ja' : 'en';
-                $languageAlternates[$language] = $siteUrl . '/' . $slug . '.php';
-            }
-        }
+$languagePaths = [];
+$localizedArticlePaths = [];
+foreach ($editorialGuides as $slug => $candidate) {
+    $language = $candidate['language'] ?? 'en';
+    if (($candidate['status'] ?? 'live') !== 'live' || !isset($journalLocales[$language])) continue;
+    $source = $candidate['translation_of'] ?? $slug;
+    if ($source === $sourceSlug && ($guide['status'] ?? 'live') === 'live') {
+        $languagePaths[$language] = $slug . '.php';
+    }
+    if ($isLocalizedJournal && $language === $guideLanguage) {
+        $localizedArticlePaths[$source . '.php'] = $slug . '.php';
     }
 }
-if (count($languageAlternates) < 2) $languageAlternates = [];
+$languageAlternates = gj_journal_language_alternates($languagePaths, $siteUrl);
+$archivePaths = gj_journal_archive_paths();
 $guideBreadcrumbLabel = (string) ($guide['breadcrumb_label'] ?? $guide['h1']);
 $breadcrumbs = [
-    ['label' => 'Home', 'href' => '/'],
-    ['label' => 'Journal', 'href' => '/blog.php'],
+    ['label' => $localeCopy['home'], 'href' => '/'],
+    ['label' => $localeCopy['journal'], 'href' => '/' . $archivePaths[$guideLanguage]],
     ['label' => $guideBreadcrumbLabel],
 ];
 $breadcrumbSchema = gj_schema_breadcrumb_list($siteUrl, '/' . $guide['slug'] . '.php', $breadcrumbs);
@@ -100,7 +108,7 @@ $resolveGuideHref = static function ($value) use ($siteConfig) {
  * Article copy may contain simple, curated [label](relative-route.php) links.
  * Render only that narrow internal-link syntax; everything else is escaped.
  */
-$renderGuideText = static function ($value) use ($escapeGuide) {
+$renderGuideText = static function ($value) use ($escapeGuide, $localizedArticlePaths) {
     $source = (string) $value;
     $pattern = '/\[([^\]]+)\]\(([A-Za-z0-9][A-Za-z0-9._\/?=#%&-]*)\)/';
     if (!preg_match_all($pattern, $source, $matches, PREG_OFFSET_CAPTURE)) {
@@ -113,6 +121,7 @@ $renderGuideText = static function ($value) use ($escapeGuide) {
         $matchOffset = $wholeMatch[1];
         $label = $matches[1][$index][0];
         $href = $matches[2][$index][0];
+        $href = $localizedArticlePaths[$href] ?? $href;
         $html .= $escapeGuide(substr($source, $offset, $matchOffset - $offset));
         if (strpos($href, '..') !== false || preg_match('#^(?:[a-z][a-z0-9+.-]*:|//)#i', $href)) {
             $html .= $escapeGuide($matchText);
@@ -136,7 +145,7 @@ $schemaGraph = [
         'author' => ['@type' => 'Organization', 'name' => 'Hotel Garh Jaisal Haveli', 'url' => $siteUrl . '/'],
         'publisher' => ['@id' => $siteUrl . '/#hotel'],
         'mainEntityOfPage' => ['@id' => $canonical . '#webpage'],
-        'inLanguage' => $isJapanese ? 'ja' : 'en-IN',
+        'inLanguage' => $schemaLanguage,
     ],
     [
         '@type' => 'WebPage',
@@ -148,7 +157,7 @@ $schemaGraph = [
         'isPartOf' => ['@id' => $siteUrl . '/#website'],
         'about' => ['@id' => $siteUrl . '/#hotel'],
         'breadcrumb' => ['@id' => $canonical . '#breadcrumb'],
-        'inLanguage' => $isJapanese ? 'ja' : 'en-IN',
+        'inLanguage' => $schemaLanguage,
     ],
     $breadcrumbSchema,
 ];
@@ -188,32 +197,30 @@ require __DIR__ . '/page-head.php';
       <?php require __DIR__ . '/ui/breadcrumb.php'; ?>
       <p class="eyebrow"><?= $escapeGuide($guide['eyebrow']) ?></p>
       <div class="article-meta">
-        <span><?= $isJapanese ? '公開日 ' : 'Published ' ?><?= $escapeGuide($guide['date_display']) ?></span>
+        <span><?= $escapeGuide($localeCopy['published']) ?> <?= $escapeGuide($guide['date_display']) ?></span>
         <span><?= $escapeGuide($guide['meta_note'] ?? 'Prepared from official travel guidance and current hotel information') ?></span>
       </div>
       <h1><?= $escapeGuide($guide['h1']) ?></h1>
       <?php if ($guideQuickAnswer !== ''): ?>
         <div class="article-quick-answer">
-          <strong><?= $isJapanese ? '要点' : 'Quick answer' ?></strong>
+          <strong><?= $escapeGuide($localeCopy['answer']) ?></strong>
           <p><?= $escapeGuide($guideQuickAnswer) ?></p>
         </div>
       <?php else: ?>
         <p class="lede"><?= $escapeGuide($guide['lede']) ?></p>
       <?php endif; ?>
-      <?php if ($languageAlternates): $otherLanguage = $isJapanese ? 'en' : 'ja'; ?>
-        <p><a href="<?= $escapeGuide(basename($languageAlternates[$otherLanguage])) ?>" lang="<?= $otherLanguage ?>" hreflang="<?= $otherLanguage ?>"><?= $isJapanese ? 'Read in English' : '日本語で読む' ?></a></p>
-      <?php endif; ?>
+      <?php require __DIR__ . '/ui/journal-language-links.php'; ?>
     </div>
   </header>
 
   <section class="section" data-story-reveal>
     <div class="site-shell article-layout">
-      <nav class="article-toc" aria-label="<?= $isJapanese ? '目次' : 'On this page' ?>">
-        <strong class="article-toc-title"><?= $isJapanese ? '目次' : 'On this page' ?></strong>
+      <nav class="article-toc" aria-label="<?= $escapeGuide($localeCopy['contents']) ?>">
+        <strong class="article-toc-title"><?= $escapeGuide($localeCopy['contents']) ?></strong>
         <?php foreach ($guide['toc'] as $item): ?>
           <a href="#<?= $escapeGuide($item['id']) ?>"><?= $escapeGuide($item['label']) ?></a>
         <?php endforeach; ?>
-        <a href="#official-sources"> <?= $isJapanese ? '出典と参考情報' : 'Sources and further reading' ?> </a>
+        <a href="#official-sources"> <?= $escapeGuide($localeCopy['sources']) ?> </a>
       </nav>
       <article class="article-content">
         <?php if ($guideQuickAnswer !== ''): ?>
@@ -229,6 +236,13 @@ require __DIR__ . '/page-head.php';
             aria-describedby="article-hero-caption">
           <figcaption id="article-hero-caption" class="article-caption"><?= $escapeGuide($guideHeroCaption) ?></figcaption>
         </figure>
+        <?php if (!empty($guide['hero_credit'])): $credit = $guide['hero_credit']; ?>
+          <p class="article-photo-credit"><?= $escapeGuide($localeCopy['photo']) ?>:
+            <a href="<?= $escapeGuide($credit['source']) ?>"><?= $escapeGuide($credit['author']) ?></a>
+            · <a href="<?= $escapeGuide($credit['license_url']) ?>"><?= $escapeGuide($credit['license']) ?></a>
+            · <?= $escapeGuide($credit['resize_note'][$guideLanguage]) ?>
+          </p>
+        <?php endif; ?>
         <?php foreach ($guide['sections'] as $section): ?>
           <section id="<?= $escapeGuide($section['id']) ?>" data-story-reveal>
             <?php if (!empty($section['eyebrow'])): ?><p class="eyebrow"><?= $escapeGuide($section['eyebrow']) ?></p><?php endif; ?>
@@ -255,8 +269,8 @@ require __DIR__ . '/page-head.php';
         <?php endforeach; ?>
 
         <section id="official-sources" data-story-reveal>
-          <h2> <?= $isJapanese ? '出典と参考情報' : 'Sources and further reading' ?> </h2>
-          <p><?= $isJapanese ? '交通やアクセスの最新情報は、旅行日が近づいたらご確認ください。' : 'Use official references for broad destination guidance. Re-check time-sensitive transport, access and weather details close to your travel date.' ?></p>
+          <h2> <?= $escapeGuide($localeCopy['sources']) ?> </h2>
+          <p><?= $escapeGuide($localeCopy['sources_intro']) ?></p>
           <ul>
             <?php foreach ($guide['sources'] as $source): ?>
               <li>
@@ -292,8 +306,8 @@ require __DIR__ . '/page-head.php';
   <section class="section article-related-discovery" data-story-reveal aria-labelledby="journal-discovery-title">
     <div class="site-shell">
       <div class="section-head">
-        <div><p class="eyebrow">From the journal</p><h2 id="journal-discovery-title">Keep exploring Jaisalmer.</h2></div>
-        <p>Follow the question you still have, from arriving inside the Fort to choosing a season or shaping time beyond the city.</p>
+        <div><p class="eyebrow"><?= $escapeGuide($localeCopy['journal']) ?></p><h2 id="journal-discovery-title"><?= $escapeGuide($localeCopy['discovery']) ?></h2></div>
+        <p><?= $escapeGuide($localeCopy['discovery_intro']) ?></p>
       </div>
       <?php
       // Do not repeat destinations already linked in the article body, its
@@ -307,6 +321,7 @@ require __DIR__ . '/page-head.php';
               || !preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/D', $candidateSlug)
               || !is_array($candidateGuide)
               || ($candidateGuide['status'] ?? 'live') !== 'live'
+              || ($candidateGuide['language'] ?? 'en') !== $guideLanguage
               || ($candidateGuide['translation_of'] ?? $candidateSlug) === $sourceSlug
           ) {
               continue;
@@ -358,7 +373,7 @@ require __DIR__ . '/page-head.php';
               foreach ($journalRouteMatches[1] as $journalRoute) {
                   $journalRoutePath = parse_url($journalRoute, PHP_URL_PATH);
                   $journalRouteFile = basename(is_string($journalRoutePath) ? $journalRoutePath : $journalRoute);
-                  $journalExistingRoutes[$journalRouteFile] = true;
+                  $journalExistingRoutes[$localizedArticlePaths[$journalRouteFile] ?? $journalRouteFile] = true;
               }
           }
       }
@@ -367,7 +382,7 @@ require __DIR__ . '/page-head.php';
           return !isset($journalExistingRoutes[basename($candidate['href'])]);
       })), 0, 8);
       ?>
-      <nav class="article-topic-links" aria-label="More Jaisalmer travel guides" data-topic="<?= $escapeGuide($guideTopic) ?>">
+      <nav class="article-topic-links" aria-label="<?= $escapeGuide($localeCopy['more_guides']) ?>" data-topic="<?= $escapeGuide($guideTopic) ?>">
         <?php foreach ($journalDiscoveryLinks as $journalLink): ?>
           <a href="<?= $escapeGuide($journalLink['href']) ?>" data-topic="<?= $escapeGuide($journalLink['topic']) ?>"><?= $escapeGuide($journalLink['label']) ?></a>
         <?php endforeach; ?>

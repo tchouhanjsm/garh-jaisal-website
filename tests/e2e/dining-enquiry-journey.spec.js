@@ -60,7 +60,7 @@ test('rooftop table request and restaurant contextual enquiry remain distinct, s
   const roofResponse = await page.goto('/roof.php', { waitUntil: 'domcontentloaded' });
   expect(roofResponse).not.toBeNull();
   expect(roofResponse.status()).toBeLessThan(400);
-  const rooftopEnquiry = page.locator('.restaurant-hero-copy').getByRole('link', { name: 'Book a table', exact: true });
+  const rooftopEnquiry = page.locator('.restaurant-hero-copy').getByRole('link', { name: 'Request a table', exact: true });
   await expect(rooftopEnquiry).toHaveAttribute('href', '#reserve');
   await rooftopEnquiry.click();
   await expect(page).toHaveURL(/\/roof\.php#reserve$/);
@@ -80,13 +80,13 @@ test('dining guidance, the active reservation form and direct-contact links fit 
 
   const hours = page.locator('.restaurant-hours');
   await expect(hours).toBeVisible();
-  await expect(hours).toContainText('5:00 PM–10:30 PM');
-  await expect(hours).toContainText('Last seating 10:00 PM');
+  await expect(hours).toContainText('7:30 AM–10:30 PM');
+  await expect(hours).toContainText('Last order 10:00 PM');
 
   const reserve = page.locator('#reserve');
   const form = reserve.locator('form.restaurant-form');
   await expect(form).toBeVisible();
-  await expect(form.getByRole('button', { name: 'Request a table' })).toBeVisible();
+  await expect(form.getByRole('button', { name: 'Send email enquiry' })).toBeVisible();
 
   const callLink = reserve.locator('a[href^="tel:"]').first();
   await expect(callLink).toBeVisible();

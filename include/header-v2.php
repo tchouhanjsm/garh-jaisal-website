@@ -16,7 +16,7 @@ $e = static function ($value) {
 
 <a class="skip-link" href="#main-content">Skip to main content</a>
 
-<header class="site-header"<?= !empty($isJapanese) ? ' lang="en"' : '' ?>>
+<header class="site-header"<?= (!empty($isJapanese) || !empty($isLocalizedJournal)) ? ' lang="en"' : '' ?>>
   <div class="nav-wrap">
     <div class="site-shell nav-inner">
 
@@ -51,8 +51,22 @@ $e = static function ($value) {
         <div class="nav-link-group nav-link-group--<?= $e($navGroup) ?>">
 <?php foreach ($navData[$navGroup] as $navItem):
     $isActive = in_array($activePage, $navItem['active'], true);
+    $children = $navItem['children'] ?? [];
+    $submenuId = 'nav-sub-' . pathinfo($navItem['url'], PATHINFO_FILENAME);
 ?>
+<?php if ($children !== []): ?>
+          <div class="nav-item has-sub" data-nav-disclosure>
+<?php endif; ?>
           <a class="nav-link<?= $isActive ? ' is-active' : '' ?>" href="<?= $e($navItem['url']) ?>"<?= $currentFile === $navItem['url'] ? ' aria-current="page"' : '' ?>><?= $e($navItem['label']) ?></a>
+<?php if ($children !== []): ?>
+            <button type="button" class="nav-sub-toggle" aria-label="<?= $e($navItem['label']) ?> submenu" aria-expanded="false" aria-controls="<?= $e($submenuId) ?>"><span aria-hidden="true"></span></button>
+            <div class="nav-sub" id="<?= $e($submenuId) ?>">
+<?php foreach ($children as $child): ?>
+              <a href="<?= $e($child['url']) ?>"<?= $currentFile === $child['url'] ? ' aria-current="page"' : '' ?>><?= $e($child['label']) ?></a>
+<?php endforeach; ?>
+            </div>
+          </div>
+<?php endif; ?>
 <?php endforeach; ?>
         </div>
 <?php endforeach; ?>

@@ -186,7 +186,8 @@ test('driver arrival note copies the approved drop-off, walking and exact map-pi
   const copied = await page.evaluate(() => window.__arrivalCopiedText);
   expect(copied).toContain('Garh Jaisal Haveli');
   expect(copied).toContain('Cars cannot enter Jaisalmer Fort');
-  expect(copied).toContain('Fort Parking');
+  expect(copied).toContain('Driver drop-off: Fort Parking, Jaisalmer');
+  expect(copied).toContain('Search for Fort Parking in Google Maps: https://www.google.com/maps/search/?api=1&query=Fort+Parking%2C+Jaisalmer');
   expect(copied).toContain('300 metres (5–6 minutes)');
   expect(copied).toContain('steep uphill walk on uneven cobbles, with no stairs on this approach');
   expect(copied).toContain('https://maps.app.goo.gl/nAbRiZhv78FSbju48');
@@ -200,6 +201,8 @@ test('driver arrival details remain readable when the enhancement script is unav
   const driverCard = page.locator('.arrival-driver-card');
   await expect(driverCard).toContainText('Fort Kotari Para, Inside Jaisalmer Fort, Jaisalmer, Rajasthan 345001');
   await expect(driverCard).toContainText('Cars cannot enter Jaisalmer Fort');
+  await expect(driverCard.getByRole('link', { name: 'Search for Fort Parking in Google Maps' }))
+    .toHaveAttribute('href', 'https://www.google.com/maps/search/?api=1&query=Fort+Parking%2C+Jaisalmer');
   await expect(driverCard.getByRole('link', { name: 'Hotel pin for the final walk' }))
     .toHaveAttribute('href', 'https://maps.app.goo.gl/nAbRiZhv78FSbju48');
   const copyButton = driverCard.locator('button[data-arrival-copy]');

@@ -321,6 +321,12 @@ main.journal-archive .article-hero { padding-block: clamp(28px, 4.5vw, 58px); }
 .journal-archive .journal-topic-index a { border-radius: 999px; min-height: 44px; }
 .journal-archive .journal-search { margin-block: 0 1.25rem; }
 .journal-archive .blog-card--featured .blog-card-image { min-height: 0; aspect-ratio: 16 / 10; }
+#beyond-jaisalmer .article-next-card h3 { margin: 0 0 .5rem; }
+#beyond-jaisalmer .article-next-card a {
+  color: var(--brown);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
 .article-quick-answer {
   max-width: 64ch;
   padding: .75rem 1rem;
@@ -342,4 +348,46 @@ main.journal-archive .article-hero { padding-block: clamp(28px, 4.5vw, 58px); }
 @media (max-width: 760px) {
   .article-toc { gap: 4px 14px; }
   .article-toc a { min-height: 44px; text-decoration: underline; text-underline-offset: .2em; }
+}
+
+.journal-language-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem .65rem;
+  margin-top: 1rem;
+}
+
+.journal-language-links a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding-inline: .75rem;
+  border: 1px solid currentColor;
+  color: inherit;
+}
+
+.journal-language-links a[aria-current="page"] {
+  background: var(--action-primary);
+  border-color: var(--action-primary);
+  color: var(--ink);
+}
+
+.article-page:lang(ja) :is(h1, h2, h3, p),
+.article-page:lang(ko) :is(h1, h2, h3, p),
+.article-page:lang(th) :is(h1, h2, h3, p) {
+  overflow-wrap: anywhere;
+}
+
+.localized-journal-topic {
+  margin-block: 2rem clamp(2rem, 5vw, 4rem);
+  scroll-margin-top: 7rem;
+}
+
+.localized-journal-topic > h2 { margin-bottom: 1rem; }
+.localized-journal .blog-card h3 { margin: 0 0 .65rem; }
+
+.article-content .article-photo-credit {
+  margin-block: -.25rem 1.4rem;
+  color: var(--muted);
+  font-size: .83rem;
 }

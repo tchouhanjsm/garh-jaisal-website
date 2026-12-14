@@ -13,17 +13,29 @@ $strictImages = in_array('--strict-images', $argv, true);
 $errors = [];
 $warnings = [];
 
-$public = array_values(array_filter(
-    glob($root . '/*.php') ?: [],
-    static function ($file) {
-        return !in_array(basename($file), ['mail.php', 'thank-you.php', 'tariff.php'], true);
-    }
-));
-
 $readFile = static function ($path) {
     $content = file_get_contents($path);
     return is_string($content) ? $content : '';
 };
+
+$legacyRedirects = [
+    'half-day-jaisalmer-tour.php' => 'guided-jaisalmer-tour.php',
+    'full-day-jaisalmer-tour.php' => 'guided-jaisalmer-tour.php',
+];
+foreach ($legacyRedirects as $name => $target) {
+    $path = $root . '/' . $name;
+    $expected = "<?php\nheader('Location: " . $target . "', true, 301);\nexit;";
+    if (!is_file($path) || trim($readFile($path)) !== $expected || !is_file($root . '/' . $target)) {
+        $errors[] = $name . ': expected a permanent redirect to ' . $target;
+    }
+}
+$nonPages = array_merge(['mail.php', 'thank-you.php', 'tariff.php'], array_keys($legacyRedirects));
+$public = array_values(array_filter(
+    glob($root . '/*.php') ?: [],
+    static function ($file) use ($nonPages) {
+        return !in_array(basename($file), $nonPages, true);
+    }
+));
 
 $addUnique = static function (&$list, $message) {
     if (!in_array($message, $list, true)) {
@@ -35,6 +47,7 @@ $experienceRendererSource = $readFile($root . '/include/experience-page.php');
 $rendererUsesSharedHead = strpos($experienceRendererSource, 'page-head.php') !== false;
 $editorialGuideRendererSource = $readFile($root . '/include/editorial-guide-page.php');
 $editorialGuideRendererUsesSharedHead = strpos($editorialGuideRendererSource, 'page-head.php') !== false;
+$editorialArchiveRendererUsesSharedHead = strpos($readFile($root . '/include/editorial-archive-page.php'), 'page-head.php') !== false;
 
 // 1. Basic SEO tags. Pages using the shared renderer are validated through
 // their configuration contract and rendered-browser regression tests.
@@ -42,7 +55,8 @@ foreach ($public as $file) {
     $name = basename($file);
     $source = $readFile($file);
     $usesExperienceRenderer = strpos($source, 'experience-page.php') !== false && $rendererUsesSharedHead;
-    $usesEditorialGuideRenderer = strpos($source, 'editorial-guide-page.php') !== false && $editorialGuideRendererUsesSharedHead;
+    $usesEditorialGuideRenderer = (strpos($source, 'editorial-guide-page.php') !== false && $editorialGuideRendererUsesSharedHead)
+        || (strpos($source, 'editorial-archive-page.php') !== false && $editorialArchiveRendererUsesSharedHead);
     $usesSharedHead = strpos($source, 'include/page-head.php') !== false || $usesExperienceRenderer || $usesEditorialGuideRenderer;
     $missing = [];
 
@@ -83,7 +97,8 @@ foreach ($public as $file) {
     if (!$usesSharedHead && strpos($source, 'experience-page.php') !== false && $rendererUsesSharedHead) {
         $usesSharedHead = true;
     }
-    if (!$usesSharedHead && strpos($source, 'editorial-guide-page.php') !== false && $editorialGuideRendererUsesSharedHead) {
+    if (!$usesSharedHead && ((strpos($source, 'editorial-guide-page.php') !== false && $editorialGuideRendererUsesSharedHead)
+        || (strpos($source, 'editorial-archive-page.php') !== false && $editorialArchiveRendererUsesSharedHead))) {
         $usesSharedHead = true;
     }
 
@@ -105,6 +120,12 @@ if ($sitemap === '') {
 } else {
     preg_match_all('#<loc>https?://[^/]+/([^<]*)</loc>#i', $sitemap, $matches);
     $sitemapPaths = $matches[1] ?? [];
+
+    foreach ($legacyRedirects as $name => $target) {
+        if (in_array($name, $sitemapPaths, true) || !in_array($target, $sitemapPaths, true)) {
+            $errors[] = $name . ': sitemap must list the redirect destination only';
+        }
+    }
 
     foreach ($sitemapPaths as $path) {
         $path = trim($path);

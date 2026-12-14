@@ -39,6 +39,9 @@ $staticPages = [
     ['path' => '/privacy.php', 'priority' => '0.3'],
     ['path' => '/booking-policy.php', 'priority' => '0.3'],
     ['path' => '/blog.php', 'priority' => '0.6'],
+    ['path' => '/blog-ja.php', 'priority' => '0.6'],
+    ['path' => '/blog-ko.php', 'priority' => '0.6'],
+    ['path' => '/blog-th.php', 'priority' => '0.6'],
     ['path' => '/book-rooms-in-jaisalmer.php', 'priority' => '0.7'],
     ['path' => '/jaisalmer-fort-guide.php', 'priority' => '0.7'],
     ['path' => '/desert-safari-guide.php', 'priority' => '0.7'],
@@ -98,8 +101,6 @@ foreach ($experiences as $slug => $experience) {
     $existingPriorities = [
         'desert-safari' => '0.9',
         'guided-jaisalmer-tour' => '0.9',
-        'half-day-jaisalmer-tour' => '0.8',
-        'full-day-jaisalmer-tour' => '0.8',
         'sunset-camel-safari' => '0.8',
         'sleep-under-the-stars' => '0.8',
         'cultural-safari' => '0.7',
@@ -251,6 +252,13 @@ foreach ($urls as $path => $priority) {
     $contentDate = is_array($contentRecord)
         ? (string) ($contentRecord['date_modified'] ?? $contentRecord['date_published'] ?? '')
         : '';
+    if (preg_match('/^blog-(ja|ko|th)$/D', $routeSlug, $localeMatch)) {
+        foreach ($editorialGuides as $article) {
+            if (($article['status'] ?? 'live') === 'live' && ($article['language'] ?? 'en') === $localeMatch[1]) {
+                $contentDate = max($contentDate, $article['date_modified']);
+            }
+        }
+    }
     $lastmod = preg_match('/^\d{4}-\d{2}-\d{2}$/D', $contentDate)
         && checkdate((int) substr($contentDate, 5, 2), (int) substr($contentDate, 8, 2), (int) substr($contentDate, 0, 4))
         ? $contentDate

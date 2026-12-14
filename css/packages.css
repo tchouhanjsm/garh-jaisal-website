@@ -678,3 +678,17 @@ main.thar-sunset-story--experiences .experience-card:not(.tour-comparison-card) 
 }
 @media(max-width:850px){.holiday-ideas-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.holiday-ideas-grid{grid-template-columns:minmax(0,1fr)}}
+
+.stay-safari-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.stay-safari-grid .package-note { padding: clamp(1rem, 3vw, 1.65rem); }
+.stay-safari-grid .package-note h3 { margin-block: .35rem .5rem; }
+.stay-safari-grid details { margin-block: .7rem; }
+.stay-safari-grid summary { cursor: pointer; }
+@media (max-width: 640px) {
+  .stay-safari-grid { grid-template-columns: minmax(0, 1fr); }
+}

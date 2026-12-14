@@ -20,6 +20,43 @@ $assert(is_array($siteParts) && strtolower((string) ($siteParts['scheme'] ?? '')
 $assert(is_array($siteParts) && !empty($siteParts['host']), 'Canonical site URL must provide a host.');
 $assert(is_array($guides), 'Editorial registry must return an array.');
 $assert(is_array($topics) && count($topics) > 0, 'Editorial taxonomy must return a non-empty topic map.');
+$localizedSubjects = [
+    'ja' => ['インド eSIM', '/[\p{Han}\p{Hiragana}\p{Katakana}]/u'],
+    'ko' => ['인도 eSIM', '/\p{Hangul}/u'],
+    'th' => ['eSIM อินเดีย', '/\p{Thai}/u'],
+];
+require_once $root . '/include/site-search-results.php';
+$localizedLaunchSlugs = [
+    'best-time-to-visit-jaisalmer', 'how-to-reach-jaisalmer', 'jaisalmer-desert-safari-packing-list',
+    'jaisalmer-fort-guide', 'desert-safari-guide', 'jaisalmer-2-day-itinerary', 'jaisalmer-3-day-itinerary',
+    'jaisalmer-honeymoon-guide', 'jaisalmer-havelis-guide', 'jaisalmer-food-guide',
+    'jaisalmer-beyond-the-fort-guide', 'jaisalmer-markets-and-crafts-guide',
+    'india-esim-guide', 'golden-triangle-jaisalmer-guide', 'rajasthan-travel-guide', 'first-trip-to-india-guide',
+    'jaipur-travel-guide', 'jodhpur-travel-guide', 'udaipur-travel-guide', 'jaisalmer-history-guide',
+    'top-rajasthan-palaces',
+];
+$journalArchiveRoutes = gj_journal_archive_paths();
+foreach ([
+    'Rajasthan places to visit' => 'rajasthan-travel-guide.php',
+    'ラージャスターン 観光' => 'rajasthan-travel-guide-ja.php',
+    '자이푸르 여행' => 'jaipur-travel-guide-ko.php',
+    'เที่ยวอุทัยปุระ' => 'udaipur-travel-guide-th.php',
+] as $query => $route) {
+    $assert(array_key_first(gj_search_results($query)) === $route, 'Localized destination query should find its guide: ' . $query);
+}
+foreach ($localizedSubjects as $language => [$query, $nativeScript]) {
+    $results = gj_search_results($query);
+    $assert(array_key_first($results) === 'india-esim-guide-' . $language . '.php', 'Native-language eSIM query must find the corresponding edition: ' . $language);
+    $assert(is_file($root . '/' . $journalArchiveRoutes[$language]), 'Localized Journal archive is missing: ' . $language);
+    foreach ($localizedLaunchSlugs as $slug) {
+        $edition = $guides[$slug . '-' . $language] ?? [];
+        $assert(($edition['translation_of'] ?? null) === $slug && ($edition['language'] ?? null) === $language, 'Missing or mislinked Journal edition: ' . $slug . '-' . $language);
+        $assert(count($edition['sections'] ?? []) >= 4, 'Journal edition needs a complete article body: ' . $slug . '-' . $language);
+        foreach (['title', 'description', 'lede', 'quick_answer'] as $field) {
+            $assert(preg_match($nativeScript, $edition[$field] ?? '') === 1, 'Missing localized ' . $field . ': ' . $slug . '-' . $language);
+        }
+    }
+}
 
 $sitemapPath = $root . '/sitemap.xml';
 $robotsPath = $root . '/robots.txt';

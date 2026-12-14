@@ -16,10 +16,12 @@ Fill in what you know. AI assistants read this file and must not guess anything 
 | Desert Camp imagery | Owner-provided image assets are in `img/Desert_Camp/`; visually review subject/caption mapping before release. Do not restore removed or unlicensed images. | 2026-10-14 |
 | Jaisalmer Fort walk | Planned walk focuses on Jain temples inside Jaisalmer Fort, the Palace Museum and a heritage street walk. Current price and guide-language availability are confirmed on WhatsApp for the requested date. | 2026-10-14 |
 | Haveli history | Owner describes the haveli inside Jaisalmer Fort as approximately 750 years old, renovated into a hotel run by the Chouhan family. | 2026-11-24 |
+| Jaisalmer Airport sedan transfer | ₹1,100 for a one-way airport pickup or drop-off by sedan. Railway station, other vehicle types and intercity fares are quoted. | 2026-12-11 |
+| Jaisalmer intercity one-way fares | Same prices in either direction, per vehicle. Jodhpur: ₹5,000 sedan, ₹6,800 SUV. Jaipur and Udaipur: ₹9,000 sedan, ₹11,000 SUV. | 2026-12-11 |
 | Delhi Airport and Rajasthan travel | Offer Delhi Airport pickup and return, car-only Rajasthan travel, and Rajasthan tours with a car and hotels arranged by enquiry. | 2026-11-24 |
 | Heritage Room capacity and cancellation | One king-size bed and a maximum of two guests per room. Full refund for cancellations more than 30 days before scheduled check-in. Cancellations 30 days or fewer before check-in are non-refundable. | 2026-11-27 |
 | Scheduled desert safari departures | 2:30 PM in summer and 1:30 PM in winter. Confirm seasonal changeover dates and pickup arrangements. | 2026-11-27 |
-| Half-day and full-day Jaisalmer tours | Half day covers the Fort’s Jain temples, a local temple, the street walk and Patwon Ki Haveli. Full day adds Nathmal Ki Haveli, Salim Singh Ki Haveli and a Gadisar Lake walk. | 2026-11-27 |
+| Free daily guided walk | Daily at 9 am, English only, approximately 2.5 hours. Register in person at Garh Jaisal Haveli. The previous half-day and full-day guided offers are retired. | 2026-12-11 |
 | Tanot Mata Temple | Offer a car trip by enquiry. Confirm travel-date availability, route, access and price with the guest. | 2026-11-24 |
 
 ## Needed to unblock pages
@@ -40,7 +42,7 @@ Fill in what you know. AI assistants read this file and must not guess anything 
 | 13 | Which researched Jaisalmer itinerary themes may become actual offerings? Approve each theme and confirm route/stops, duration, vehicle, guide, access/permissions, fees, inclusions and price | | Car & City Tours and future detail pages |
 | 14 | Which exact Instagram posts/reels should be embedded on the restaurant page? | NEEDS OWNER INPUT: profile URL is confirmed, but specific public post/reel URLs have not been supplied. Keep a lightweight profile link until direct URLs are approved. | `restaurant.php` |
 | 15 | Are the current restaurant menu items and prices still accurate? | The owner supplied the printed menu for website use on 2026-11-24. Use it as the source for dishes and prices. Ask the kitchen to confirm recipe details and vegan options. | `include/menu-data.php`, `restaurant.php` |
-| 16 | Current railway-station, airport and local rickshaw transfer fares and journey-time estimates | NEEDS OWNER INPUT: do not publish fixed fares or pickup/travel-time promises until the current route, provider, quote and timing are approved. Confirm details for the requested date. | `direction.php` and future transport enquiry/quote UI |
+| 16 | Intercity and additional transfer fares | Confirm group vehicle and railway or other local fares, fare inclusions, vehicle photographs, seats and luggage capacities. | `car-rental.php` |
 
 
 ## Research-led tour ideas — not approved offers

@@ -42,7 +42,7 @@ class ResponsiveImageAssetTests(unittest.TestCase):
         self.assertIn('img/optimized/v2/facade.webp', page_media_sources)
         self.assertIn('img/optimized/v2/sitting-room.webp', page_media_sources)
         self.assertIn('img/rest2.jpg', page_media_sources)
-        self.assertIn('img/desert3.jpg', page_media_sources)
+        self.assertIn('img/sleeping_under_stars/tour_6.jpeg', page_media_sources)
 
     def test_repository_manifest_is_valid_and_has_unique_outputs(self):
         manifest = assets.load_manifest()

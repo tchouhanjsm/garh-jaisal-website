@@ -5,7 +5,7 @@ const FAQ_ROUTES = [
     "route": "/room.php",
     "section": ".room-faq",
     "heading": "Questions before you choose a room.",
-    "count": 5
+    "count": 6
   },
   {
     "route": "/roof.php",
@@ -40,7 +40,7 @@ const FAQ_ROUTES = [
   {
     "route": "/guided-jaisalmer-tour.php",
     "section": ".guided-tours-faq",
-    "heading": "Before choosing a guided tour.",
+    "heading": "About the free guided walk",
     "count": 3
   },
   {

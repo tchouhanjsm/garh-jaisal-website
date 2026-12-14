@@ -6,7 +6,7 @@ $stayHours = $bookingFacts['stay_hours'];
 <section>
   <h2>RATES</h2>
   <p>Rates relative to the reservation are indicated during the reservation process. GST will be applied to the rates according to the India hotel tax regulations. Rates are only valid for the period indicated. All rates are displayed and charged in the local currency INR. The Hotel reserves the right to amend these rates without prior notice. In case of any changes in number of rooms/days of stay, Hotel reserves the right to amend the rates given above. Price lists for additional items, such as food or beverage are on display at relevant locations within the Hotel and are available on request. All outstanding charges must be paid for in full on check-out from the Hotel. We reserve the right to refuse reservation at any time for any reason.</p>
-  <p>Rates will vary for long weekend, public holidays and from 20th Dec – 6th Jan</p>
+  <p>Rates may vary on long weekends and public holidays. See <a href="room.php#room-rates">the published seasonal and New Year rates</a>.</p>
 </section>
 <section>
   <h2>CONFIRMATION AND PAYMENT</h2>
@@ -26,7 +26,7 @@ $stayHours = $bookingFacts['stay_hours'];
 </section>
 <section>
   <h2>Heritage Rooms</h2>
-  <p>The guest does not acquire any claim for the availability of a particular room, unless the Hotel confirmed the availability of a particular room in writing. The booking is for a class of room in the Hotel and does not guarantee that you will be able to stay in a specific room seen on in promotional pictures. Each Heritage Room has one king-size bed and accommodates up to <?= (int) $heritageRoomTerms['max_guests'] ?> guests in total.</p>
+  <p><?= htmlspecialchars($heritageRoomTerms['assignment_note'], ENT_QUOTES, 'UTF-8') ?> A specific room is guaranteed only if the hotel confirms it in writing. Each Heritage Room has one king-size bed and accommodates up to <?= (int) $heritageRoomTerms['max_guests'] ?> guests in total.</p>
 </section>
 <section>
   <h2>CHILD FRIENDLY</h2>
@@ -45,7 +45,7 @@ $stayHours = $bookingFacts['stay_hours'];
   <p>Meals will be provided at the restaurant as per meal plan while making the booking with Hotel Garh Jaisal Haveli and will be served during stipulated operational time.</p>
   <p>Breakfast: 7:30 AM to 10:30 AM</p>
   <p>Lunch: 12:30 PM to 03:30 PM</p>
-  <p>See <a href="restaurant.php">Garh Jaisal’s Kitchen</a> for rooftop dinner hours and last seating.</p>
+  <p>See <a href="restaurant.php">Garh Jaisal’s Kitchen</a> for kitchen hours and last orders.</p>
   <p>All meals are on fixed menu basis and not a buffet and made based n seasonal available ingredients.On a full board plan the meals will served only at the restaurant, no room service will be provided, but if room service is required the same meal plan will be charged as per the menu. No refund is issued if the guest does not attend the meals during its operational time. In case of full board meal plan,the meal commences with lunch on check-in day and ends with breakfast on check-out day.</p>
   <p>The Hotel undertakes no liability for the shelf life of the food which is taken away/ Room service.</p>
 </section>

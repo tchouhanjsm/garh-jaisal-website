@@ -2,13 +2,19 @@
 $activePage = 'blog';
 $siteConfig = require __DIR__ . '/include/site-config.php';
 $siteUrl = rtrim($siteConfig['site_url'], '/');
+require_once __DIR__ . '/include/journal-locales.php';
+$journalLocales = gj_journal_locales();
+$guideLanguage = 'en';
+$localeCopy = $journalLocales[$guideLanguage];
+$languagePaths = gj_journal_archive_paths();
 $pageTitle = 'Jaisalmer Travel Guides | Garh Jaisal Haveli';
 $pageDescription = 'Explore practical Jaisalmer travel guides for the Fort, desert safaris, 2- and 3-day itineraries, honeymoon planning and arrival at Garh Jaisal Haveli.';
 $canonical = $siteUrl . '/blog.php';
 $editorialGuides = require __DIR__ . '/include/editorial-guides-data.php';
 $editorialTopicTaxonomy = require __DIR__ . '/include/editorial-topic-taxonomy.php';
 $archiveGuides = array_filter($editorialGuides, static function ($guide) {
-    return is_array($guide) && ($guide['status'] ?? 'live') === 'live';
+    return is_array($guide) && ($guide['status'] ?? 'live') === 'live'
+        && (($guide['language'] ?? 'en') === 'en' || ($guide['slug'] ?? '') === 'how-to-reach-jaisalmer-ja');
 });
 // Keep the Fort guide first so the archive has a single featured entry.
 $featuredGuide = $archiveGuides['jaisalmer-fort-guide'] ?? null;
@@ -40,12 +46,11 @@ $breadcrumbs = [
     ['label' => 'Blog'],
 ];
 $breadcrumbSchema = gj_schema_breadcrumb_list($siteUrl, '/blog.php', $breadcrumbs);
-$featuredPreload = $featuredGuide ? gj_image_responsive_preload_descriptor($featuredImage, $featuredImageSizes) : null;
 $page = [
     'title' => $pageTitle,
     'description' => $pageDescription,
     'path' => '/blog.php',
-    'preload' => $featuredPreload ? [$featuredPreload] : [],
+    'language_alternates' => gj_journal_language_alternates($languagePaths, $siteUrl),
     'og_type' => 'website',
     'og_title' => $pageTitle,
     'og_description' => $pageDescription,
@@ -80,6 +85,7 @@ require __DIR__ . '/include/page-head.php';
       <p class="eyebrow">The Garh Jaisal Journal</p>
       <h1>Plan your time in Jaisalmer.</h1>
       <p class="lede">Start with arrival, explore the living Fort or choose a night in the desert.</p>
+      <?php require __DIR__ . '/include/ui/journal-language-links.php'; ?>
     </div>
   </section>
   <section class="section journal-browse" aria-labelledby="journal-browse-title">
@@ -91,6 +97,7 @@ require __DIR__ . '/include/page-head.php';
             <a href="#<?= htmlspecialchars($topicSlug, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($topicLabel, ENT_QUOTES, 'UTF-8') ?></a>
           <?php endif; ?>
         <?php endforeach; ?>
+        <a href="#beyond-jaisalmer">Plan beyond Jaisalmer</a>
       </nav>
       <form class="journal-search" role="search" aria-label="Search Jaisalmer travel guides" data-journal-search-form hidden>
         <div class="journal-search-fields">
@@ -181,7 +188,7 @@ require __DIR__ . '/include/page-head.php';
             <a href="<?= htmlspecialchars($slug . '.php', ENT_QUOTES, 'UTF-8') ?>">
               <?php if ($cardImage !== ''): ?>
                 <?php $cardImageSizes = $isFeatured ? $featuredImageSizes : '(max-width: 760px) 100vw, (max-width: 900px) 50vw, 33vw'; ?>
-                <div class="blog-card-image"><img src="<?= htmlspecialchars($cardImage, ENT_QUOTES, 'UTF-8') ?>" <?= gj_image_dimension_attributes($cardImage, $cardImageSizes) ?> alt="<?= htmlspecialchars($cardImageAlt, ENT_QUOTES, 'UTF-8') ?>" <?= $isFeatured ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"' ?> decoding="async"></div>
+                <div class="blog-card-image"><img src="<?= htmlspecialchars($cardImage, ENT_QUOTES, 'UTF-8') ?>" <?= gj_image_dimension_attributes($cardImage, $cardImageSizes) ?> alt="<?= htmlspecialchars($cardImageAlt, ENT_QUOTES, 'UTF-8') ?>" loading="lazy" decoding="async"></div>
               <?php endif; ?>
               <div class="blog-card-body">
                 <p class="blog-card-meta"><?= htmlspecialchars($cardCategory, ENT_QUOTES, 'UTF-8') ?></p>
@@ -195,6 +202,30 @@ require __DIR__ . '/include/page-head.php';
         <article class="blog-card" data-journal-card data-journal-topic="fort-and-heritage"><a href="book-rooms-in-jaisalmer.php">
           <div class="blog-card-body"><p class="blog-card-meta">Staying inside the Fort</p><h2>Staying inside Jaisalmer Fort</h2><p>The last part of the journey is on foot, and a room, a rooftop meal and a desert night can fit together into one stay.</p><span class="text-link">Read the stay guide →</span></div>
         </a></article>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="beyond-jaisalmer" aria-labelledby="beyond-jaisalmer-title">
+    <div class="site-shell">
+      <div class="section-head"><div><h2 id="beyond-jaisalmer-title">Plan beyond Jaisalmer</h2></div></div>
+      <div class="article-next-grid">
+        <article class="article-next-card">
+          <h3>Arriving in India</h3>
+          <p>Check visa and arrival instructions on the Government of India portals before travel. The e-Arrival Card records arrival information. Visa authorization is a separate process.</p>
+          <p><a href="first-trip-to-india-guide.php">Read the first-trip India guide</a></p>
+          <p><a href="https://indianvisaonline.gov.in/">India Visa Online</a> · <a href="https://indianvisaonline.gov.in/earrival/">Official e-Arrival Card</a></p>
+        </article>
+        <article class="article-next-card">
+          <h3>Staying connected</h3>
+          <p>Compare roaming, a physical SIM and eSIM for your trip. Check your exact device and ask the carrier about unlocking, activation, documents and coverage before buying.</p>
+          <p><a href="india-esim-guide.php">Read the India eSIM guide →</a></p>
+        </article>
+        <article class="article-next-card">
+          <h3>Rajasthan and the Golden Triangle</h3>
+          <p>Compare Delhi, Agra and Jaipur with a longer Rajasthan trip. Plan time for each city and verify current opening days and travel connections.</p>
+          <p><a href="rajasthan-travel-guide.php">Where to go in Rajasthan</a> · <a href="golden-triangle-jaisalmer-guide.php">Golden Triangle itinerary</a></p>
+          <p><a href="rajasthan-tours.php">Plan a Rajasthan journey</a> · <a href="car-rental.php#car-travel-quote">Request a transfer quote</a></p>
+        </article>
       </div>
     </div>
   </section>

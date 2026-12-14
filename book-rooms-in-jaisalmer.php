@@ -3,6 +3,7 @@ $activePage = 'rooms';
 $siteConfig = require __DIR__ . '/include/site-config.php';
 $bookingUrl = $siteConfig['booking_url'];
 $whatsappUrl = $siteConfig['whatsapp_url'];
+$heritageRoom = (require __DIR__ . '/include/guest-booking-facts.php')['heritage_room'];
 $siteUrl = rtrim((string) $siteConfig['site_url'], '/');
 $pageTitle = 'Staying inside Jaisalmer Fort | Garh Jaisal Haveli';
 $pageDescription = 'A practical guide to staying inside Jaisalmer Fort at Garh Jaisal Haveli: the walk from Fort Parking, rooftop meals, rooms, and desert trips.';
@@ -69,7 +70,7 @@ require __DIR__ . '/include/page-head.php';
         <a class="button button-primary" href="<?= htmlspecialchars($bookingUrl, ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener" data-cta-id="booking-guide-hero" data-cta-location="booking-guide-hero">Check room availability</a>
         <a class="button button-light" href="room.php">Compare the rooms</a>
       </div>
-      <p class="guide-hero-contact">Questions about room-specific facilities or arrival? <a href="<?= htmlspecialchars($whatsappUrl, ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener" data-cta-id="whatsapp-booking-guide" data-cta-location="booking-guide-hero">Message us on WhatsApp</a> or <a href="contact.php" data-cta-id="enquiry-booking-guide" data-cta-location="booking-guide-hero">send an enquiry</a>.</p>
+      <p class="guide-hero-contact">Questions about room-specific facilities or arrival? <a href="<?= htmlspecialchars($whatsappUrl, ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener" data-cta-id="whatsapp-booking-guide" data-cta-location="booking-guide-hero">Message us on WhatsApp</a> or <a href="contact.php?topic=stay#contact-form" data-cta-id="enquiry-booking-guide" data-cta-location="booking-guide-hero">send an enquiry</a>.</p>
     </div>
   </section>
 
@@ -80,19 +81,19 @@ require __DIR__ . '/include/page-head.php';
           <p class="eyebrow">A simple booking path</p>
           <h2 id="booking-path-title">Compare rooms, check your dates, then plan the rest.</h2>
         </div>
-        <p>See <a href="room.php#room-rates">seasonal room rates</a> and use the booking system to check availability. Tours, dining and arrival requests should be confirmed with the hotel for your travel dates.</p>
+        <p>See <a href="room.php#room-rates">tax-inclusive seasonal rates</a> with and without breakfast, plus extra-bed charges.</p>
       </div>
       <ol class="booking-path-steps">
         <li>
           <span aria-hidden="true">01</span>
           <h3>Compare the rooms</h3>
-          <p>Compare room photos and listed facilities. Ask the hotel about a specific room before booking the Heritage Room category.</p>
+          <p><?= htmlspecialchars($heritageRoom['assignment_note'], ENT_QUOTES, 'UTF-8') ?></p>
           <a href="room.php">Explore the rooms <span aria-hidden="true">→</span></a>
         </li>
         <li>
           <span aria-hidden="true">02</span>
           <h3>Check your dates</h3>
-          <p>Open the booking system to see the current rate and availability for your dates.</p>
+          <p>Asiatech shows availability and rate plans for your dates. <a href="room.php#room-rates">See published rates</a> or <a href="booking-policy.php">read the booking terms</a>.</p>
           <a href="<?= htmlspecialchars($bookingUrl, ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener" data-cta-id="booking-guide-step" data-cta-location="booking-path-steps">Check availability <span aria-hidden="true">↗</span></a>
         </li>
         <li>
@@ -129,8 +130,8 @@ require __DIR__ . '/include/page-head.php';
         <h2>The Thar, arranged from the fort.</h2>
         <p>Camel safaris, a night under the stars, and Swiss tent stays are arranged from the hotel. October to March is the busy season. Ask the hotel for the current price before you commit. <a href="pack.php">Desert experiences</a>.</p>
         <p class="eyebrow" id="book">Book</p>
-        <h2>Reserve the room, then plan the rest.</h2>
-        <p>Check the Heritage Room rate for your dates and complete your reservation through the hotel’s booking page. <a href="contact.php?topic=stay">Ask the hotel about your stay</a> if you need help before booking. You can also enquire separately about <a href="pack.php">desert trips</a> or <a href="restaurant.php">rooftop dinner</a>.</p>
+        <h2>Review the total before paying</h2>
+        <p>Choose your dates, room plan and any extras in Asiatech. Review the final total in INR and the amount due online. See <a href="booking-policy.php">payment and cancellation details</a> before you book.</p>
         <div class="actions">
           <a class="button button-primary" href="<?= htmlspecialchars($bookingUrl, ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener">Book your stay</a>
           <a class="button button-light" href="room.php">See the rooms</a>

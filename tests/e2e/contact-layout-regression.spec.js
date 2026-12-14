@@ -207,3 +207,37 @@ test('quick retry drafts require the matching session and token, and honeypot su
   await expect(page.locator('#quick-name')).toHaveValue('');
   await expect(page.locator('#quick-message')).toHaveValue('');
 });
+
+
+test('stay requests validate dates and preserve the room count on retry', async ({ page }, testInfo) => {
+  test.skip(!['mobile-320', 'desktop-1280'].includes(testInfo.project.name), 'Check the shared validation and form at two viewport sizes.');
+  await page.route('https://www.google.com/recaptcha/**', route => route.abort());
+  await page.goto('/contact.php?topic=stay', { waitUntil: 'domcontentloaded' });
+  const form = page.locator('#contact-form');
+  const checkIn = new Date(Date.now() + 3 * 86400000).toISOString().slice(0, 10);
+  const checkOut = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);
+  const payload = {
+    csrf_token: await form.locator('[name=csrf_token]').inputValue(),
+    enquiry_context_token: await form.locator('[name=enquiry_context_token]').inputValue(),
+    name: 'Synthetic Guest',
+    email: 'guest@example.invalid',
+    phone: '+1 202 555 0127',
+    stay_check_in: checkIn,
+    stay_check_out: checkOut,
+    stay_room_count: '2',
+    message: 'Validation only.',
+    consent: '1',
+  };
+  const invalid = await page.request.post('/mail.php', {
+    maxRedirects: 0,
+    form: { ...payload, stay_check_out: checkIn, 'g-recaptcha-response': 'validation-only' },
+  });
+  expect(invalid.headers().location).toContain('error=stay-details');
+  const noCaptcha = await page.request.post('/mail.php', { maxRedirects: 0, form: payload });
+  expect(noCaptcha.headers().location).toContain('error=captcha');
+  await page.goto('/' + noCaptcha.headers().location, { waitUntil: 'domcontentloaded' });
+  await expect(form.getByLabel('Check-in', { exact: true })).toHaveValue(checkIn);
+  await expect(form.getByLabel('Check-out', { exact: true })).toHaveValue(checkOut);
+  await expect(form.getByLabel('Number of rooms', { exact: true })).toHaveValue('2');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize().width + 1);
+});

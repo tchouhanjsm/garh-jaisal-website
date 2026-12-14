@@ -8,8 +8,6 @@ const experienceRoutes = [
   '/sleep-under-the-stars.php',
   '/swiss-tent-safari.php',
   '/cultural-safari.php',
-  '/half-day-jaisalmer-tour.php',
-  '/full-day-jaisalmer-tour.php',
 ];
 
 test('published experience and tour hubs provide an accessible next/previous photo journey', async ({ page }, testInfo) => {

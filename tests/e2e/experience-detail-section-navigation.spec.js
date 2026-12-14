@@ -5,8 +5,6 @@ const routes = [
   '/sleep-under-the-stars.php',
   '/swiss-tent-safari.php',
   '/cultural-safari.php',
-  '/half-day-jaisalmer-tour.php',
-  '/full-day-jaisalmer-tour.php',
 ];
 
 test('live experience detail pages provide working section links to their actual content', async ({ page }, testInfo) => {
@@ -49,7 +47,7 @@ test('live experience detail pages provide working section links to their actual
 
 test('experience section navigation wraps without overflow across mobile, tablet and desktop', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop-1280', 'Responsive navigation layout runs once with explicit viewport sizes.');
-  const sampleRoutes = ['/sunset-camel-safari.php', '/sleep-under-the-stars.php', '/full-day-jaisalmer-tour.php'];
+  const sampleRoutes = ['/sunset-camel-safari.php', '/sleep-under-the-stars.php', '/cultural-safari.php'];
   for (const route of sampleRoutes) {
     for (const viewport of [
       { width: 320, height: 740 },

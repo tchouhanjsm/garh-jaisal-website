@@ -22,10 +22,11 @@ test.describe('operational contact readiness (F13)', () => {
     await expect(form).toHaveAttribute('action', 'mail.php');
     await expect(form).toHaveAttribute('method', 'post');
 
-    for (const field of ['Name', 'Email', 'Phone', 'Message']) {
+    const labelledFields = ['Name', 'Email', 'Phone number', 'Message'];
+    for (const field of labelledFields) {
       await expect(page.getByLabel(field, { exact: true })).toBeVisible();
     }
-    for (const field of ['name', 'email', 'message']) {
+    for (const field of ['name', 'email', 'phone', 'message']) {
       await expect(form.locator('[name="' + field + '"]')).toHaveAttribute('required', '');
     }
     await expect(form.locator('[name="csrf_token"]')).toHaveValue(/\S+/);
@@ -43,7 +44,7 @@ test.describe('operational contact readiness (F13)', () => {
         arrivalPathPresent: true,
         phoneLinks: 2,
         emailLinks: 2,
-        labelledFields: ['Name', 'Email', 'Phone', 'Message'],
+        labelledFields,
         formSubmitted: false,
       }, null, 2)),
       contentType: 'application/json',

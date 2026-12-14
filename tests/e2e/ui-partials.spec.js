@@ -7,7 +7,7 @@ const CTA_CASES = [
     section: '.final-cta',
     heading: 'Arriving inside the Fort.',
     links: [
-      { label: 'Check dates & rates', opensNewTab: true, matchesNavBooking: true },
+      { label: 'Check availability', opensNewTab: true, matchesNavBooking: true },
       { label: 'View directions', href: 'direction.php' },
     ],
   },

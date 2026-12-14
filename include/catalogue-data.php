@@ -43,18 +43,6 @@ return [
         'category' => 'Overnight · Swiss tent',
     ],
     [
-        'id' => 'half-day-jaisalmer-tour',
-        'source' => 'experience',
-        'slug' => 'half-day-jaisalmer-tour',
-        'category' => 'Guided sightseeing',
-    ],
-    [
-        'id' => 'full-day-jaisalmer-tour',
-        'source' => 'experience',
-        'slug' => 'full-day-jaisalmer-tour',
-        'category' => 'Guided sightseeing',
-    ],
-    [
         'id' => 'explore-the-desert', 'source' => 'experience', 'slug' => 'explore-the-desert', 'category' => 'Custom desert enquiry',
     ],
     [

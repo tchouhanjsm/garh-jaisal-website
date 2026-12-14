@@ -6,7 +6,7 @@ test('restaurant keeps an emotional hero and light, legible information surfaces
   await expect(hero.getByRole('heading', { level: 1, name: 'Garh Jaisal’s Kitchen' })).toBeVisible();
   expect(await hero.evaluate(element => getComputedStyle(element).backgroundImage)).toContain('rgb(21, 38, 54)');
 
-  await hero.getByRole('link', { name: 'Book a table', exact: true }).click();
+  await hero.getByRole('link', { name: 'Request a table', exact: true }).click();
   const formCard = page.locator('.restaurant-form-card').first();
   await expect(formCard).toBeVisible();
   const formStyles = await formCard.evaluate(element => ({
