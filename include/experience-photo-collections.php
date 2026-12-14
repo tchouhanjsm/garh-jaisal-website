@@ -43,7 +43,7 @@ $pickPhotoCollection = static function (array $sources) use ($photoCollectionInd
 $cityPhotoCollection = [
     [
         'src' => 'img/j10.jpg',
-        'alt' => $photoCollectionExperiences['guided-jaisalmer-tour']['hero_alt'] ?? 'Ornately carved sandstone architecture in Jaisalmer’s historic centre',
+        'alt' => 'Ornately carved sandstone architecture in Jaisalmer’s historic centre',
         'caption' => 'Carved sandstone architecture in the historic centre',
     ],
     [
@@ -58,7 +58,7 @@ $cityPhotoCollection = [
     ],
     [
         'src' => 'img/j2.jpg',
-        'alt' => $photoCollectionExperiences['full-day-jaisalmer-tour']['hero_alt'] ?? 'Carved sandstone architecture in historic Jaisalmer',
+        'alt' => 'Carved sandstone architecture in historic Jaisalmer',
         'caption' => 'Sandstone architecture across Jaisalmer',
     ],
     $photoCollectionIndex['img/v2/fort-from-roof.jpg'] ?? [
@@ -109,7 +109,7 @@ $photoCollections = [
     ],
     'guided-jaisalmer-tour' => [
         'title' => 'Jaisalmer heritage in pictures',
-        'intro' => 'These photos are examples from the site’s existing Jaisalmer and heritage photo library. Ask the hotel to confirm the exact stops, route and any applicable entry fees for your chosen tour and date.',
+        'intro' => 'Scenes from Jaisalmer’s historic centre. The route depends on opening hours and access.',
         'slides' => $cityPhotoCollection,
     ],
     'half-day-jaisalmer-tour' => [

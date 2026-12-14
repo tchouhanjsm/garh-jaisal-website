@@ -83,18 +83,18 @@ require __DIR__ . '/include/page-head.php';
 <body>
 <?php include __DIR__ . '/include/header-v2.php'; ?>
 <main id="main-content" tabindex="-1">
-  <section class="experience-hero">
+  <section class="experience-hero desert-safari-hero">
     <?php require __DIR__ . '/include/ui/experience-hub-media.php'; ?>
     <div class="site-shell experience-hero-content">
       <nav class="experience-breadcrumbs" aria-label="Breadcrumb">
         <a href="/">Home</a><span aria-hidden="true">/</span><a href="pack.php">Experiences</a><span aria-hidden="true">/</span><span aria-current="page">Desert Safari</span>
       </nav>
-      <p class="eyebrow">Desert safari</p>
-      <h1>Find the Jaisalmer desert safari that fits your trip.</h1>
-      <p>Watch the sun set over the dunes, or stay the night under the stars or in a Swiss tent.</p>
+      <p class="eyebrow">Jaisalmer desert safaris</p>
+      <h1>Sunset on the dunes. A night in the Thar.</h1>
+      <p>Ride out for sunset and dinner, or wake up in the desert beneath the open sky or in a Swiss tent.</p>
       <div class="actions experience-hero-actions">
         <a class="button button-primary" href="#desert-options">Compare safari options</a>
-        <a class="button button-light" href="contact.php?topic=desert-safari">Check dates &amp; prices</a>
+        <a class="button button-light" href="contact.php?topic=desert-safari">Request a safari quote</a>
       </div>
     </div>
   </section>
@@ -103,20 +103,32 @@ require __DIR__ . '/include/page-head.php';
     <div class="site-shell">
       <div class="section-head">
         <div>
-          <h2 id="desert-options-title">Compare desert safaris</h2>
+          <h2 id="desert-options-title">An evening out or a night away?</h2>
           <p>Scheduled departures at <?= htmlspecialchars($desertDeparture, ENT_QUOTES, 'UTF-8') ?>.</p>
         </div>
       </div>
       <div class="experience-card-grid">
         <?php
-        $tourCardDetailLabel = 'More details →';
+        $desertCardTitles = [
+            'sunset-camel-safari' => 'Camel Ride, Sunset & Dinner',
+            'cultural-safari' => 'Folk Music & Dinner at Camp',
+            'sleep-under-the-stars' => 'Sleep Under the Stars',
+            'swiss-tent-safari' => 'A Night in a Swiss Tent',
+            'explore-the-desert' => 'A Desert Day Your Way',
+        ];
+        $tourCardDetailLabel = 'View itinerary →';
         foreach ($items as $tourCardSlug):
             $tourCard = $experiences[$tourCardSlug];
+            $tourCard['menu_label'] = $desertCardTitles[$tourCardSlug] ?? $tourCard['menu_label'];
+            if (isset($tourCard['comparison_image'], $tourCard['comparison_image_alt'])) {
+                $tourCard['hero_image'] = $tourCard['comparison_image'];
+                $tourCard['hero_alt'] = $tourCard['comparison_image_alt'];
+            }
             require __DIR__ . '/include/ui/tour-comparison-card.php';
         endforeach; ?>
       </div>
       <details id="custom-desert-ideas" class="tour-confirmation tour-enquiry-options" open>
-        <summary><strong>Private and longer desert journeys</strong></summary>
+        <summary><strong>Private, camel-free and longer desert trips</strong></summary>
         <p>Choose a starting point for your enquiry. We’ll confirm the route, pickup, timing, inclusions and quote for your dates.</p>
         <ul>
           <?php foreach ($desertEnquiryIdeas as $slug => $idea): ?>
@@ -127,7 +139,7 @@ require __DIR__ . '/include/page-head.php';
       </details>
       <aside class="tour-confirmation conversion-checklist" aria-labelledby="desert-checklist-title">
         <h3 id="desert-checklist-title">Before you book</h3>
-        <p>Share your date and preferred safari so we can confirm the price, pickup, departure and return times, route and exact inclusions.</p>
+        <p>Share your date, group size and preferred safari. We’ll confirm pickup, timing, inclusions and whether the quote is per person or for the group.</p>
         <a class="text-link" href="contact.php?topic=desert-safari">Confirm my safari details →</a>
       </aside>
     </div>

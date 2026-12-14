@@ -61,7 +61,7 @@ test('verified quick facts remain accurate, semantic and responsive on high-inte
         expect(response.status(), route.route + ' must return success at ' + viewport.width + 'px').toBeLessThan(400);
 
         if (route.route === '/room.php') {
-          const policy = page.getByRole('link', { name: 'Cancellation policy', exact: true });
+          const policy = page.getByRole('link', { name: 'Payment and cancellation', exact: true });
           await expect(policy).toBeVisible();
           await expect(policy).toHaveAttribute('href', 'booking-policy.php#cancellation-policy');
         }

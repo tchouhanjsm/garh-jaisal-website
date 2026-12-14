@@ -34,8 +34,9 @@ $breadcrumbSchema = gj_schema_breadcrumb_list($schemaSiteUrl, '/room.php', $brea
 $faqItems = [
     ['question' => "Where is Garh Jaisal Haveli?", 'answer' => "Garh Jaisal Haveli is inside Jaisalmer Fort. Vehicles cannot enter the fort lanes, so plan for a final walk from Fort Parking."],
     ['question' => "How do I check current room rates and availability?", 'answer' => "Review the published seasonal rates on this page and use Check availability for your travel dates."],
+    ['question' => 'Can I request a specific Heritage Room?', 'answer' => $heritageRoom['assignment_note']],
     ['question' => "Are all rooms on the same floor?", 'answer' => "No. The rooms are located on the ground and first floors of the haveli."],
-    ['question' => "What bed and occupancy do Heritage Rooms offer?", 'answer' => "The standard setup is one king-size bed for up to {$heritageRoom['max_guests']} guests. Contact us to confirm arrangements for an extra bed in a tagged room."],
+    ['question' => "What bed and occupancy do Heritage Rooms offer?", 'answer' => "Heritage Rooms have a king-size bed and a maximum of {$heritageRoom['max_guests']} guests in total, including children. Ask about a separate bed for one of those guests in a tagged room."],
     ['question' => "Where can I find arrival instructions?", 'answer' => "The Directions page explains how to reach the fort and the final walk to the haveli."],
 ];
 require_once __DIR__ . '/include/image-metadata.php';
@@ -95,17 +96,17 @@ require __DIR__ . '/include/page-head.php';
         <p class="eyebrow">Stay inside Jaisalmer Fort</p>
         <h1 id="rooms-page-title">Find your room inside Jaisalmer Fort.</h1>
         <p class="rooms-hero-lede">
-          In the standard setup, each Heritage Room has a king-size bed and sleeps up to <?= (int) $heritageRoom['max_guests'] ?> guests.
+          Each Heritage Room has a king-size bed and sleeps up to <?= (int) $heritageRoom['max_guests'] ?> guests.
         </p>
         <div class="rooms-hero-actions">
           <a class="button button-primary" href="<?= htmlspecialchars($bookingUrl, ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener" data-cta-id="booking-rooms-hero" data-cta-location="rooms-hero">Check availability</a>
           <a class="button button-light" href="#room-rates">View room rates</a>
         </div>
-        <p class="rooms-hero-note">Inside Jaisalmer Fort · Ground and first-floor rooms</p>
+        <p class="rooms-hero-note"><?= htmlspecialchars($heritageRoom['assignment_note'], ENT_QUOTES, 'UTF-8') ?></p>
         <p class="rooms-hero-guide">
           <a href="book-rooms-in-jaisalmer.php">How direct booking works <span aria-hidden="true">→</span></a>
           <span aria-hidden="true"> · </span>
-          <a href="booking-policy.php#cancellation-policy">Cancellation policy</a>
+          <a href="booking-policy.php#cancellation-policy">Payment and cancellation</a>
         </p>
       </div>
 
@@ -137,10 +138,11 @@ require __DIR__ . '/include/page-head.php';
       <div class="section-head">
         <div>
           <h2 id="room-rates-title">Heritage Room rates</h2>
-          <p>One rate for all seven interiors. Prices are in INR per room, per night, including taxes.</p>
+          <p>The same rates apply to all seven interiors. Prices are in INR per room, per night, including taxes.</p>
         </div>
         <a class="text-link" href="#room-directory">Explore the rooms <span aria-hidden="true">→</span></a>
       </div>
+      <?php require __DIR__ . '/include/ui/stay-offer.php'; ?>
       <div class="room-rate-grid">
         <?php foreach ($heritageRoom['rate_periods'] as $period): ?>
           <div class="room-rate-card">
@@ -148,11 +150,11 @@ require __DIR__ . '/include/page-head.php';
             <p><?= htmlspecialchars($period['dates'], ENT_QUOTES, 'UTF-8') ?></p>
             <dl class="room-rate-lines">
               <div>
-                <dt>With breakfast (CPAI)</dt>
+                <dt>With breakfast</dt>
                 <dd>₹<?= number_format($period['with_breakfast']) ?></dd>
               </div>
               <div>
-                <dt>Room only (EPAI)</dt>
+                <dt>Without breakfast</dt>
                 <dd>₹<?= number_format($period['room_only']) ?></dd>
               </div>
             </dl>
@@ -162,16 +164,16 @@ require __DIR__ . '/include/page-head.php';
       <p>New Year rates replace regular rates from 21 December 2026 through 4 January 2027, inclusive.</p>
       <div class="room-rate-extra">
         <div>
-          <h3>Extra-bed charges (CPAI)</h3>
-          <p>Per bed, per night. Look for the <strong>Extra bed on request</strong> tag and ask us to confirm availability. The room limit is <?= (int) $heritageRoom['max_guests'] ?> guests.</p>
+          <h3>Extra bed on request</h3>
+          <p>Per bed, per night. For separate sleeping arrangements, request an extra bed in a room with the <strong>Extra bed on request</strong> tag. The limit is <?= (int) $heritageRoom['max_guests'] ?> guests in total, including children.</p>
         </div>
         <dl class="room-rate-lines">
           <div>
-            <dt>With a CPAI room booking</dt>
+            <dt>With a breakfast-inclusive room rate</dt>
             <dd>₹<?= number_format($heritageRoom['extra_bed_rates']['with_breakfast']) ?></dd>
           </div>
           <div>
-            <dt>With an EPAI room booking</dt>
+            <dt>With a room-only rate</dt>
             <dd>₹<?= number_format($heritageRoom['extra_bed_rates']['room_only']) ?></dd>
           </div>
         </dl>
@@ -180,6 +182,10 @@ require __DIR__ . '/include/page-head.php';
         <a class="button button-primary" href="<?= htmlspecialchars($bookingUrl, ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener" data-cta-id="booking-rooms-rates" data-cta-location="rooms-rate-section">Check availability</a>
         <a class="text-link" href="contact.php?topic=stay">Ask about an extra bed <span aria-hidden="true">→</span></a>
       </div>
+      <?php
+      $guestReviewPlacement = 'rooms';
+      require __DIR__ . '/include/ui/guest-review.php';
+      ?>
     </div>
   </section>
 
@@ -188,7 +194,7 @@ require __DIR__ . '/include/page-head.php';
       <div>
         <p class="eyebrow">Explore the rooms</p>
         <h2 id="room-directory-title">Seven individually styled interiors.</h2>
-        <p>Book a Heritage Room and let us know if you have a preferred interior. We’ll confirm what can be arranged for your dates.</p>
+        <p>Browse the interiors and let us know if you have a room preference.</p>
       </div>
     </div>
 
@@ -297,7 +303,7 @@ require __DIR__ . '/include/page-head.php';
       <div class="rooms-info-box">
 
         <div>
-          <p class="eyebrow">Before you book</p>
+          <p class="eyebrow">Planning your arrival</p>
 
           <h2>A few things to know.</h2>
         </div>
@@ -310,8 +316,7 @@ require __DIR__ . '/include/page-head.php';
           </p>
 
           <p>
-            Room facilities vary by room. Check the current availability
-            and rate when selecting your room.
+            Room facilities vary by interior. Tell us if there is a feature you need for your stay.
           </p>
 
           <a class="text-link" href="direction.php">

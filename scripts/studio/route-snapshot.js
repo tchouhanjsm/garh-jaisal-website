@@ -1,7 +1,10 @@
 #!/usr/bin/env node
 'use strict';
 // Route snapshot: hashes the rendered HTML of every public route so a content change can prove existing pages are unchanged.
-// Usage: node scripts/studio/route-snapshot.js [--update] [--allow route1,route2]
+// Compare ordinary packs to the base branch. For a PR changing shared templates
+// and content together, generate a reviewable fixture with --update and verify it
+// with --exact, including newly published and retired routes.
+// Usage: node scripts/studio/route-snapshot.js [--update | --exact | --against ref] [--allow route1,route2]
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
@@ -58,7 +61,8 @@ if (require.main === module) {
     const args = process.argv.slice(2);
     const debugDiff = args.includes('--debug-diff');
     const current = await snapshot(ROOT, debugDiff);
-    const allow = new Set((args[args.indexOf('--allow') + 1] || '').split(',').filter(Boolean));
+    const allowIndex = args.indexOf('--allow');
+    const allow = new Set(allowIndex === -1 ? [] : (args[allowIndex + 1] || '').split(',').filter(Boolean));
     if (args.includes('--against')) {
       // Compare this checkout with a git ref (for example origin/main): no stored fixture to go stale.
       const ref = args[args.indexOf('--against') + 1];
@@ -97,8 +101,14 @@ if (require.main === module) {
       if (!now) problems.push('missing route ' + route);
       else if ((now.status !== v.status || now.sha256 !== v.sha256) && !allow.has(route)) problems.push('changed ' + route + ' (' + v.status + ' -> ' + now.status + ')');
     }
-    if (problems.length) { console.error('Route snapshot differs:\n  ' + problems.join('\n  ')); process.exit(1); }
     const added = Object.keys(current).filter(r => !base[r]);
+    if (args.includes('--exact')) {
+      problems.push(...added.map(route => 'unexpected route ' + route));
+      for (const [route, result] of Object.entries(current)) {
+        if (result.status !== 200) problems.push('expected HTTP 200 for ' + route + ', got ' + result.status);
+      }
+    }
+    if (problems.length) { console.error('Route snapshot differs:\n  ' + problems.join('\n  ')); process.exit(1); }
     console.log('Route snapshot matches for ' + Object.keys(base).length + ' routes' + (added.length ? '; new routes: ' + added.join(', ') : '') + '.');
   })();
 }

@@ -2,7 +2,6 @@ const { test, expect } = require('@playwright/test');
 
 const hubRoutes = [
   { route: '/desert-safari.php', expectedCards: 5 },
-  { route: '/guided-jaisalmer-tour.php', expectedCards: 2 },
 ];
 
 test('tour discovery cards show registry-backed comparison facts and lead to tour details', async ({ page }, testInfo) => {
@@ -16,21 +15,7 @@ test('tour discovery cards show registry-backed comparison facts and lead to tou
     const cards = page.locator('.experience-card');
     await expect(cards, item.route + ': expected live offer cards').toHaveCount(item.expectedCards);
 
-    if (item.route === '/guided-jaisalmer-tour.php') {
-      const heroActions = page.locator('.experience-hero-actions');
-      await expect(heroActions.locator('a, button')).toHaveCount(2);
-      await expect(heroActions.locator('a.button-primary')).toHaveAttribute('href', 'contact.php?topic=visit-planning');
-      await expect(heroActions.locator('a[href="#guided-options"]')).toHaveText('Compare tour options');
-      await expect(heroActions.getByRole('link', { name: 'Build your trip shortlist' })).toHaveCount(0);
-      await expect(page.locator('.guided-tour-planning-actions a[href="pack.php"]'))
-        .toHaveAttribute('href', 'pack.php');
-      await expect(page.locator('.guided-tour-planning-actions a[href="pack.php"]'))
-        .toHaveText('See all experiences');
-    }
 
-    if (item.route === '/guided-jaisalmer-tour.php') {
-      await expect(page.locator('.guided-tour-planning-actions a[href="car-tours.php#proposed-itineraries"]')).toBeVisible();
-    }
     for (const card of await cards.all()) {
       const details = card.locator('dl.experience-card-facts');
       await expect(details, item.route + ': quick facts').toBeVisible();
@@ -45,13 +30,6 @@ test('tour discovery cards show registry-backed comparison facts and lead to tou
       await expect(card.locator('a').first()).toHaveAttribute('href', /^[a-z0-9-]+\.php$/);
     }
 
-    if (item.route === '/guided-jaisalmer-tour.php') {
-      const details = cards.first().getByRole('link');
-      const destination = await details.getAttribute('href');
-      await details.click();
-      await expect(page).toHaveURL(new URL(destination, response.url()).href);
-      await expect(page.locator('main a[data-cta-id^="enquiry-"]').first()).toBeVisible();
-    }
   }
 });
 

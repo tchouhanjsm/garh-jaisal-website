@@ -43,7 +43,7 @@ test('the homepage arrival summary connects guests to directions and rates', asy
   const arrival = page.locator('#arrival-guide');
   await expect(arrival).toContainText('Fort Parking');
   await expect(arrival.getByRole('link', { name: 'View directions' })).toHaveAttribute('href', 'direction.php');
-  await expect(arrival.getByRole('link', { name: 'Check dates & rates' }))
+  await expect(arrival.getByRole('link', { name: 'Check availability' }))
     .toHaveAttribute('href', /^https:\/\/asiatech\.in\/booking_engine\/index3\?token=/);
 });
 
@@ -59,7 +59,7 @@ test('room directory summary follows the maintained room registry and keeps the 
   await expect(panel).toContainText('Ground floor');
   await expect(panel).toContainText('First floor');
   await expect(page.locator('.rooms-hero-lede')).toContainText('king-size bed and sleeps up to 2 guests');
-  await expect(page.getByRole('link', { name: 'Cancellation policy', exact: true }))
+  await expect(page.getByRole('link', { name: 'Payment and cancellation', exact: true }))
     .toHaveAttribute('href', 'booking-policy.php#cancellation-policy');
   await expect(panel.getByText('Room dimensions', { exact: true })).toBeVisible();
   await expect(panel.locator('.guest-decision__actions a.guest-decision__secondary'))
@@ -68,8 +68,10 @@ test('room directory summary follows the maintained room registry and keeps the 
   await panel.locator('a.button-primary').click();
   await expect(page).toHaveURL(/contact\.php\?topic=stay$/);
   await expect(page.locator('.contact-topic-context')).toContainText('Room details and booking terms');
-  await expect(page.locator('#message')).toHaveValue(/maximum occupancy/);
-  await expect(page.locator('#message')).toHaveValue(/cancellation policy/);
+  await expect(page.locator('#message')).toHaveValue(/Heritage Room availability/);
+  for (const name of ['Name', 'Email', 'Phone number', 'Check-in', 'Check-out', 'Number of rooms', 'Message']) {
+    await expect(page.locator('#contact-form').getByLabel(name, { exact: true })).toHaveAttribute('required', '');
+  }
 });
 
 test('guest decision panels remain contained and switch layout across required viewports', async ({ page }, testInfo) => {

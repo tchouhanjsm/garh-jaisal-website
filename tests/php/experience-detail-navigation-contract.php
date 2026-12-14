@@ -11,8 +11,6 @@ $slugs = [
     'sleep-under-the-stars',
     'swiss-tent-safari',
     'cultural-safari',
-    'half-day-jaisalmer-tour',
-    'full-day-jaisalmer-tour',
 ];
 $requiredFields = ['slug', 'status', 'duration_type', 'summary', 'at_a_glance', 'timeline_label', 'timeline_note', 'timeline', 'included', 'before_book', 'faq'];
 foreach ($slugs as $slug) {
@@ -84,4 +82,4 @@ if ($errors) {
     foreach ($errors as $error) fwrite(STDERR, 'ERROR ' . $error . PHP_EOL);
     exit(1);
 }
-echo 'PASS: six live experience detail pages have complete core sections and contextual navigation targets.' . PHP_EOL;
+echo 'PASS: live experience detail pages have complete core sections and contextual navigation targets.' . PHP_EOL;

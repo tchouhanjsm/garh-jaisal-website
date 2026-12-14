@@ -5,20 +5,25 @@ $activePage = 'packages';
 $siteUrl = rtrim($siteConfig['site_url'], '/');
 $analyticsIds = array_values(array_filter((array) ($siteConfig['analytics_ids'] ?? []), 'is_string'));
 $canonical = $siteUrl . '/guided-jaisalmer-tour.php';
-$items = array_keys(array_filter($experiences, static function ($item) {
-    return ($item['status'] ?? 'live') === 'live' && ($item['category'] ?? '') === 'city' && ($item['duration_type'] ?? '') !== 'hub' && empty($item['enquiry_only']);
-}));
-usort($items, static function ($a, $b) use ($experiences) {
-    return ($experiences[$a]['order'] ?? 999) <=> ($experiences[$b]['order'] ?? 999);
-});
+$walk = $experiences['guided-jaisalmer-tour'];
+$walkStops = [
+    ['Garh Jaisal Haveli', 'Meet your guide at the hotel inside Jaisalmer Fort. The walk leaves at 9 am every morning.'],
+    ['Jain temples', 'Visit the Jain temple complex inside the Fort and look for the carved sandstone details. Temple entry follows opening hours and visitor rules.'],
+    ['Fort lanes', 'Follow the narrow lanes past sandstone homes and balconies to see how Jaisalmer’s living Fort fits together.'],
+    ['Old-city streets', 'Head down from the Fort and walk through the local streets below the ramparts.'],
+    ['Historic havelis', 'See the carved façades of Jaisalmer’s historic homes, including Patwon Ki Haveli.'],
+    ['Fort Square or Fort Gate', 'Walk back toward the Fort. Your guide ends the tour at Fort Square or the Fort Gate.'],
+];
 ?>
 <!doctype html>
 <html lang="en">
 <?php
 require_once __DIR__ . '/include/schema.php';
-$guidedHubHeroImage = 'img/j5.jpg';
-$guidedHubHeroAlt = 'Carved sandstone balconies on a historic Jaisalmer haveli';
-$guidedHubHeroCaption = trim((string) ($experiences['guided-jaisalmer-tour']['hero_caption'] ?? ''));
+require_once __DIR__ . '/include/image-metadata.php';
+$guidedHubHeroImage = $walk['hero_image'];
+$guidedHubPreload = gj_image_responsive_preload_descriptor($guidedHubHeroImage, '100vw');
+$guidedHubHeroAlt = $walk['hero_alt'];
+$guidedHubHeroCaption = trim((string) ($walk['hero_caption'] ?? ''));
 $guidedHubHeroImageObject = gj_schema_image_object(
     $siteUrl,
     $guidedHubHeroImage,
@@ -31,20 +36,21 @@ $experienceHubMedia = [
     'caption' => $guidedHubHeroCaption,
 ];
 $faqItems = [
-    ['question' => "Which guided tour lengths are listed?", 'answer' => "The hub links to half-day and full-day Jaisalmer tour options, alongside the walk inside Jaisalmer Fort."],
-    ['question' => "Can the guided route be adjusted?", 'answer' => "The route can be adjusted around your interests, opening hours and the time available on your travel date."],
-    ['question' => "What should I confirm before booking?", 'answer' => "Ask the hotel to confirm the current price, route, guide availability and language, entry fees where applicable, and pickup arrangements."],
+    ['question' => 'When is the free guided walk?', 'answer' => 'It starts at 9 am every day and takes about 2.5 hours. The walk is offered in English only.'],
+    ['question' => 'How do I join the walk?', 'answer' => 'Register in person at Garh Jaisal Haveli inside Jaisalmer Fort.'],
+    ['question' => 'Does the walk include admission fees?', 'answer' => 'The guided walk is free. Any admission charges at the stops are separate.'],
 ];
 $page = [
-    'title' => 'Guided Jaisalmer Tours from the Fort | Garh Jaisal Haveli',
-    'description' => 'Compare half-day and full-day guided Jaisalmer tours from the Fort. Confirm guide availability, language, itinerary and current price.',
+    'title' => $walk['title'],
+    'description' => $walk['description'],
     'path' => '/guided-jaisalmer-tour.php',
-    'og_title' => 'Guided Jaisalmer Tours from the Fort | Garh Jaisal Haveli',
-    'og_description' => 'Compare half-day and full-day guided Jaisalmer tours from the Fort. Confirm guide availability, language, itinerary and current price.',
+    'preload' => $guidedHubPreload ? [$guidedHubPreload] : [],
+    'og_title' => $walk['title'],
+    'og_description' => $walk['description'],
     'og_image' => '/' . ltrim($guidedHubHeroImage, '/'),
     'og_image_alt' => $guidedHubHeroAlt,
-    'twitter_title' => 'Guided Jaisalmer Tours from the Fort | Garh Jaisal Haveli',
-    'twitter_description' => 'Compare half-day and full-day guided Jaisalmer tours from the Fort. Confirm guide availability, language, itinerary and current price.',
+    'twitter_title' => $walk['title'],
+    'twitter_description' => $walk['description'],
     'twitter_image' => '/' . ltrim($guidedHubHeroImage, '/'),
     'css' => ['css/experiences.css'],
     'schema' => [
@@ -52,8 +58,8 @@ $page = [
             '@type' => 'WebPage',
             '@id' => $canonical . '#webpage',
             'url' => $canonical,
-            'name' => 'Guided Jaisalmer Tours from the Fort | Garh Jaisal Haveli',
-            'description' => 'Explore Jaisalmer with guided half-day and full-day routes from Garh Jaisal Haveli inside the Fort. Compare options and confirm guide availability, language, itinerary and current price for your dates.',
+            'name' => $walk['title'],
+            'description' => $walk['description'],
             'primaryImageOfPage' => $guidedHubHeroImageObject,
             'isPartOf' => ['@id' => $siteUrl . '/#website'],
             'about' => ['@id' => $siteUrl . '/#hotel'],
@@ -65,7 +71,7 @@ $page = [
             'itemListElement' => [
                 ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => $siteUrl . '/'],
                 ['@type' => 'ListItem', 'position' => 2, 'name' => 'Experiences', 'item' => $siteUrl . '/pack.php'],
-                ['@type' => 'ListItem', 'position' => 3, 'name' => 'Guided Jaisalmer Tours', 'item' => $canonical],
+                ['@type' => 'ListItem', 'position' => 3, 'name' => 'Free Guided Walk', 'item' => $canonical],
             ],
         ],
     ],
@@ -76,53 +82,47 @@ require __DIR__ . '/include/page-head.php';
 <body>
 <?php include __DIR__ . '/include/header-v2.php'; ?>
 <main id="main-content" tabindex="-1">
-  <section class="experience-hero">
+  <section class="experience-hero guided-walk-hero">
     <?php require __DIR__ . '/include/ui/experience-hub-media.php'; ?>
     <div class="site-shell experience-hero-content">
       <nav class="experience-breadcrumbs" aria-label="Breadcrumb">
-        <a href="/">Home</a><span aria-hidden="true">/</span><a href="pack.php">Experiences</a><span aria-hidden="true">/</span><span aria-current="page">Guided Jaisalmer Tours</span>
+        <a href="/">Home</a><span aria-hidden="true">/</span><a href="pack.php">Experiences</a><span aria-hidden="true">/</span><span aria-current="page">Free Guided Walk</span>
       </nav>
-      <p class="eyebrow">Jaisalmer tours</p>
-      <h1>See Jaisalmer with a guide, at your pace.</h1>
-      <p>Choose a focused Fort walk, a half-day exploration or a fuller day across Jaisalmer's heritage areas. Tell us what interests you and how much time you have; the route, guide language and current price are confirmed for your date.</p>
+      <p class="eyebrow">The Heritage Walk</p>
+      <h1>Free guided walk in Jaisalmer</h1>
+      <p>Starts at Garh Jaisal Haveli at 9 am every day. About 2.5 hours on foot, in English only.</p>
       <div class="actions experience-hero-actions">
-        <a class="button button-primary" href="contact.php?topic=visit-planning">Plan my guided tour</a>
-        <a class="button button-light" href="#guided-options">Compare tour options</a>
+        <a class="button button-primary" href="#guided-options">See the route</a>
+        <a class="button button-light" href="#guided-registration">How to join</a>
       </div>
     </div>
   </section>
 
-  <section class="section" id="guided-options">
+  <section class="section" id="guided-options" aria-labelledby="guided-route-title">
     <div class="site-shell">
       <div class="section-head">
         <div>
-          <p class="eyebrow">Guided city experiences</p>
-          <h2>Choose the pace that fits your stay.</h2>
+          <h2 id="guided-route-title">Follow the Heritage Walk</h2>
+          <p>From the hotel through the Fort and old city, then back to the Fort. Any admission fees are separate.</p>
         </div>
-        <p>The route can be adjusted around your interests, opening hours and the time available on your travel date.</p>
       </div>
-
-      <div class="experience-card-grid experience-card-grid--two">
-        <?php foreach ($items as $slug): $item = $experiences[$slug]; ?>
-          <article class="experience-card">
-            <a href="<?= htmlspecialchars($slug, ENT_QUOTES, 'UTF-8') ?>.php">
-              <img src="<?= htmlspecialchars($item['hero_image'], ENT_QUOTES, 'UTF-8') ?>" <?= gj_image_dimension_attributes($item['hero_image'], '(max-width: 760px) 100vw, 50vw') ?> alt="<?= htmlspecialchars($item['hero_alt'], ENT_QUOTES, 'UTF-8') ?>" loading="lazy" decoding="async">
-              <div>
-                <p class="experience-card-kicker"><?= htmlspecialchars($item['eyebrow'], ENT_QUOTES, 'UTF-8') ?></p>
-                <h2><?= htmlspecialchars($item['h1'], ENT_QUOTES, 'UTF-8') ?></h2>
-                <p><?= htmlspecialchars($item['summary'], ENT_QUOTES, 'UTF-8') ?></p>
-                <?php
-                $experienceCardItem = $item;
-                $experienceCardFactPriority = ['Duration', 'Overnight', 'Accommodation', 'Camel ride', 'Meals', 'Evening', 'Return', 'Focus', 'Best for', 'Guide languages'];
-                $experienceCardFactLimit = 3;
-                require __DIR__ . '/include/ui/experience-card-facts.php';
-                unset($experienceCardItem, $experienceCardFactPriority, $experienceCardFactLimit);
-                ?>
-                <span class="experience-card-detail-cta">More details →</span>
-              </div>
-            </a>
-          </article>
+      <ol class="heritage-trail" role="list">
+        <?php foreach ($walkStops as $index => [$stop, $description]): ?>
+          <li>
+            <span class="trail-stop" aria-hidden="true"><?= $index + 1 ?></span>
+            <div>
+              <?php if ($index === 0): ?><p class="trail-milestone">Start · 9 am</p><?php endif; ?>
+              <?php if ($index === count($walkStops) - 1): ?><p class="trail-milestone">Finish · About 2½ hours from the start</p><?php endif; ?>
+              <h3><?= $htmlEscape($stop) ?></h3>
+              <p><?= $htmlEscape($description) ?></p>
+            </div>
+          </li>
         <?php endforeach; ?>
+      </ol>
+      <div id="guided-registration" class="tour-confirmation conversion-checklist">
+        <h3>Register at the hotel</h3>
+        <p>Sign up in person at Garh Jaisal Haveli inside Jaisalmer Fort.</p>
+        <a class="text-link" href="direction.php">Get directions to the haveli →</a>
       </div>
     </div>
   </section>
@@ -151,42 +151,10 @@ require __DIR__ . '/include/page-head.php';
     </section>
   <?php endif; ?>
 
-  <section class="section route-planner">
-    <div class="site-shell">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">A practical choice</p>
-          <h2>Begin with the place you came to see.</h2>
-        </div>
-        <p>Starting from Garh Jaisal Haveli puts you inside the Fort's lanes already. Ask the hotel to confirm where your guide will meet you, how the route works on foot and whether transport is needed for any stops beyond the Fort.</p>
-      </div>
-      <div class="planner-grid planner-grid--two">
-        <article><strong>Limited time</strong><p>The half-day tour covers the Fort’s Jain temples, a local temple, the heritage lanes and Patwon Ki Haveli.</p></article>
-        <article><strong>More time to explore</strong><p>The full-day tour adds Nathmal Ki Haveli, Salim Singh Ki Haveli and a walk beside Gadisar Lake.</p></article>
-      </div>
-      <div class="actions guided-tour-planning-actions">
-        <a class="button button-secondary" href="pack.php">See all experiences</a>
-        <a class="text-link" href="car-tours.php#proposed-itineraries">Explore private car day-tour ideas →</a>
-      </div>
-    </div>
-  </section>
-
-  <?php require __DIR__ . '/include/ui/stay-booking-note.php'; ?>
-
-  <section class="section experience-cta">
-    <div class="site-shell experience-cta-inner">
-      <p class="eyebrow">Plan your Jaisalmer stay</p>
-      <h2>Give Jaisalmer the time it deserves.</h2>
-      <p>Share your date, preferred language and interests. We will confirm guide availability, the route, current price and any applicable entry fees.</p>
-      <div class="actions"><a class="button button-primary" href="contact.php">Contact us</a><a class="button button-secondary" href="desert-safari.php">Explore desert safaris</a></div>
-    </div>
-  </section>
-
   <section class="section site-faq guided-tours-faq" aria-labelledby="guided-tours-faq-title">
     <div class="site-shell">
       <div class="section-head">
-        <div><p class="eyebrow">Common questions</p><h2 id="guided-tours-faq-title">Before choosing a guided tour.</h2></div>
-        <p>Confirm the itinerary and current arrangements before finalising your plan.</p>
+        <div><p class="eyebrow">Common questions</p><h2 id="guided-tours-faq-title">About the free guided walk</h2></div>
       </div>
       <?php
       $faq = [
@@ -202,10 +170,10 @@ require __DIR__ . '/include/page-head.php';
 <?php
 $planningPath = [
     'title' => 'Explore more of Jaisalmer',
-    'intro' => 'Pair a guided walk with an arrival plan or a desert outing. Routes, guide availability and current prices should be confirmed.',
+    'intro' => 'Plan the rest of your stay around the morning walk.',
     'links' => [
-        ['label' => 'Fort walk', 'href' => 'city-tour.php', 'description' => 'Review the Fort walk and its access considerations.'],
-        ['label' => 'Half-day and full-day tours', 'href' => 'car-tours.php', 'description' => 'Compare existing guided and car-arrangement options.'],
+        ['label' => 'Private Fort walk enquiry', 'href' => 'city-tour.php', 'description' => 'Ask about a separate private walk.'],
+        ['label' => 'Private car outings', 'href' => 'car-tours.php', 'description' => 'Explore car arrangements and day-trip ideas.'],
         ['label' => 'Desert experiences', 'href' => 'desert-safari.php', 'description' => 'Plan a camel safari or overnight desert option.'],
     ],
 ];

@@ -11,13 +11,14 @@ $hotelEmail = (string) ($siteConfig['hotel_email'] ?? '');
 $hotelEmailAlt = (string) ($siteConfig['hotel_email_alt'] ?? '');
 $whatsappUrl = $siteConfig['whatsapp_url'];
 $hotelMapsUrl = $siteConfig['hotel_map_url'];
+$fortParkingSearchUrl = 'https://www.google.com/maps/search/?api=1&query=Fort+Parking%2C+Jaisalmer';
 $hotelMapsEmbedUrl = 'https://www.google.com/maps?q=Garh+Jaisal+Haveli%2C+Fort+Kotari+Para%2C+Inside+Jaisalmer+Fort%2C+Jaisalmer%2C+Rajasthan+345001&output=embed';
 $arrivalAddress = 'Fort Kotari Para, Inside Jaisalmer Fort, Jaisalmer, Rajasthan 345001';
 $arrivalDriverNote = implode("\n", [
-    'Garh Jaisal Haveli',
-    $arrivalAddress,
-    'Cars cannot enter Jaisalmer Fort. Please use Fort Parking as the drop-off point.',
+    'Driver drop-off: Fort Parking, Jaisalmer. Cars cannot enter Jaisalmer Fort.',
+    'Search for Fort Parking in Google Maps: ' . $fortParkingSearchUrl,
     'From Fort Parking, the final walk is approximately 300 metres (5–6 minutes). It is a steep uphill walk on uneven cobbles, with no stairs on this approach.',
+    'Hotel on foot: Garh Jaisal Haveli, ' . $arrivalAddress,
     'Hotel pin for the final walk: ' . $hotelMapsUrl,
 ]);
 ?>
@@ -129,7 +130,8 @@ require __DIR__ . '/include/page-head.php';
         <div class="arrival-driver-card" aria-labelledby="arrival-driver-title">
           <h3 id="arrival-driver-title">Note for your driver</h3>
           <p>Cars cannot enter Jaisalmer Fort. Drop off at <strong>Fort Parking</strong>.</p>
-          <p class="arrival-driver-card__address"><?= htmlspecialchars($arrivalAddress, ENT_QUOTES, 'UTF-8') ?></p>
+          <p><a href="<?= htmlspecialchars($fortParkingSearchUrl, ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener">Search for Fort Parking in Google Maps</a>. Ask the hotel to confirm the drop-off if needed.</p>
+          <p class="arrival-driver-card__address">Hotel address for the final walk: <?= htmlspecialchars($arrivalAddress, ENT_QUOTES, 'UTF-8') ?></p>
           <a href="<?= htmlspecialchars($hotelMapsUrl, ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener">Hotel pin for the final walk</a>
           <div class="arrival-driver-card__action">
             <button class="button button-secondary arrival-driver-copy-button" type="button" data-arrival-copy="<?= htmlspecialchars($arrivalDriverNote, ENT_QUOTES, 'UTF-8') ?>" hidden>Copy arrival note for driver</button>

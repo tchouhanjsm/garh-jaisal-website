@@ -110,8 +110,6 @@ for (const width of [320, 390, 1280]) {
       '/sleep-under-the-stars.php',
       '/swiss-tent-safari.php',
       '/cultural-safari.php',
-      '/half-day-jaisalmer-tour.php',
-      '/full-day-jaisalmer-tour.php',
     ]) {
       const response = await page.goto(route, { waitUntil: 'domcontentloaded' });
       expect(response, route).not.toBeNull();

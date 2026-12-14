@@ -136,15 +136,18 @@ function gj_store_lead(string $source, array $fields, string $ipAddress = '', st
     $phoneHash = is_string($digits) && $digits !== '' ? hash('sha256', $digits) : '';
     $maxPerIp = array_key_exists('max_per_ip', $limits) ? max(0, (int) $limits['max_per_ip']) : 10;
     $maxPerPhone = array_key_exists('max_per_phone', $limits) ? max(0, (int) $limits['max_per_phone']) : 5;
+    $maxPerEmail = max(0, (int) ($limits['max_per_email'] ?? 0));
+    $email = filter_var($fields['email'] ?? '', FILTER_VALIDATE_EMAIL);
+    $normalizedEmail = $email === false ? '' : strtolower($email);
 
     rewind($handle);
     $ipCount = 0;
     $phoneCount = 0;
+    $emailCount = 0;
     // Only callers opting in deduplicate identical validated requests briefly.
     // The same exclusive lock covers both duplicate lookup and append.
     $duplicateWindow = min(600, max(0, (int) ($limits['duplicate_window_seconds'] ?? 0)));
-    $canMatchContact = $source === 'contact' && is_string($fields['email'] ?? null)
-        && filter_var($fields['email'], FILTER_VALIDATE_EMAIL) !== false;
+    $canMatchEmail = $normalizedEmail !== '' && ($source === 'contact' || $maxPerEmail > 0);
     $duplicateReference = '';
     $duplicateNotified = false;
     while (($line = fgets($handle)) !== false) {
@@ -157,7 +160,7 @@ function gj_store_lead(string $source, array $fields, string $ipAddress = '', st
         }
         if ($duplicateWindow > 0 && ($record['type'] ?? '') === 'request'
             && ($record['source'] ?? '') === $source
-            && ($canMatchContact || ($phoneHash !== ''
+            && ($canMatchEmail || ($phoneHash !== ''
                 && hash_equals($phoneHash, (string) ($record['phone_hash'] ?? ''))))
             && ($record['data'] ?? null) === $fields
             && is_string($record['reference'] ?? null)
@@ -179,6 +182,10 @@ function gj_store_lead(string $source, array $fields, string $ipAddress = '', st
         if ($phoneHash !== '' && hash_equals($phoneHash, (string) ($record['phone_hash'] ?? ''))) {
             $phoneCount++;
         }
+        if ($maxPerEmail > 0 && $normalizedEmail !== ''
+            && strtolower((string) ($record['data']['email'] ?? '')) === $normalizedEmail) {
+            $emailCount++;
+        }
     }
     if (!feof($handle)) {
         flock($handle, LOCK_UN);
@@ -193,7 +200,8 @@ function gj_store_lead(string $source, array $fields, string $ipAddress = '', st
     }
 
     if (($maxPerIp > 0 && $ipHash !== '' && $ipCount >= $maxPerIp)
-        || ($maxPerPhone > 0 && $phoneHash !== '' && $phoneCount >= $maxPerPhone)) {
+        || ($maxPerPhone > 0 && $phoneHash !== '' && $phoneCount >= $maxPerPhone)
+        || ($maxPerEmail > 0 && $normalizedEmail !== '' && $emailCount >= $maxPerEmail)) {
         flock($handle, LOCK_UN);
         fclose($handle);
         return ['ok' => false, 'error' => 'rate_limited'];

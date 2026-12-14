@@ -228,9 +228,9 @@ if (strpos($roomPage, 'rooms-cta-guide-link') === false
 $topicsPath = $root . '/include/contact-topics.php';
 $topics = is_file($topicsPath) ? require $topicsPath : null;
 if (!is_array($topics) || !isset($topics['stay']['message'])
-    || strpos((string) $topics['stay']['message'], 'cancellation policy') === false
-    || strpos((string) $topics['stay']['message'], 'maximum occupancy') === false) {
-    $fail('The allowlisted stay topic must ask about occupancy and cancellation without asserting their values.');
+    || strpos((string) $topics['stay']['message'], 'Heritage Room availability') === false
+    || strpos((string) $topics['stay']['message'], '[add dates]') !== false) {
+    $fail('The stay topic should request availability and let dedicated date fields collect travel dates.');
 }
 
 $trackingPath = $root . '/js/garh-v2.js';

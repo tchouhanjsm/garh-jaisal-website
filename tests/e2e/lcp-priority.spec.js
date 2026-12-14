@@ -4,6 +4,11 @@ const BASE_URL = 'http://127.0.0.1:8080';
 const RESPONSIVE_WIDTHS = [480, 800, 1200, 1280, 1366, 1440, 1800];
 const HEROES = [
   {
+    route: '/guided-jaisalmer-tour.php',
+    selector: '.experience-hero-media img',
+    expected: () => 'j5',
+  },
+  {
     route: '/',
     selector: '.hero-media img',
     expected: () => 'fort-from-roof',
@@ -18,16 +23,6 @@ const HEROES = [
     selector: '.catalogue-hero-media img',
     expected: () => 'desert3',
     approvedWebpFallback: '/img/2.webp',
-  },
-  {
-    route: '/full-day-jaisalmer-tour.php',
-    selector: '.experience-hero-media img',
-    expected: () => 'j2',
-  },
-  {
-    route: '/half-day-jaisalmer-tour.php',
-    selector: '.experience-hero-media img',
-    expected: () => 'j5',
   },
   {
     route: '/sleep-under-the-stars.php',
@@ -183,7 +178,7 @@ test('high-intent LCP images are preloaded before render at mobile and desktop w
   }
 });
 
-test('Journal lead-card image is visible and uses the matching responsive preload', async ({ browser }, testInfo) => {
+test('Below-the-fold Journal lead card lazy-loads a responsive image', async ({ browser }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop-1280', 'This contract creates its own desktop context');
   const context = await browser.newContext({
     baseURL: BASE_URL,
@@ -203,7 +198,6 @@ test('Journal lead-card image is visible and uses the matching responsive preloa
       const rect = img.getBoundingClientRect();
       return {
         top: rect.top,
-        bottom: rect.bottom,
         viewportHeight: window.innerHeight,
         loading: img.loading,
         fetchPriority: img.fetchPriority || 'auto',
@@ -219,16 +213,14 @@ test('Journal lead-card image is visible and uses the matching responsive preloa
       };
     });
 
-    expect(initial.bottom > 0 && initial.top < initial.viewportHeight, 'Journal lead-card media should appear in the initial viewport').toBe(true);
-    expect(initial.loading).toBe('eager');
-    expect(initial.fetchPriority).toBe('high');
+    expect(initial.top).toBeGreaterThanOrEqual(initial.viewportHeight);
+    expect(initial.loading).toBe('lazy');
+    expect(initial.fetchPriority).toBe('auto');
     expect(initial.srcset).toMatch(/img\/responsive\/v2\/rooftop-dusk-480\.webp/);
     expect(initial.sizes).toBe('(max-width: 900px) 100vw, 60vw');
     expect(initial.width).toBeGreaterThan(0);
     expect(initial.height).toBeGreaterThan(0);
-    expect(initial.preloads).toHaveLength(1);
-    expect(initial.preloads[0].srcset).toMatch(/img\/responsive\/v2\/rooftop-dusk-480\.webp/);
-    expect(initial.preloads[0].sizes).toBe(initial.sizes);
+    expect(initial.preloads.some(preload => (preload.href + preload.srcset).includes('rooftop-dusk'))).toBe(false);
 
     await image.scrollIntoViewIfNeeded();
     await image.evaluate(img => img.decode());

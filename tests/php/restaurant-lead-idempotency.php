@@ -36,6 +36,15 @@ try {
     file_put_contents($log, implode("\n", array_map('json_encode', $records)) . "\n");
     $later = gj_store_lead($source, $data, '192.0.2.5', $phone, $limits);
     require_condition(!empty($later['ok']) && empty($later['duplicate']) && $later['reference'] !== $first['reference'], 'expired duplicate window prevented a new request');
+    $emailData = array_merge($data, ['phone' => '', 'email' => 'guest@example.test']);
+    $emailLimits = ['max_per_ip' => 10, 'max_per_email' => 1, 'duplicate_window_seconds' => 300];
+    $emailFirst = gj_store_lead($source, $emailData, '192.0.2.6', '', $emailLimits);
+    require_condition(!empty($emailFirst['ok']) && empty($emailFirst['duplicate']), 'email-only enquiry was not stored');
+    $emailRetry = gj_store_lead($source, $emailData, '192.0.2.7', '', $emailLimits);
+    require_condition(!empty($emailRetry['duplicate']) && $emailRetry['reference'] === $emailFirst['reference'], 'email-only retry did not recover the original request');
+    $changedEmailData = array_merge($emailData, ['email' => 'Guest@example.test', 'guests' => 3]);
+    $emailBlocked = gj_store_lead($source, $changedEmailData, '192.0.2.8', '', $emailLimits);
+    require_condition(($emailBlocked['error'] ?? '') === 'rate_limited', 'distinct email-only request must obey case-insensitive limits');
     echo "PASS restaurant lead idempotency and notification recovery\n";
 } finally {
     if (is_file($directory . '/guest-enquiries.jsonl')) unlink($directory . '/guest-enquiries.jsonl');

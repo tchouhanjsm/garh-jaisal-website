@@ -1,18 +1,20 @@
 const { test, expect } = require('@playwright/test');
 
-test('experience hubs open full detail pages from More details, not WhatsApp', async ({ page }, testInfo) => {
+test('experience hub cards open full detail pages', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop-1280', 'Experience detail handoff runs once on desktop-1280.');
 
   const journeys = [
     {
       hub: '/desert-safari.php',
       detail: 'sunset-camel-safari.php',
+      action: 'View itinerary →',
       heading: 'Sunset Camel Safari in Jaisalmer',
     },
     {
-      hub: '/guided-jaisalmer-tour.php',
-      detail: 'half-day-jaisalmer-tour.php',
-      heading: 'Half-Day Guided Jaisalmer Tour',
+      hub: '/desert-safari.php',
+      detail: 'cultural-safari.php',
+      action: 'View itinerary →',
+      heading: 'Cultural Desert Safari in Jaisalmer',
     },
   ];
 
@@ -20,7 +22,7 @@ test('experience hubs open full detail pages from More details, not WhatsApp', a
     await page.goto(journey.hub, { waitUntil: 'domcontentloaded' });
     const detailLink = page.locator('article.experience-card a[href="' + journey.detail + '"]');
     await expect(detailLink, journey.hub + ': experience detail link exists').toHaveCount(1);
-    await expect(detailLink.locator('.experience-card-detail-cta')).toHaveText('More details →');
+    await expect(detailLink.locator('.experience-card-detail-cta')).toHaveText(journey.action);
     await expect(detailLink).toHaveAttribute('href', journey.detail);
     expect(await detailLink.getAttribute('href')).not.toMatch(/wa\.me|whatsapp/i);
 

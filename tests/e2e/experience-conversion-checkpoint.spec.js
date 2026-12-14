@@ -1,14 +1,12 @@
 const { test, expect } = require('@playwright/test');
 
 const routes = [
-  { path: '/desert-safari.php', kind: 'hub', contact: 'contact' },
-  { path: '/guided-jaisalmer-tour.php', kind: 'hub', contact: 'contact' },
-  { path: '/sunset-camel-safari.php', kind: 'experience', slug: 'sunset-camel-safari', contact: 'contact' },
-  { path: '/sleep-under-the-stars.php', kind: 'experience', slug: 'sleep-under-the-stars', contact: 'contact' },
-  { path: '/swiss-tent-safari.php', kind: 'experience', slug: 'swiss-tent-safari', contact: 'contact' },
-  { path: '/cultural-safari.php', kind: 'experience', slug: 'cultural-safari', contact: 'contact' },
-  { path: '/half-day-jaisalmer-tour.php', kind: 'experience', slug: 'half-day-jaisalmer-tour', contact: 'whatsapp', title: 'Half-Day Guided Jaisalmer Tour' },
-  { path: '/full-day-jaisalmer-tour.php', kind: 'experience', slug: 'full-day-jaisalmer-tour', contact: 'whatsapp', title: 'Full-Day Guided Jaisalmer Tour' },
+  { path: '/desert-safari.php', kind: 'hub' },
+  { path: '/guided-jaisalmer-tour.php', kind: 'hub' },
+  { path: '/sunset-camel-safari.php', kind: 'experience', slug: 'sunset-camel-safari' },
+  { path: '/sleep-under-the-stars.php', kind: 'experience', slug: 'sleep-under-the-stars' },
+  { path: '/swiss-tent-safari.php', kind: 'experience', slug: 'swiss-tent-safari' },
+  { path: '/cultural-safari.php', kind: 'experience', slug: 'cultural-safari' },
 ];
 
 test('live experience pages show a contextual checkpoint after the itinerary and inclusions', async ({ page }, testInfo) => {
@@ -28,12 +26,11 @@ test('live experience pages show a contextual checkpoint after the itinerary and
           .toHaveAttribute('href', '#desert-options');
         await expect(heroActions.getByRole('link', { name: 'Compare safari options' }))
           .toBeVisible();
-        await expect(heroActions.getByRole('link', { name: 'Check dates & prices' }))
+        await expect(heroActions.getByRole('link', { name: 'Request a safari quote' }))
           .toHaveAttribute('href', 'contact.php?topic=desert-safari');
       } else {
-        await expect(page.getByRole('link', { name: 'Plan my guided tour' }), route.path + ': city-tour hub keeps a contextual enquiry')
-          .toHaveAttribute('href', 'contact.php?topic=visit-planning');
-        await expect(heroActions.locator('a[href="#guided-options"]')).toHaveText('Compare tour options');
+        await expect(heroActions.getByRole('link', { name: 'How to join' })).toHaveAttribute('href', '#guided-registration');
+        await expect(heroActions.locator('a[href="#guided-options"]')).toHaveText('See the route');
         await expect(heroActions.getByRole('link', { name: 'Build your trip shortlist' })).toHaveCount(0);
       }
       continue;
@@ -56,26 +53,16 @@ test('live experience pages show a contextual checkpoint after the itinerary and
 
     const contact = checkpoint.locator('a.experience-conversion-contact');
     await expect(contact).toBeVisible();
+    await expect(page.locator('.experience-enquiry-note')).toContainText('whether the quote is per person or for the group');
     const href = await contact.getAttribute('href');
     expect(href).toBeTruthy();
     await expect(page.locator('.experience-hero-actions a.button-primary'), route.path + ': hero and post-detail enquiry destinations match')
       .toHaveAttribute('href', href);
     const destination = new URL(href, page.url());
 
-    if (route.contact === 'whatsapp') {
-      await expect(contact).toHaveText('Ask on WhatsApp');
-      await expect(contact).toHaveAttribute('target', '_blank');
-      await expect(contact).toHaveAttribute('rel', /noopener/);
-      expect(destination.origin + destination.pathname).toBe('https://wa.me/917727047567');
-      expect(destination.searchParams.get('text')).toContain(route.title);
-      expect(destination.searchParams.get('text')).toContain('current price');
-      expect(destination.searchParams.get('text')).toContain('guide availability');
-    } else {
-      expect(destination.pathname).toBe('/contact.php');
-      if (route.kind === 'experience') {
-        expect(destination.searchParams.get('experience')).toBe(route.slug);
-      }
-    }
+    await expect(contact).toHaveText('Request a quote');
+    expect(destination.pathname).toBe('/contact.php');
+    expect(destination.searchParams.get('experience')).toBe(route.slug);
 
     await expect(checkpoint.locator('[data-trip-add]')).toHaveCount(0);
     await expect(page.locator('.experience-hero-actions [data-trip-add]')).toHaveCount(0);
@@ -99,5 +86,21 @@ test('experience conversion checkpoint stays within viewport and keeps usable ac
   for (const control of await checkpoint.locator('a.button, button.trip-add-button').all()) {
     const box = await control.boundingBox();
     expect(box?.height ?? 0, 'checkpoint actions must meet a 44px touch target').toBeGreaterThanOrEqual(44);
+  }
+});
+
+test('the desert safari caption clears both hero actions on small screens', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop-1280', 'The mobile width matrix runs once.');
+
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto('/desert-safari.php', { waitUntil: 'domcontentloaded' });
+    await page.evaluate(() => document.fonts.ready);
+    const hero = page.locator('.desert-safari-hero');
+    const caption = await hero.locator('.experience-hero-caption').boundingBox();
+    const actions = await hero.locator('.experience-hero-actions').boundingBox();
+    expect(caption).not.toBeNull();
+    expect(actions).not.toBeNull();
+    expect(actions.y + actions.height, 'Both actions must clear the caption at ' + width + 'px').toBeLessThanOrEqual(caption.y);
   }
 });

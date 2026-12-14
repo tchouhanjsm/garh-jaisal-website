@@ -36,7 +36,7 @@ test('the stay guide has an above-the-fold booking path with the configured book
   const bookingUrl = new URL(await bookingLink.getAttribute('href'));
   expect(bookingUrl.searchParams.get('token')).toBe('NjA2Ng==');
   await expect(page.locator('.guide-hero-actions a[href="room.php"]')).toHaveText('Compare the rooms');
-  await expect(page.locator('.guide-hero-contact a[href="contact.php"]')).toBeVisible();
+  await expect(page.locator('.guide-hero-contact a[href="contact.php?topic=stay#contact-form"]')).toBeVisible();
   await expect(page.locator('.booking-path-steps > li')).toHaveCount(3);
   await expect(page.locator('.booking-path-steps')).toContainText('Plan the extras');
 });

@@ -20,7 +20,7 @@ const TABLET_ROUTES = new Set([
   // Representative details cover the new in-page section navigation at tablet width.
   '/sunset-camel-safari.php',
   '/sleep-under-the-stars.php',
-  '/full-day-jaisalmer-tour.php',
+  '/cultural-safari.php',
 ]);
 
 function routeSlug(route) {
@@ -50,9 +50,11 @@ test('builds a full-page screenshot sheet at 390px and 1280px for every sitemap 
       baseURL: BASE_URL,
       viewport: { width: viewport.width, height: viewport.height },
       deviceScaleFactor: 1,
+      reducedMotion: 'reduce',
       isMobile: viewport.mobile,
       hasTouch: viewport.mobile,
     });
+    await context.route(url => url.origin !== BASE_URL, route => route.abort());
     const page = await context.newPage();
 
     const viewportRoutes = viewport.width === 768
@@ -77,33 +79,8 @@ test('builds a full-page screenshot sheet at 390px and 1280px for every sitemap 
         });
         await page.waitForFunction(() => window.scrollY === 0, null, { timeout: 3000 });
 
-        let offset = 0;
-        let steps = 0;
-        while (true) {
-          const height = await page.evaluate(() => Math.max(
-            document.body.scrollHeight,
-            document.documentElement.scrollHeight
-          ));
-          if (offset > height) break;
-
-          await page.evaluate(y => window.scrollTo(0, y), offset);
-          await page.waitForTimeout(120);
-          offset += 300;
-          steps += 1;
-          if (steps > 400) {
-            throw new Error('Page exceeded safe screenshot scroll limit: ' + route);
-          }
-        }
-
-        await page.evaluate(() => window.scrollTo(0, Math.max(
-          document.body.scrollHeight,
-          document.documentElement.scrollHeight
-        )));
-        await page.waitForTimeout(120);
-        await page.waitForTimeout(800);
-
-        // Lazy images can remain blank in full-page screenshots even after scrolling.
-        // Only this test context is changed: eagerly settle local images and decode them.
+        // Settle local images directly so the full route inventory can be captured
+        // without sleeping at each scroll position on long pages.
         const unreadyImages = await page.locator('img').evaluateAll(async images => {
           const localImages = images.filter(img => {
             if (!img.getAttribute('src')) return false;
@@ -121,6 +98,7 @@ test('builds a full-page screenshot sheet at 390px and 1280px for every sitemap 
               img.addEventListener('load', settle, { once: true });
               img.addEventListener('error', settle, { once: true });
               img.loading = 'eager';
+              if (img.complete) settle();
             });
           }));
           await Promise.all(localImages
@@ -139,8 +117,6 @@ test('builds a full-page screenshot sheet at 390px and 1280px for every sitemap 
           window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
         });
         await page.waitForFunction(() => window.scrollY === 0, null, { timeout: 3000 });
-        await page.waitForTimeout(100);
-
         const filename = routeSlug(route) + '-' + viewport.width + '.jpg';
         const screenshotPath = path.join(OUTPUT_DIR, filename);
         await page.screenshot({
@@ -183,9 +159,11 @@ test('builds a full-page screenshot sheet at 390px and 1280px for every sitemap 
       baseURL: BASE_URL,
       viewport: { width: viewport.width, height: viewport.height },
       deviceScaleFactor: 1,
+      reducedMotion: 'reduce',
       isMobile: viewport.mobile,
       hasTouch: viewport.mobile,
     });
+    await context.route(url => url.origin !== BASE_URL, route => route.abort());
     const page = await context.newPage();
     try {
       const response = await page.goto('/gallery.php', { waitUntil: 'domcontentloaded', timeout: 20_000 });

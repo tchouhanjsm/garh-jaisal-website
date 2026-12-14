@@ -48,6 +48,17 @@ test.describe('Editorial publication and reader journey', () => {
       await expect(target).toHaveClass(/blog-card/);
       await expect(target.locator(':scope > a[href]')).toHaveCount(1);
     }
+    await expect(topicNav.getByRole('link', { name: 'Plan beyond Jaisalmer' })).toHaveAttribute('href', '#beyond-jaisalmer');
+    const widerPlanning = page.getByRole('region', { name: 'Plan beyond Jaisalmer' });
+    await expect(widerPlanning.getByRole('link', { name: 'Official e-Arrival Card' }))
+      .toHaveAttribute('href', 'https://indianvisaonline.gov.in/earrival/');
+    await expect(widerPlanning.getByRole('link', { name: 'Plan a Rajasthan journey' })).toHaveAttribute('href', 'rajasthan-tours.php');
+    await expect(widerPlanning.getByRole('link', { name: 'Read the India eSIM guide' })).toHaveAttribute('href', 'india-esim-guide.php');
+    await expect(widerPlanning.getByRole('link', { name: 'Golden Triangle itinerary', exact: true })).toHaveAttribute('href', 'golden-triangle-jaisalmer-guide.php');
+    await expect(widerPlanning.getByRole('link', { name: 'Where to go in Rajasthan', exact: true })).toHaveAttribute('href', 'rajasthan-travel-guide.php');
+    await expect(widerPlanning.getByRole('link', { name: 'Read the first-trip India guide' })).toHaveAttribute('href', 'first-trip-to-india-guide.php');
+    await expect(widerPlanning.getByRole('link', { name: 'Request a transfer quote' }))
+      .toHaveAttribute('href', 'car-rental.php#car-travel-quote');
 
     const guideCards = page.locator('.blog-grid > .blog-card');
     expect(await guideCards.count()).toBeGreaterThanOrEqual(12);
@@ -73,6 +84,7 @@ test.describe('Editorial publication and reader journey', () => {
     const articleRoutes = sitemapRoutes.filter(route =>
       /\/(?:jaisalmer-[a-z0-9-]+|desert-safari-guide|best-time-to-visit-jaisalmer|how-to-reach-jaisalmer)\.php$/.test(route)
       && !route.endsWith('/jaisalmer-fort-guide.php')
+      && !/-(?:ja|ko|th)\.php$/.test(route)
     );
     expect(articleRoutes.length).toBeGreaterThanOrEqual(10);
     for (const route of articleRoutes) {
@@ -125,22 +137,49 @@ test.describe('Editorial publication and reader journey', () => {
     const editions = {
       en: '/how-to-reach-jaisalmer.php',
       ja: '/how-to-reach-jaisalmer-ja.php',
+      ko: '/how-to-reach-jaisalmer-ko.php',
+      th: '/how-to-reach-jaisalmer-th.php',
     };
     const origin = 'https://www.hotelgarhjaisal.com';
 
+    const quickAnswers = { en: 'Quick answer', ja: '要点', ko: '한눈에 보기', th: 'สรุปสั้น ๆ' };
     for (const [language, route] of Object.entries(editions)) {
       const otherLanguage = language === 'en' ? 'ja' : 'en';
       const otherRoute = editions[otherLanguage];
       const response = await page.goto(route, { waitUntil: 'domcontentloaded' });
       expect(response.status()).toBe(200);
       await expect(page.locator('html')).toHaveAttribute('lang', language);
-      await expect(page.locator('main h1 + .article-quick-answer')).toContainText(language === 'ja' ? '要点' : 'Quick answer');
+      await expect(page.locator('main h1 + .article-quick-answer')).toContainText(quickAnswers[language]);
       await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute('href', origin + route);
       for (const [locale, edition] of Object.entries(editions)) {
         await expect(page.locator(`head link[rel="alternate"][hreflang="${locale}"]`)).toHaveAttribute('href', origin + edition);
       }
+      await expect(page.locator('head link[rel="alternate"][hreflang="x-default"]')).toHaveAttribute('href', origin + editions.en);
       await expect(page.locator(`main a[hreflang="${otherLanguage}"]`)).toHaveAttribute('href', otherRoute.slice(1));
       await expect(page.locator(`.article-related-discovery a[href="${otherRoute.slice(1)}"]`)).toHaveCount(0);
+    }
+  });
+
+  test('localized Journal archives expose every edition on a narrow viewport', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop-1280', 'Archive language coverage runs once.');
+    await page.setViewportSize({ width: 320, height: 740 });
+    for (const language of ['ja', 'ko', 'th']) {
+      const response = await page.goto('/blog-' + language + '.php', { waitUntil: 'domcontentloaded' });
+      expect(response.status()).toBe(200);
+      await expect(page.locator('html')).toHaveAttribute('lang', language);
+      expect(await page.locator('.localized-journal .blog-card').count()).toBeGreaterThanOrEqual(21);
+      await expect(page.locator(`head link[rel="alternate"][hreflang="${language}"]`))
+        .toHaveAttribute('href', 'https://www.hotelgarhjaisal.com/blog-' + language + '.php');
+      const card = page.locator('.localized-journal a[href="rajasthan-travel-guide-' + language + '.php"]');
+      await expect(card).toHaveCount(1);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(321);
+      await card.click();
+      await expect(page.locator('html')).toHaveAttribute('lang', language);
+      await expect(page.locator('article.article-content h2')).not.toHaveCount(0);
+      await expect(page.locator('main a[href="contact.php"]').first()).toBeVisible();
+      await expect(page.locator('.article-content a[href="jaipur-travel-guide-' + language + '.php"]').first()).toBeVisible();
+      await expect(page.locator('.article-content a[href="rajasthan-tours.php"]').first()).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(321);
     }
   });
 

@@ -11,6 +11,12 @@ function getSitemapEntries() {
 }
 
 const routes = [...new Set(getSitemapEntries())];
+const descriptionTargets = {
+  en: [120, 160],
+  ja: [40, 80],
+  ko: [45, 85],
+  th: [70, 115],
+};
 
 test.describe('technical SEO metadata', () => {
   for (const route of routes) {
@@ -22,20 +28,23 @@ test.describe('technical SEO metadata', () => {
       expect(response.status(), `Unexpected HTTP status for ${route}`).toBe(200);
       expect(response.request().redirectedFrom(), `Sitemap route must not redirect: ${route}`).toBeNull();
 
+      const language = route.match(/-(ja|ko|th)\.php$/)?.[1] ?? 'en';
+      await expect(page.locator('html')).toHaveAttribute('lang', language);
+      const segmenter = new Intl.Segmenter(language, { granularity: 'grapheme' });
+      const characterCount = value => [...segmenter.segment(value.trim())].length;
       await expect(page).toHaveTitle(/\S/);
-      const titleText = (await page.title()).trim();
-      expect(titleText.length, 'Internal title target is 30–60 characters for ' + route).toBeGreaterThanOrEqual(30);
-      expect(titleText.length, 'Internal title target is 30–60 characters for ' + route).toBeLessThanOrEqual(60);
+      const titleLength = characterCount(await page.title());
+      expect(titleLength, 'Internal title target is 30–60 characters for ' + route).toBeGreaterThanOrEqual(30);
+      expect(titleLength, 'Internal title target is 30–60 characters for ' + route).toBeLessThanOrEqual(60);
 
       const description = page.locator('head meta[name="description"]');
       await expect(description, 'Expected exactly one meta description').toHaveCount(1);
       await expect(description).toHaveAttribute('content', /\S/);
-      const descriptionText = ((await description.getAttribute('content')) || '').trim();
-      const language = await page.locator('html').getAttribute('lang');
-      const [minimumLength, maximumLength] = language === 'ja' ? [40, 80] : [120, 160];
+      const descriptionLength = characterCount(await description.getAttribute('content'));
+      const [minimumLength, maximumLength] = descriptionTargets[language];
       const descriptionTarget = `Internal meta-description target is ${minimumLength}–${maximumLength} characters for ${route}`;
-      expect(descriptionText.length, descriptionTarget).toBeGreaterThanOrEqual(minimumLength);
-      expect(descriptionText.length, descriptionTarget).toBeLessThanOrEqual(maximumLength);
+      expect(descriptionLength, descriptionTarget).toBeGreaterThanOrEqual(minimumLength);
+      expect(descriptionLength, descriptionTarget).toBeLessThanOrEqual(maximumLength);
 
       const canonical = page.locator('head link[rel="canonical"]');
       await expect(canonical, 'Expected exactly one canonical link').toHaveCount(1);
@@ -85,7 +94,7 @@ test('experience hubs render valid structured data and tour breadcrumbs', async 
   }
 });
 
-test('Packages hub presents four clear, responsive experience categories', async ({ page }, testInfo) => {
+test('Packages hub links to tours, transfers and the Travel Journal', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop-1280', 'Category architecture checks run once');
   const response = await page.goto('/pack.php', { waitUntil: 'domcontentloaded' });
   expect(response).not.toBeNull();
@@ -93,11 +102,12 @@ test('Packages hub presents four clear, responsive experience categories', async
 
   await expect(page.locator('#experience-categories')).toBeVisible();
   const categories = page.getByRole('navigation', { name: 'Tour categories' }).getByRole('link');
-  await expect(categories).toHaveCount(4);
+  await expect(categories).toHaveCount(5);
   await expect(categories.nth(0)).toHaveAttribute('href', '#desert-options');
   await expect(categories.nth(1)).toHaveAttribute('href', '#city-options');
   await expect(categories.nth(2)).toHaveAttribute('href', 'rajasthan-tours.php');
   await expect(categories.nth(3)).toHaveAttribute('href', 'car-rental.php');
+  await expect(categories.nth(4)).toHaveAttribute('href', 'blog.php');
 
   const heroLink = page.locator('.package-hero-content a[href="#experience-categories"]');
   await expect(heroLink).toContainText('Compare tours');
@@ -287,7 +297,7 @@ test('Car & City discovery paths remain connected without retiring legacy URLs',
     {
       route: '/car-tours.php',
       links: [
-        ['View guided city tours', '/guided-jaisalmer-tour.php'],
+        ['See how to join', '/guided-jaisalmer-tour.php'],
         ['Explore the Fort walk', '/city-tour.php'],
         ['Ask about car arrangements', '/car-rental.php'],
       ],
@@ -348,7 +358,7 @@ test('restored travel enquiry routes are discoverable without claiming confirmed
     await expect(page.locator('main a[href="'+route+'"]').first()).toBeAttached();
   }
   await page.goto('/guided-jaisalmer-tour.php');
-  await expect(page.locator('#guided-options .experience-card')).toHaveCount(2);
+  await expect(page.locator('#guided-registration')).toContainText('Register at the hotel');
   await expect(page.locator('#guided-options a[href="rajasthan-tours.php"], #guided-options a[href="longewala-tour.php"]')).toHaveCount(0);
   await page.goto('/desert-safari.php');
   await expect(page.locator('#desert-options .experience-card a[href="explore-the-desert.php"]')).toBeVisible();

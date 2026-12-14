@@ -93,20 +93,22 @@ require __DIR__ . '/include/page-head.php';
     </p>
 
     <div class="actions">
+      <a class="button button-primary" href="room.php#room-rates">View room rates</a>
       <a
-        class="button button-primary"
+        class="button button-light home-availability-link"
         href="<?= htmlspecialchars($bookingUrl, ENT_QUOTES, 'UTF-8') ?>"
         target="_blank"
         rel="noopener"
         data-cta-id="booking-home-hero"
         data-cta-location="home-hero">
-        Check rooms &amp; rates
-      </a>
-
-      <a class="button button-light home-rooms-link" href="room.php">
-        Explore the rooms
+        Check availability
       </a>
     </div>
+    <p class="home-checkout-link"><a href="booking-policy.php">Payment and booking terms</a></p>
+    <?php
+    $guestReviewPlacement = 'home';
+    require __DIR__ . '/include/ui/guest-review.php';
+    ?>
 
     <?php
     $atAGlance = [
@@ -128,12 +130,13 @@ require __DIR__ . '/include/page-head.php';
     ?>
     <div class="site-shell">
       <div class="section-head">
-        <div><p class="eyebrow">Stay</p><h2 id="rooms-preview-title">Find your room inside the Fort.</h2></div>
+        <div><p class="eyebrow">Stay</p><h2 id="rooms-preview-title">Seven rooms, one Heritage Room category.</h2></div>
         <div class="home-room-section-intro">
-          <p>One Heritage Room category, seven interiors. Each room has a king-size bed for up to two guests.</p>
+          <p>Each room has a king-size bed for up to two guests. Preferred rooms are subject to availability.</p>
 
         </div>
       </div>
+      <?php require __DIR__ . '/include/ui/stay-offer.php'; ?>
       <div class="cards home-room-cards">
         <?php foreach ($featuredRooms as $room): ?>
           <?php $roomAnchor = 'room-' . trim(preg_replace('/[^a-z0-9]+/i', '-', strtolower($room['name'])), '-'); ?>
@@ -198,11 +201,18 @@ require __DIR__ . '/include/page-head.php';
           <?= gj_image_dimension_attributes($homeCityFeature['src'], '(max-width: 760px) 100vw, 50vw') ?>
           alt="<?= htmlspecialchars($homeCityFeature['alt'], ENT_QUOTES, 'UTF-8') ?>" loading="lazy" decoding="async"></div>
         <div class="card-body">
-          <h3>Guided city walks</h3><p>Find the temples, carved havelis and lanes that make Jaisalmer distinctive.</p>
-          <a class="text-link" href="guided-jaisalmer-tour.php">Compare half-day and full-day tours →</a>
+          <h3>Free guided walk</h3><p>Join an English-speaking guide at 9 am. The walk takes about 2.5 hours. Register at the hotel.</p>
+          <a class="text-link" href="guided-jaisalmer-tour.php">See the guided walk →</a>
         </div>
       </article>
     </div>
+    <aside class="home-transfer-feature" aria-labelledby="home-transfer-title">
+      <div>
+        <h3 id="home-transfer-title">Private transfers</h3>
+        <p>Airport &amp; station pickups · Private cars across Rajasthan</p>
+      </div>
+      <a class="button button-secondary" href="car-rental.php#car-travel-quote">Request a transfer quote</a>
+    </aside>
     <nav class="actions home-journey-links" id="start-planning" aria-label="Explore and plan your visit">
       <a class="text-link" href="blog.php">Read the Jaisalmer Journal →</a>
       <a class="text-link" href="rajasthan-tours.php">Explore Rajasthan journeys →</a>
@@ -218,7 +228,7 @@ require __DIR__ . '/include/page-head.php';
     <p id="planning-confidence">Vehicles stop at Fort Parking. From there, it is a steep uphill walk on uneven cobbles, with no stairs on this approach.</p>
     <div class="actions">
       <a class="button button-primary" href="<?= htmlspecialchars($bookingUrl, ENT_QUOTES, 'UTF-8') ?>"
-         target="_blank" rel="noopener" data-cta-id="booking-home-final" data-cta-location="home-final-cta">Check dates &amp; rates</a>
+         target="_blank" rel="noopener" data-cta-id="booking-home-final" data-cta-location="home-final-cta">Check availability</a>
       <a class="button final-contact-button" href="direction.php">View directions</a>
     </div>
     <a class="text-link final-cta-guide-link" href="book-rooms-in-jaisalmer.php">Read our direct booking guide →</a>

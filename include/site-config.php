@@ -16,6 +16,7 @@ $defaults = [
     // Existing secondary public contact address, retained from Contact and Directions.
     'hotel_email_alt' => 'mukeshkila@yahoo.com',
     'hotel_map_url' => 'https://maps.app.goo.gl/nAbRiZhv78FSbju48',
+    'hotel_tripadvisor_url' => 'https://www.tripadvisor.com/Hotel_Review-g297667-d633869-Reviews-Hotel_Garh_Jaisal_Haveli_Jaisalmer-Jaisalmer_Jaisalmer_District_Rajasthan.html',
     'hotel_social_profiles' => [
         'Instagram' => 'https://www.instagram.com/garhjaisal/',
         'Facebook' => 'https://www.facebook.com/garhjaisal',
